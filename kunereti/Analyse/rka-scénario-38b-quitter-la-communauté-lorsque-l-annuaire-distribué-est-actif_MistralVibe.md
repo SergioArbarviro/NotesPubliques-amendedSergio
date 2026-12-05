@@ -2,85 +2,134 @@
 statut: brouillon
 para: projet
 domaines:
-- recherche
+  - recherche
 auteurs:
-- Michaël Launay
-- Sergio Arbarviro
+  - Sergio Arbarviro
 confidentialite: publique
 publication:
-- notes-publiques
+  - notes-publiques
 rag: true
-titre: 'rKA Scénario 38b : Quitter la communauté lorsque l''Annuaire Distribué est actif'
+titre: rKA Scénario 38a : Quitter la communauté
 type: document
 themes:
-- genie-logiciel
-- scenarios
-- gouvernance
-- cryptographie
-- kuneagi
-resume: 'Scénario de départ d''un membre lorsque l''Annuaire Distribué est actif : substitution déterministe, case par case, de ses membres amont et aval, mise à jour de l''Image de l''Annuaire Distribué, notifications par messages privés et exécution des instructions par les membres concernés.'
+  - genie-logiciel
+  - scenarios
+  - democratie
+  - gouvernance
+  - reteKuneAgi
+resume: Bob démissionne de la Coopérative des Tilleuls. Après une période de réflexion et confirmation, sa clé est révoquée, il quitte ses groupes de travail et ses Jetons de Priorité sont retirés. Ses contributions passées restent attribuées à son pseudonyme. En mode d’admission robuste, une quarantaine empêche sa réinscription immédiate sous une nouvelle identité.
 schema_version: 1
-uid: 01M7AK89VGMPQ8GTD0868QZWGM
-date_creation: 2026-12-03
 langue: fr
-date_modification: 2026-12-03
 metadata_verifiees: false
 ---
 
-# **Quitter la communauté lorsque l'Annuaire Distribué est actif**
+# rKA Scénario 38a : Quitter la communauté
 
 ## Résumé
 
-Lorsque le membre quitte la communauté, le système substitue à ce membre démissionnaire, case par case, ses membres "amont" et ses membres "aval" : le membre "amont" n°k du démissionnaire devient le membre "amont" n°k de son membre "aval" n°k, et le membre "aval" n°k du démissionnaire devient le membre "aval" n°k de son membre "amont" n°k. Le système met à jour l'Image de l'Annuaire Distribué, puis envoie par messages privés aux membres "aval" et "amont" du démissionnaire les données et instructions nécessaires. Les membres "amont" et les membres "aval" du membre démissionnaire exécutent les instructions reçues du système.
+Bob décide de quitter la Coopérative des Tilleuls. Il dépose une demande de démission signée, puis la confirme après un délai de réflexion [au terme de la durée fixée par la Charte / lors de son deuxième passage dans l’interface de démission].
+
+Une fois sa démission enregistrée, sa clé publique est révoquée dans le dépôt de la communauté. Bob est retiré de ses groupes de travail et les Jetons de Priorité qu’il avait affectés à des Problèmes sont retirés.
+
+Ses contributions passées restent présentes dans les dépôts et continuent d’être attribuées à son pseudonyme : les fichiers signés et leurs copies ne peuvent pas être effacés par sa démission.
+
+Si la communauté utilise le mode d’admission robuste, le hashcode de son triplet identifiant et la date de son départ sont conservés dans sa fiche de membre. La quarantaine définie par la Charte empêche alors Bob de se réinscrire immédiatement sous un nouveau pseudonyme.
+
+Lorsque l’Annuaire Distribué est actif, les opérations complémentaires de mise à jour des relations entre membres sont décrites dans le scénario 38b.
 
 ## Acteurs en jeu
 
-- **Bob** : le membre démissionnaire, dont la clé est révoquée et qui ne reçoit plus aucune notification.
-- **Les membres "aval" de Bob** : N membres, qui reçoivent le pseudonyme et la clef publique de leur nouveau membre "amont" et qui envoient à celui-ci leur adresse de courriel.
-- **Les membres "amont" de Bob** : N membres, qui reçoivent le pseudonyme de leur nouveau membre "aval" et qui inscrivent l'adresse de courriel de celui-ci dans leur part.
-- **Application reteKuneAgi** : effectue les substitutions, met à jour l'Image de l'Annuaire Distribué et envoie les messages privés.
-- **Dépôt de communauté** : porte l'Image de l'Annuaire Distribué, c'est-à-dire les listes des pseudonymes des membres "amont" et "aval" portées par les fiches de membres.
-- **Vérificateur** : les scripts de contrôle, hébergés hors des dépôts, qui contrôlent la légalité des mises à jour de fiches.
+- **Bob** : membre qui souhaite quitter la communauté.
+- **Application de Bob** : permet de demander et de confirmer la démission.
+- **Dépôt de la communauté** : enregistre la demande, puis la démission et ses conséquences.
+- **Autorité de la communauté** : fusionne la demande de démission confirmée.
+- **Groupes de travail auxquels Bob participe** : prennent acte de son départ et, le cas échéant, remplacent Bob par une personne inscrite sur leur liste d’attente.
 
 ## Prérequis
 
-- L'Annuaire Distribué est actif : la charte l'a prévu et fixe N, le nombre de membres "amont" (et donc aussi de membres "aval") de chaque membre (cinq par défaut).
-- Bob est membre de la communauté, et la fiche de Bob, dans le dépôt de communauté, porte les listes numérotées de 1 à N de ses membres "aval" et de ses membres "amont".
-- Bob a engagé sa démission (scénario 38a) : il la confirme après le délai de réflexion [fixé par la charte et repéré grâce à l'horloge centrale / *lors de son deuxième passage sur l'interface de démission*] ; sa clé est révoquée, il sort de ses groupes de travail et ses Jetons de Priorité sont retirés.
-- Chacun des membres "amont" et "aval" de Bob conserve sur son ordinateur ou son téléphone sa part d'Annuaire Distribué, fichier non partagé contenant les clefs publiques de ses membres "amont" et les adresses de courriel de ses membres "aval", et la tient à jour.
+- Bob est membre de la Coopérative des Tilleuls.
+- La Charte définit le délai de réflexion avant confirmation d’une démission et, en mode d’admission robuste, la durée de quarantaine après un départ.
+- Bob a été informé, lors de son admission, que ses contributions enregistrées dans les dépôts ne pourraient pas être effacées par son départ.
+- Le présent scénario décrit le départ indépendamment de la mise à jour de l’Annuaire Distribué. Si celui-ci est actif, le scénario 38b s’applique également.
 
 ## Étapes du scénario
 
-1. Bob quitte la communauté (scénario 38a) : il confirme sa démission après le délai de réflexion ; sa clé est révoquée, il sort de ses groupes de travail et ses Jetons de Priorité sont retirés. Ce qu'il a écrit reste attribué à son pseudonyme : un historique signé et copié ne s'efface pas ; la quarantaine (six mois par défaut) l'empêche de revenir aussitôt sous une identité vierge et un nouveau pseudonyme.
-2. Le système lit, sur la fiche de Bob, les listes numérotées de ses N membres "amont" et de ses N membres "aval". La substitution est déterministe, et ne nécessite aucun tirage au sort : pour chaque numéro de case k, le membre "amont" n°k de Bob est substitué à Bob auprès du membre "aval" n°k de Bob, et devient son nouveau membre "amont" ; symétriquement, le membre "aval" n°k de Bob est substitué à Bob auprès du membre "amont" n°k de Bob, et devient son nouveau membre "aval". C'est la même numérotation de 1 à N qui a servi à constituer les parts lors de l'admission (scénario 3c).
-3. Le système met à jour l'Image de l'Annuaire Distribué : dans les fiches de membres des membres concernés, la case numérotée correspondant à Bob reçoit le pseudonyme du membre substitué. Chaque mise à jour est signée ; le vérificateur (les scripts de contrôle) contrôle la légalité des mises à jour et les signatures avant qu'une autorité fusionne les écritures dans le dépôt de communauté.
-4. Le système envoie un message privé (défini au scénario 27) à chacun des N membres "aval" de Bob. Ce message contient :
-   - le pseudonyme et la clef publique du membre "amont" de Bob portant le même numéro de case, substitué à Bob, et qui devient son nouveau membre "amont" ;
-   - l'instruction de mettre à jour dans sa part d'Annuaire Distribué, avec le pseudonyme et la clef publique de son nouveau membre "amont", la case numérotée, parmi ses propres membres "amont", correspondant à Bob ;
-   - l'instruction d'envoyer par message privé à ce nouveau membre "amont" sa propre adresse de courriel (à savoir celle du membre "aval" concerné de Bob).
-5. Le système envoie un message privé à chacun des N membres "amont" de Bob. Ce message contient :
-   - le pseudonyme du membre "aval" de Bob portant le même numéro de case, substitué à Bob, et qui devient son nouveau membre "aval" ;
-   - l'avertissement de l'arrivée d'un message privé légitime provenant de ce nouveau membre "aval", pour mise à jour de sa part de l'Annuaire Distribué ;
-   - l'instruction, à la réception du message privé contenant l'adresse de courriel de son nouveau membre "aval", de mettre à jour, avec cette adresse de courriel, la case numérotée, parmi ses propres membres "aval", correspondant à Bob, dans sa part d'Annuaire Distribué.
-6. Les membres "amont" et les membres "aval" de Bob exécutent les instructions reçues du système : chacun des membres "aval" met à jour sa part d'Annuaire Distribué et envoie, par message privé, son adresse de courriel à son nouveau membre "amont" ; chacun des membres "amont" inscrit, à réception de ce message privé, cette adresse de courriel dans la case indiquée de sa part d'Annuaire Distribué.
+1. **Demande de démission.** Bob choisit dans son application la fonction « Quitter la communauté ». L’application lui présente les conséquences de cette décision, notamment la révocation de sa clé, son retrait des groupes de travail, le retrait de ses Jetons de Priorité et l’impossibilité d’effacer ses contributions passées.
+
+2. **Dépôt de la demande.** Si Bob maintient sa décision, son application crée une demande de démission signée avec sa clé privée et la propose à l’intégration dans le dépôt de la communauté.
+
+3. **Période de réflexion.** La demande de démission ne prend pas immédiatement effet. Bob dispose du délai de réflexion défini par la Charte pour changer d’avis. Si la démission n’est pas confirmée dans les conditions prévues, la demande est annulée et Bob reste membre.
+   
+   La modalité exacte de confirmation reste à préciser : confirmation explicite à l’issue d’un délai fixé par la Charte, ou confirmation lors d’un second passage de Bob dans l’interface de démission.
+
+4. **Confirmation et enregistrement du départ.** Bob confirme sa démission. L’autorité de la communauté intègre alors la demande confirmée dans le dépôt. La fiche de membre de Bob est mise à jour pour indiquer son départ (`resigned`). Sa clé publique est révoquée et la date de son départ est enregistrée.
+
+5. **Retrait des groupes de travail.** Bob est retiré de chacun des groupes de travail auxquels il participe. Pour chaque groupe, les conséquences de son départ suivent le scénario 15 : appréciation du comportement coopératif entre Bob et les autres participants, puis, le cas échéant, proposition d'admission de la première personne inscrite sur la liste d'attente, selon les règles de contrôle de la composition choisies par le groupe. Les modalités d'appréciation sont décrites dans le scénario 45.
+
+6. **Retrait des Jetons de Priorité.** Les Jetons de Priorité que Bob avait affectés à des Problèmes sont retirés de ces Problèmes. Les contributions de Bob à la priorisation ne sont donc plus comptabilisées comme des affectations de Jetons de Priorité d'un membre de la communauté.
+
+7. **Conservation des contributions et de l’historique.** Les Problèmes, Propositions d’Action, amendements, messages et autres contributions de Bob déjà enregistrés restent présents dans les dépôts. Ils demeurent attribués à son pseudonyme, désormais signalé comme celui d’un ancien membre. La démission ne supprime ni les fichiers signés ni leurs copies détenues par les autres membres.
+
+8. **Quarantaine en mode d’admission robuste.** Si la communauté utilise le mode d’admission robuste, la fiche de Bob conserve le hashcode de son triplet identifiant ainsi que la date de son départ. Pendant la durée de quarantaine définie par la Charte, une nouvelle candidature présentant ce même triplet identifiant ne peut pas être admise comme celle d’un nouveau membre, même si Bob choisit un autre pseudonyme. Le contrôle est effectué selon la procédure du scénario 03b.
+
+   En mode d’admission léger, le logiciel ne dispose pas de ce moyen de reconnaître une personne qui se présenterait à nouveau sous un autre pseudonyme. Aucune garantie équivalente de quarantaine ne peut donc être assurée.
+
+9. **Fin de la procédure.** L’application de Bob lui indique que sa démission est enregistrée. Il ne peut plus utiliser ses anciennes clés pour intervenir comme membre de la communauté. La gestion ou la suppression des éventuelles copies locales de ses clés privées n'est pas détaillée dans le présent scénario.
 
 ## Diagramme de séquence Mermaid
 
 ```mermaid
 sequenceDiagram
-    participant A as Application reteKuneAgi
-    participant C as Dépôt de communauté
-    participant Av as N membres aval de Bob
-    participant Am as N membres amont de Bob
-    A->>C: Lit les listes numérotées de la fiche de Bob
-    A->>C: Met à jour l'Image de l'Annuaire Distribué (substitutions)
-    A->>Av: Message privé : nouveau membre amont et instructions
-    A->>Am: Message privé : nouveau membre aval et instructions
-    Av->>Av: Mettent à jour leur part
-    Av->>Am: Envoient leur adresse de courriel par message privé
-    Am->>Am: Inscivent l'adresse reçue dans leur part
+    actor B as Bob
+    participant A as Application de Bob
+    participant D as Dépôt de la communauté
+    participant U as Autorité
+    participant G as Groupes de travail
+
+    B->>A: Demande à quitter la communauté
+    A->>B: Présente les conséquences de la démission
+    B->>A: Confirme le dépôt de la demande
+    A->>D: Dépose la demande de démission signée
+
+    Note over B,D: Période de réflexion prévue par la Charte
+
+    alt Bob confirme sa démission
+        B->>A: Confirme sa démission
+        A->>U: Transmet la confirmation
+        U->>D: Intègre la démission
+        D->>D: Fiche à resigned, révocation de la clé et date de départ
+        D->>D: Retrait des Jetons de Priorité de Bob
+        D->>G: Informe les groupes de travail concernés
+        G->>G: Retrait de Bob et traitement selon les scénarios 15 et 45
+        opt Admission robuste
+            D->>D: Conservation du hashcode et de la date de départ
+            Note over D: Quarantaine selon la Charte
+        end
+        D-->>A: Démission enregistrée
+        A-->>B: Confirme son départ
+    else Bob ne confirme pas
+        D->>D: Annulation de la demande
+        D-->>A: Demande annulée
+        A-->>B: Bob reste membre
+    end
 ```
 
-Ce diagramme montre que le départ d'un membre est le pendant symétrique de son admission dans l'Annuaire Distribué (scénario 3c) : la substitution s'appuie sur la même numérotation des cases de 1 à N, et elle est déterministe, là où l'admission exigeait un tirage au sort vérifiable. Bob n'est pas notifié : sa clé est révoquée, et aucune adresse de courriel ne transite par les dépôts, qui ne portent que des pseudonymes ; les adresses circulent par messages privés et ne vivent que dans les parts individuelles, fichiers non partagés. Trois points restent à trancher : le cas d'un membre "amont" ou "aval" substitué qui quitte la communauté à son tour avant que la chaîne de mises à jour ne soit achevée, le comportement du système quand une case est vide (communauté trop petite pour avoir pourvu toutes les cases lors de l'admission), et l'actualisation des parts des membres "amont" survivants lorsque le membre substitué à Bob change ensuite d'adresse de courriel, le mécanisme de notification étant défini au scénario 3c.
+## Conclusion
 
-Cas d'utilisation : « Faire vivre la communauté ». Retour à l'analyse : [[rKA Analyse]].
+La démission met fin à la qualité de membre de Bob et révoque sa clé publique. Elle entraîne son retrait des groupes de travail et le retrait de ses Jetons de Priorité. Elle n’efface pas ses contributions passées, qui restent attribuées à son pseudonyme.
+
+La quarantaine après départ n’est vérifiable que dans le mode d’admission robuste, grâce à la conservation du hashcode du triplet identifiant et de la date de départ. Le scénario 38b complète cette procédure lorsque l’Annuaire Distribué est actif.
+
+## Références
+
+- Présentation générale de reteKuneAgi.
+- rKA Analyse, scénarios 38a et 38b.
+- rKA Glossaire métier.
+- KR Scénario 38 : Quitter la communauté.
+- rKA Scénario 03b : Admettre un candidat en mode robuste.
+- rKA Scénario 15 : Rejoindre ou quitter un groupe de travail.
+- rKA Scénario 38b : Quitter la communauté lorsque l’Annuaire Distribué est actif.
+- rKA Scénario 45 : Apprécier ses pairs à la sortie d'un groupe.
+```
+
+J’ai volontairement distingué la quarantaine robuste de la démission en mode léger : dans ce dernier cas, le logiciel ne dispose pas d’un identifiant permettant de reconnaître avec certitude une personne qui reviendrait sous un autre pseudonyme. Le point à examiner ensuite serait la gestion des clés privées conservées sur l’appareil de Bob après son départ.
