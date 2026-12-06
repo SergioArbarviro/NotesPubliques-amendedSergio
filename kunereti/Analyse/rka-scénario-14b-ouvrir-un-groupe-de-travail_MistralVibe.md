@@ -53,7 +53,7 @@ La première version du contenu d'Alice, un Problème ou une Proposition d'Actio
 
 1. Depuis son contenu publié dans le dépôt de communauté, Alice demande l'ouverture du groupe de travail : l'application crée le dépôt du groupe et y porte la première version du contenu, qui quitte le dépôt de communauté. Le document, déjà découpé en sections par le modèle du scénario 14a, est la première version sur laquelle le groupe travaillera.
 2. Alice choisit les caractéristiques du groupe de travail :
-   - le mode de contrôle de sa composition : a priori (toute candidature est examinée avant admission, à la majorité qualifiée des participants existants, scénario 44), a posteriori (un participant indésirable peut être exclu après coup), ou les deux ;
+   - le mode de contrôle de sa composition : a priori (toute candidature est examinée avant admission, à la majorité qualifiée des voix exprimées, scénario 44), a posteriori (un participant indésirable peut être exclu après coup), ou les deux ;
    - le mode d'écriture collaborative de la première itération : le mode wiki par défaut, où chaque modification enregistrée produit une nouvelle version, sans validation (scénario 16), ou le mode avec amendements, où chacun modifie de son côté et les modifications sont mises en concurrence par le vote à l'issue du cycle (scénarios 18 à 20) ;
    - la durée du premier cycle de modifications, à l'issue duquel le groupe vote sur les amendements.
 3. L'application rédige la notice du dépôt du groupe : le titre et le résumé du contenu, la liste de ses sections, la durée et le mode de l'itération en cours, et les caractéristiques de composition choisies par Alice. Elle inscrit Alice comme première participante et signe la notice.
