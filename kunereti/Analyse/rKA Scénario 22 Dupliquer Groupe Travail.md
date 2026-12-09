@@ -1,7 +1,24 @@
 ---
-titre: rKA Scénario 22 — Dupliquer une proposition
-type: scenario
 statut: brouillon
+para: projet
+domaines:
+  - recherche
+confidentialite: publique
+publication:
+  - notes-publiques
+rag: true
+titre: 'rKA Scénario 22 — Dupliquer une proposition'
+type: document
+themes:
+  - genie-logiciel
+  - scenarios
+  - democratie
+  - cryptographie
+  - reteKuneAgi
+resume: 'Scénario de duplication du dépôt d’un groupe de travail : copie du contenu et de son historique, conservation de la paternité des contributions, création d’un nouveau groupe indépendant et recensement de son dépôt dans la communauté.'
+schema_version: 1
+langue: fr
+metadata_verifiees: false
 ---
 
 # Dupliquer une proposition
@@ -92,7 +109,7 @@ Les deux groupes disposent ainsi de dépôts indépendants et peuvent faire évo
 
 ## Diagramme de séquence Mermaid
 
-```mermaid id="f6k2q8"
+```mermaid
 sequenceDiagram
     participant F as Fatou
     participant A as Application rKA
