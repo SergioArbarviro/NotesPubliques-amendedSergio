@@ -1,0 +1,88 @@
+---
+statut: brouillon
+para: projet
+domaines:
+- recherche
+auteurs:
+- Michaël Launay
+- Sergio Arbarviro
+confidentialite: publique
+publication:
+- notes-publiques
+rag: true
+titre: 'rKA Scénario 44 : Admettre ou exclure un participant par un vote du groupe'
+type: document
+themes:
+- genie-logiciel
+- scenarios
+- git
+- workflow
+- kuneagi
+resume: 'Scénario du contrôle de la composition d''un groupe : vote des participants sur l''entrée d''un candidat, à la majorité qualifiée des voix exprimées, en regardant en particulier sa Note de Comportement Coopératif ; vote d''exclusion d''un participant qui sabote le travail, auquel il ne prend pas part, au même seuil ; notes de comportement coopératif mutuelles à l''exclusion ; une décision prise vaut pour une durée fixée, on ne revote pas la même chose le lendemain.'
+schema_version: 1
+uid: 01M9ZX8Z1M2T9YE6B3C5V7D9FR
+date_creation: 2026-12-09
+langue: fr
+date_modification: 2026-12-09
+metadata_verifiees: false
+---
+
+# **Admettre ou exclure un participant par un vote du groupe**
+
+## Résumé
+
+Le groupe « Des vélos partagés » a choisi de contrôler sa composition a priori et a posteriori. Quand Chloé demande à y entrer et qu'il reste de la place dans le groupe, les participants votent sur son entrée, en regardant en particulier sa Note de Comportement Coopératif (scénario 45) ; à la clôture, elle est admise si elle a reçu une majorité qualifiée des voix exprimées. Plus tard, Alice, qui sabote le travail, fait l'objet d'un vote d'exclusion, auquel elle ne prend pas part : elle est exclue du groupe si une majorité qualifiée des voix exprimées a voté en ce sens ; Alice et les participants restant dans le groupe s'attribuent alors mutuellement des notes de comportement coopératif (scénario 45). Une décision prise vaut pour une durée fixée : on ne revote pas la même chose le lendemain.
+
+## Acteurs en jeu
+
+- **Les participants du groupe** : votent sur les entrées et les exclusions.
+- **Chloé** : candidate à l'entrée.
+- **Alice, participante visée** par l'exclusion : elle ne prend pas part au vote.
+- **Application reteKuneAgi** : conduit les votes, les clôt et en produit les résultats.
+- **Dépôt du groupe** : porte la liste des participants, les scrutins et leurs résultats.
+
+## Prérequis
+
+- Le groupe a choisi à son ouverture le contrôle de sa composition : a priori (toute candidature est soumise au vote), a posteriori (un participant indésirable peut être exclu après coup), ou les deux (scénario 14b).
+- La charte fixe la durée des votes, la durée de validité des décisions et la majorité qualifiée (aux deux tiers par défaut).
+- Chloé est membre de la Coopérative des Tilleuls (scénarios 2, puis 3a ou 3b) et participe à moins de cinq groupes.
+
+## Étapes du scénario
+
+1. Chloé demande à entrer dans le groupe et il reste de la place (le nombre maximal de participants n'a pas encore été atteint — sinon, sa candidature relève de la liste d'attente, scénario 15) : les participants votent sur son entrée, en regardant en particulier sa Note de Comportement Coopératif (scénario 45).
+2. \[Au terme de la durée fixée par la charte / *pas de solution identifiée pour fixer la fin du processus sans horloge*\], le vote est clos et dépouillé : Chloé est admise si elle a reçu une majorité qualifiée des voix exprimées.
+3. Refusée, elle ne peut pas redemander son entrée dans ce groupe avant la fin de la durée de validité de la décision ; elle peut en revanche partir d'une copie du dépôt du groupe et ouvrir un groupe concurrent (scénario 22).
+4. Plus tard, Alice sabote le travail : Bob demande son exclusion, en exposant ses raisons dans un message ; Alice en est informée, elle ne prend pas part au vote mais peut répondre.
+5. \[Au terme de la durée fixée par la charte / *pas de solution identifiée pour fixer la fin du processus sans horloge*\], le vote est clos et dépouillé : Alice est exclue du groupe si une majorité qualifiée des voix exprimées a voté en ce sens.
+6. Exclue, elle note le Comportement Coopératif des participants restant dans le groupe, et chacun des participants restant dans le groupe note le Comportement Coopératif d'Alice (scénario 45) ; son travail passé reste attribué à son pseudonyme, et la première personne de la liste d'attente, si elle existe, prend sa place, après vote des participants si le contrôle est a priori (scénario 15).
+7. Une décision prise vaut pour une durée fixée : on ne revote pas la même chose le lendemain — une demande d'admission refusée ne se représente pas avant la fin de cette durée, pas plus qu'une nouvelle demande d'exclusion contre un participant maintenu.
+
+## Diagramme de séquence Mermaid
+
+```mermaid
+sequenceDiagram
+    participant Ch as Chloé
+    participant A as Application reteKuneAgi
+    participant P as Participants du groupe
+    participant Al as Alice
+    Ch->>A: Demande à entrer, il reste de la place
+    A->>P: Scrutin sur son entrée, sa Note de Comportement Coopératif (scénario 45)
+    P->>A: Votent
+    alt Majorité qualifiée des voix exprimées
+        A-->>Ch: Admise
+    else Sinon
+        A-->>Ch: Refusée, pas de nouvelle demande avant la durée de validité, partir d'une copie possible (scénario 22)
+    end
+    P->>A: Bob demande l'exclusion d'Alice, qui sabote le travail
+    A->>Al: Informée, ne vote pas, peut répondre
+    P->>A: Votent
+    alt Majorité qualifiée des voix exprimées
+        A->>A: Alice exclue, notes mutuelles (scénario 45), liste d'attente (scénario 15)
+    else Sinon
+        A-->>Al: Maintenue, pas de nouvelle demande d'exclusion pendant la durée de validité
+    end
+```
+
+Ce scénario est le double contrôle de composition du groupe, à l'entrée et à la sortie : le même scrutin, au même seuil — la majorité qualifiée des voix exprimées — rend le groupe maître de sa composition, l'a priori filtrant les entrées, l'a posteriori permettant de retirer celui qui sabote le travail, sans que le visé ne vote mais avec le droit de répondre. Le principal critère du vote d'entrée est la Note de Comportement Coopératif (scénario 45) : la réputation coopérative, nourrie à chaque départ, décide des entrées — les bilans échangés aux exclusions comme aux départs ordinaires (scénario 15) alimentent les admissions à venir. La durée de validité des décisions empêche le harcèlement par votes répétés, dans les deux sens : le candidat refusé ne revient pas chaque jour, le demandeur d'exclusion acharné ne peut pas représenter sa demande contre un participant maintenu. Et l'exclu garde toujours une issue que le serveur central ne lui offrait pas : son travail reste attribué à son pseudonyme, et il peut partir d'une copie du dépôt du groupe et ouvrir un groupe concurrent (scénario 22) — l'exclusion n'est pas un bannissement.
+
+Cas d'utilisation : « Co-écrire une proposition en groupe de travail ». Retour à l'analyse : [[rKA Analyse]].
