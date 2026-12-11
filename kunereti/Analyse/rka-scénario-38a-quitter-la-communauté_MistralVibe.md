@@ -1,7 +1,7 @@
+---
 statut: brouillon  
 para: projet  
 domaines:
-
 - recherche  
 auteurs:
 - Michaël Launay
@@ -19,12 +19,12 @@ themes:
 - cryptographie
 - kuneagi  
 resume: 'Scénario de démission d''un membre : demande signée, délai de réflexion, confirmation, révocation de la clé avec enregistrement de la date de sortie, sortie des groupes, retrait des jetons, historique attribué au pseudonyme et, en mode d''admission robuste, quarantaine appliquée par le hashcode du triplet identifiant.'  
-schema\_version: 1  
+schema_version: 1  
 uid: 01M9ZEGR40NFK6P4WP2YXTJ2CT  
-date\_creation: 2026-12-05  
+date_creation: 2026-12-05  
 langue: fr  
-date\_modification: 2026-12-05  
-metadata\_verifiees: false
+date_modification: 2026-12-05  
+metadata_verifiees: false
 
 ---
 
@@ -82,4 +82,4 @@ sequenceDiagram
 
 Ce diagramme illustre la démission en deux temps de KuneAgi, transposée dans reteKuneAgi : la demande signée, le délai de réflexion, puis la confirmation, qui seule déclenche la révocation. Il met au jour la difficulté la plus sérieuse du projet face au droit à l'effacement : KuneAgi réattribuait les contenus à « Anonyme » et effaçait l'identité au terme de la quarantaine ; reteKuneAgi, comme KuneReti, ne peut que rompre le lien entre le pseudonyme et la personne, puisqu'il ne stocke aucune identité, et la confrontation de cette règle aux législations sur la protection des données reste à faire. Là où KuneReti laissait en suspens le respect de la quarantaine sans registre d'identités, reteKuneAgi le résout en mode robuste : c'est la machine qui l'applique, par le hashcode de l'enregistrement de Bob, qui fait échouer la proposition A du scénario 3b, et par la date de démission enregistrée, qui fait échouer la proposition B jusqu'à l'expiration de la durée fixée par la charte, et non les vérificateurs d'identité, qui n'ont pas à rechercher les comptes multiples ; au terme de la quarantaine, revenir sur son propre enregistrement, par la proposition B, redevient possible, de même que le retour sous une identité vierge , avec un nouveau pseudonyme (proposition A). En mode léger, la quarantaine disparaît avec le moyen de la faire respecter : c'est le prix de l'absence de toute donnée d'identité, symétrique de la vulnérabilité aux comptes multiples (scénario 3a). Ce départ est aussi le pendant du scénario 04b : la date enregistrée dans la liste des membres sert au calcul de la quarantaine dans les procédures d'admission, et le scénario 38b enchaîne les substitutions de l'Annuaire Distribué quand il est actif. Deux points restent à trancher : le mode de confirmation de la démission, une durée fixée par la charte supposant une horloge centrale (un serveur de temps libre comme freeTSA, fournissant des certificats compatibles RFC 3161, peut la fournir) tandis que le deuxième passage sur l'interface de démission n'exige aucune horloge ; et le sort des messages privés adressés à Bob, dont la liste reste dans le dépôt : peut-on en déposer à un membre démissionnaire, et ses anciens messages restent-ils lisibles à quelqu'un qui aurait conservé ses clés.
 
-Cas d'utilisation : « Faire vivre la communauté ». Retour à l'analyse : \[\[rKA Analyse\]\].
+Cas d'utilisation : « Faire vivre la communauté ». Retour à l'analyse : [[rKA Analyse]].
