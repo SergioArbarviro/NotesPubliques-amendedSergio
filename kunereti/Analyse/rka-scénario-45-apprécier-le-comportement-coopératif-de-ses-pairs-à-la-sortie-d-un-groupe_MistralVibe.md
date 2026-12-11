@@ -1,7 +1,7 @@
+---
 statut: brouillon  
 para: projet  
 domaines:
-
 - recherche  
 auteurs:
 - Michaël Launay
@@ -19,12 +19,12 @@ themes:
 - workflow
 - kuneagi  
 resume: 'À la sortie d''un participant d''un groupe de travail, pour quelque raison que ce soit, chaque participant apprécie le comportement coopératif de ses pairs. Les appréciations, fichiers signés déposés dans le dépôt de communauté, nourrissent la Note de Comportement Coopératif, visible dans le profil, qui s''efface avec le temps selon une durée de demi-vie fixée par la charte.'  
-schema\_version: 1  
+schema_version: 1  
 uid: 01M9ZY9A2N3V8ZF7C4D6W8E0GS  
-date\_creation: 2026-12-09  
+date_creation: 2026-12-09  
 langue: fr  
-date\_modification: 2026-12-09  
-metadata\_verifiees: false
+date_modification: 2026-12-09  
+metadata_verifiees: false
 
 ---
 
@@ -79,4 +79,4 @@ sequenceDiagram
 
 La Note de Comportement Coopératif figurait dans les besoins de KuneAgi dès 2011, où elle portait à la fois sur la qualité technique et sur le comportement ; KuneAgi n'a gardé en 2016 que la seconde, et reteKuneAgi la reprend. Le point délicat, que l'analyse nomme elle-même, est l'anonymat de ceux qui jugent : dans KuneAgi, le serveur taisait qui avait noté qui ; ici, chaque appréciation est un fichier signé, donc attribuable à un pseudonyme. L'appréciation des pairs est ainsi l'un des trois endroits où le passage au réparti ne va pas de soi, avec la vérification d'identité (scénarios 3a et 3b) et la modération (scénario 41). Enfin, l'oubli n'est qu'un calcul : les fichiers demeurent, et un historique signé et copié ne s'efface pas (scénario 38a) ; c'est la note qui s'efface avec le temps, pas les appréciations qui la fondent.
 
-Cas d'utilisation : « Co-écrire une proposition en groupe de travail ». Retour à l'analyse : \[\[rKA Analyse\]\].
+Cas d'utilisation : « Co-écrire une proposition en groupe de travail ». Retour à l'analyse : [[rKA Analyse]].
