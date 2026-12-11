@@ -177,7 +177,7 @@ Les Jetons de Priorité expriment uniquement une appréciation positive : ils in
 
 ## Points restant à préciser
 
-- **Concurrence des opérations :** les règles de traitement de deux opérations concurrentes portant sur un même jeton restent à préciser.
+Aucun
 
 ## Références
 
