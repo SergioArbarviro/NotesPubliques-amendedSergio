@@ -23,7 +23,7 @@ schema_version: 1
 uid: 01M9ZT5W8KXQ7VB3YD2H4RC6JN
 date_creation: 2026-12-09
 langue: fr
-date_modification: 2026-12-09
+date_modification: 2026-12-11
 metadata_verifiees: false
 ---
 
@@ -31,7 +31,7 @@ metadata_verifiees: false
 
 ## Résumé
 
-Le scrutin se clôt \[au terme de la durée fixée par la charte / *pas de solution identifiée pour fixer la fin du processus sans horloge*\] : la clôture, signée par l'autorité du groupe, fige l'empreinte de la liste des bulletins reçus. Le dépouillement est calculé : l'amendement retenu est celui dont la mention médiane est la meilleure, l'algorithme publié du Jugement Majoritaire départageant les ex-aequo, et en l'absence de jugement sur un amendement, le texte d'origine est conservé par défaut. Les jugements sur chaque amendement sont représentés par une visualisation en couleurs, sous forme d'une barre horizontale en ordre croissant d'approbation qui fait apparaître la médiane sous forme d'une droite verticale : la justification du choix est ainsi visible. De surcroît, chaque participant peut refaire le calcul sur son téléphone ou son ordinateur, et le résultat n'est définitif que co-signé par le nombre exigé de participants : la transition `accepted` de l'amendement gagnant devient alors légale, les autres passant à `rejected`. Les amendements retenus sont alors appliqués, ce qui produit la nouvelle version.
+Le scrutin se clôt \[au terme de la durée fixée au démarrage du groupe (scénario 14b) ou au terme de l'itération précédente (scénario 21) / *pas de solution identifiée pour fixer la fin du processus sans horloge*\] : la clôture, signée par l'autorité du groupe, fige l'empreinte de la liste des bulletins reçus. Le dépouillement est calculé : l'amendement retenu est celui dont la mention médiane est la meilleure, l'algorithme publié du Jugement Majoritaire départageant les ex-aequo, et en l'absence de jugement sur un amendement, le texte d'origine est conservé par défaut. Les jugements sur chaque amendement sont représentés par une visualisation en couleurs, sous forme d'une barre horizontale en ordre croissant d'approbation qui fait apparaître la médiane sous forme d'une droite verticale : la justification du choix est ainsi visible. De surcroît, chaque participant peut refaire le calcul sur son téléphone ou son ordinateur, et le résultat n'est définitif que co-signé par le nombre exigé de participants : la transition `accepted` de l'amendement gagnant devient alors légale, les autres passant à `rejected`. Les amendements retenus sont alors appliqués, ce qui produit la nouvelle version.
 
 ## Acteurs en jeu
 
@@ -48,7 +48,7 @@ Le scrutin se clôt \[au terme de la durée fixée par la charte / *pas de solut
 
 ## Étapes du scénario
 
-1. Le scrutin se clôt \[au terme de la durée fixée par la charte / *pas de solution identifiée pour fixer la fin du processus sans horloge*\] : la clôture est signée par l'autorité du groupe, ce qui fige l'empreinte de la liste des bulletins reçus ; un bulletin absent de cette liste est refusé, quelle que soit la date qu'il porte.
+1. Le scrutin se clôt \[au terme de la durée fixée au démarrage du groupe (scénario 14b) ou au terme de l'itération précédente (scénario 21) / *pas de solution identifiée pour fixer la fin du processus sans horloge*\] : la clôture est signée par l'autorité du groupe, ce qui fige l'empreinte de la liste des bulletins reçus ; un bulletin absent de cette liste est refusé, quelle que soit la date qu'il porte.
 2. Le dépouillement est calculé : l'amendement retenu est celui dont la mention médiane est la meilleure, avec application de l'algorithme (publié) du Jugement Majoritaire pour départager les ex-aequo.
 3. En l'absence de jugement sur un amendement, le texte d'origine est conservé par défaut.
 4. Les jugements sur chaque amendement sont représentés par une visualisation en couleurs (chaque mention ayant une couleur) sous forme d'une barre horizontale, en ordre croissant d'approbation et faisant apparaître la médiane sous forme d'une droite verticale (voir un exemple sur [cette page](https://mieuxvoter.fr/presse/mj-tracker-2027) de l'association « Mieux voter »). L'intersection de la droite verticale avec le graphique représentant les jugements reçus par chaque amendement fait apparaître la médiane, et rend ainsi visible la justification du choix.
@@ -65,7 +65,7 @@ sequenceDiagram
     participant A as Application reteKuneAgi
     participant G as Dépôt du groupe
     participant V as Vérificateur
-    U->>G: Signe la clôture (durée fixée par la charte), fige l'empreinte de la liste des bulletins
+    U->>G: Signe la clôture (durée fixée au démarrage du groupe ou à l'itération précédente), fige l'empreinte de la liste des bulletins
     A->>A: Calcule les mentions médianes, texte d'origine conservé sans jugement
     A->>G: Écrit le résultat, barre de couleurs avec médiane en droite verticale
     P->>P: Refont le calcul sur leur téléphone ou ordinateur
