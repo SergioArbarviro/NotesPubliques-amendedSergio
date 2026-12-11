@@ -23,7 +23,7 @@ schema_version: 1
 uid: 01M9ZX8Z1M2T9YE6B3C5V7D9FR
 date_creation: 2026-12-09
 langue: fr
-date_modification: 2026-12-09
+date_modification: 2026-12-11
 metadata_verifiees: false
 ---
 
@@ -43,7 +43,7 @@ Le groupe « Des vélos partagés » a choisi de contrôler sa composition a pri
 
 ## Prérequis
 
-- Le groupe a choisi à son ouverture le contrôle de sa composition : a priori (toute candidature est soumise au vote), a posteriori (un participant indésirable peut être exclu après coup), ou les deux (scénario 14b).
+- Le groupe a choisi à son ouverture le contrôle de sa composition : aucun, a priori (toute candidature est soumise au vote), a posteriori (un participant indésirable peut être exclu après coup), ou les deux (scénario 14b).
 - La charte fixe la durée des votes, la durée de validité des décisions et la majorité qualifiée (aux deux tiers par défaut).
 - Chloé est membre de la Coopérative des Tilleuls (scénarios 2, puis 3a ou 3b) et participe à moins de cinq groupes.
 
