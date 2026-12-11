@@ -15,7 +15,7 @@ themes:
   - democratie
   - cryptographie
   - reteKuneAgi
-resume: 'À la fin d’une itération, les participants votent simultanément sur la publication du document ou la poursuite du travail, la durée de l’itération suivante et son mode de travail. Si le groupe choisit de continuer, ou si le contrôle de conformité refuse la publication, la nouvelle itération utilise les paramètres déterminés par ces votes. Le groupe n’est clôturé qu’après acceptation de la publication par les contrôleurs et attribution mutuelle des notes de comportement coopératif.'
+resume: 'À la fin d’une itération, lorsque la version du document est figée — après expiration de la période de modification en mode wiki, ou après dépouillement du vote sur les amendements en mode avec amendements — les participants votent simultanément sur la publication du document ou la poursuite du travail, la durée de l’itération suivante et son mode de travail. Si le groupe choisit de continuer, ou si le contrôle de conformité refuse la publication, la nouvelle itération utilise les paramètres déterminés par ces votes.'
 schema_version: 1
 langue: fr
 metadata_verifiees: false
@@ -27,7 +27,12 @@ metadata_verifiees: false
 
 Le groupe de travail animé par Alice vient de terminer une itération de modification d’un document, qui peut être un Problème ou une Proposition d’Action.
 
-À la fin de chaque itération, les participants votent simultanément sur trois questions :
+Le scénario démarre lorsque la version du document est figée, selon le mode de travail utilisé :
+
+- **En mode wiki :** la période de modification est écoulée et la dernière version du document est figée et signée, conformément au scénario 16.
+- **En mode avec amendements :** le vote sur les amendements a été dépouillé selon le scénario 20 ; la nouvelle version du document a été produite et figée.
+
+À ce stade, les participants votent simultanément sur trois questions :
 
 1. Publier le document ou continuer le travail, à la majorité simple. En cas d’égalité, la poursuite du travail est retenue.
 2. La durée de la prochaine itération, selon le Jugement Majoritaire.
@@ -48,21 +53,27 @@ Si les contrôleurs refusent la publication, le groupe reprend son travail dans 
 - Dépôt du groupe de travail.
 - Dépôt de communauté.
 - Vérificateur logiciel.
-- Membres tirés au sort pour le contrôle de conformité.
 
 ## Prérequis
 
-- Le groupe de travail est actif et l’itération en cours arrive à son terme.
+- Le groupe de travail est actif.
+- L’itération de travail est arrivée à son terme :
+  - en mode wiki, la période de modification est écoulée et la dernière version du document est figée et signée, selon le scénario 16 ;
+  - en mode avec amendements, le vote sur les amendements est dépouillé et la nouvelle version du document est produite et figée, selon le scénario 20.
 - Le document travaillé est un Problème ou une Proposition d’Action.
-- Les amendements ont été traités et le dépouillement du scénario 20 a produit une nouvelle version du document.
-- La Charte définit les règles des scrutins, les durées possibles et les modes de travail disponibles.
-- Le groupe dispose d’un mode de travail pour l’itération qui vient de s’achever.
+- La Charte définit les règles des scrutins, les durées possibles et les options de mode de travail.
+- Le groupe a un mode de travail pour l’itération achevée.
 
 ## Déroulement
 
-1. **Clôture de l’itération de travail**
+1. **Constat de la fin de l’itération**
 
-   À l’échéance de l’itération, l’application dispose de la nouvelle version du document produite selon le scénario 20. Cette version constitue la version sur laquelle porte la décision de publication ou de poursuite.
+   L’application constate que la version du document est prête à être soumise à la décision du groupe.
+
+   - En mode wiki, la période de modification est écoulée ; la dernière version du document est figée et signée selon le scénario 16.
+   - En mode avec amendements, le vote sur les amendements a été dépouillé et la nouvelle version du document a été produite et figée selon le scénario 20.
+
+   Cette version constitue la version sur laquelle porte la décision de publication ou de poursuite.
 
 2. **Ouverture simultanée des trois scrutins**
 
@@ -108,21 +119,27 @@ Si les contrôleurs refusent la publication, le groupe reprend son travail dans 
 
    Lorsque la publication a été acceptée par les contrôleurs au terme du scénario 47, les participants s’attribuent mutuellement une note de comportement coopératif, selon le scénario 45.
 
-   **Après cette attribution mutuelle**, le groupe est clôturé et le nombre de groupes de travail auxquels participe chacun de ses membres est diminué de un. Cette diminution libère, le cas échéant, une place permettant à chaque membre de rejoindre un autre groupe de travail.
+   Après cette attribution mutuelle, le groupe est clôturé et le nombre de groupes de travail auxquels participe chacun de ses membres est diminué de un. Cette diminution libère, le cas échéant, une place permettant à chaque membre de rejoindre un autre groupe de travail.
 
    En cas de refus de publication par les contrôleurs, ces opérations ne sont pas effectuées : le groupe reste actif et reprend son travail dans une nouvelle itération.
 
 ## Diagramme de séquence
 
-```mermaid
+```mermaid id="r21clo"
 sequenceDiagram
     participant P as Participants
     participant A as Application rKA
     participant D as Dépôt du groupe
     participant C as Dépôt de communauté
-    participant V as Contrôleurs
 
-    A->>D: Enregistre la nouvelle version du document (scénario 20)
+    alt Travail en mode wiki
+        Note over P,D: Période de modification écoulée
+        A->>D: Fige et signe la dernière version (scénario 16)
+    else Travail en mode avec amendements
+        Note over P,D: Vote sur les amendements dépouillé
+        A->>D: Produit et fige la nouvelle version (scénario 20)
+    end
+
     A->>P: Ouvre simultanément les trois scrutins
 
     Note over P,A: Publication ou poursuite : majorité simple
@@ -140,17 +157,16 @@ sequenceDiagram
         A->>D: Démarre une nouvelle itération avec les paramètres retenus
         Note over P,D: Le document précédent constitue le point de départ
     else Publication retenue
-        A->>V: Soumet le document au contrôle de conformité (scénario 47)
-        V->>V: Contrôle de conformité
+        A->>C: Soumet le document au contrôle de conformité (scénario 47)
 
-        alt Publication acceptée
-            V-->>A: Accepte la publication
+        alt Contrôle satisfaisant
             A->>C: Publie le document
             Note over A,C: Problème : priorisation ; Proposition d'Action : Jugement Majoritaire
-            P->>P: Attribution mutuelle des notes (scénario 45)
-            A->>C: Clôture le groupe et diminue de un le nombre de groupes de chaque participant
-        else Publication refusée
-            V-->>A: Refuse la publication et communique les motifs
+            Note over P: Appréciation mutuelle du comportement coopératif (scénario 45)
+            A->>C: Diminue de un le nombre de groupes de chaque participant
+            Note over P,C: Le groupe clôt son activité
+        else Contrôle défavorable
+            C-->>A: Refus de publication et motifs
             A->>D: Démarre une nouvelle itération avec les paramètres retenus
             Note over P,D: Le groupe reprend le travail (scénario 47)
         end
@@ -159,7 +175,9 @@ sequenceDiagram
 
 ## Conclusion
 
-La fin d’une itération donne lieu à trois scrutins simultanés : publication ou poursuite, durée de l’itération suivante et mode de travail de celle-ci. Les résultats ne sont communiqués qu’après la clôture des trois scrutins.
+Le scénario démarre lorsque la version du document est figée : après expiration de la période de modification en mode wiki, ou après dépouillement du vote sur les amendements et production de la nouvelle version en mode avec amendements.
+
+La fin d’une itération donne ensuite lieu à trois scrutins simultanés : publication ou poursuite, durée de l’itération suivante et mode de travail de celle-ci. Les résultats ne sont communiqués qu’après la clôture des trois scrutins.
 
 Si le groupe choisit de poursuivre, ou si les contrôleurs refusent la publication, une nouvelle itération commence avec les paramètres déterminés par ces scrutins.
 
@@ -172,6 +190,6 @@ La clôture du groupe n’intervient qu’après acceptation de la publication p
 ## Références
 
 - Présentation générale de reteKuneAgi.
-- Analyse succincte de reteKuneAgi : scénarios 14b, 19, 20, 21, 45 et 47.
+- Analyse succincte de reteKuneAgi : scénarios 14b, 16, 19, 20, 21, 45 et 47.
 - Glossaire métier de reteKuneAgi : Groupe de travail, Participant, Itération, Mode wiki, Mode avec amendements, Jugement Majoritaire, Note de Comportement Coopératif.
 - KuneReti, scénario 21 — Clore l’itération : publier ou continuer.
