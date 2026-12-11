@@ -23,7 +23,7 @@ schema_version: 1
 uid: 01M9ZS8V2KXQ4TB6WYD7H3RC5G
 date_creation: 2026-12-06
 langue: fr
-date_modification: 2026-12-06
+date_modification: 2026-12-11
 metadata_verifiees: false
 ---
 
@@ -31,7 +31,7 @@ metadata_verifiees: false
 
 ## Résumé
 
-Bob demande à rejoindre le groupe de travail portant sur le Problème « Les vélos se rendant à la Coopérative des Tilleuls ne peuvent pas être stockés au sec et en sécurité ». Si le groupe contrôle sa composition a priori, il n'est admis que si une majorité qualifiée des voix exprimées l'accepte (scénario 44) ; s'il n'a choisi que le contrôle a posteriori, il devient participant sans vote préalable. Chloé, elle, arrive quand le groupe compte déjà douze participants : elle s'inscrit sur la liste d'attente. Quand un participant quitte le groupe, les participants restants lui attribuent une note de comportement coopératif et il en attribue une à chacun d'eux (scénario 45) ; puis le premier membre de la liste d'attente, s'il existe, prend la place libérée, après vote des participants si le groupe contrôle sa composition a priori (scénario 44). Une entrée ne change pas le corps électoral d'un scrutin en cours : le nouveau participant vote au scrutin suivant.
+Bob demande à rejoindre le groupe de travail portant sur le Problème « Les vélos se rendant à la Coopérative des Tilleuls ne peuvent pas être stockés au sec et en sécurité ». Si le groupe contrôle sa composition a priori, il n'est admis que si une majorité qualifiée des voix exprimées l'accepte (scénario 44) ; s'il a choisi le contrôle a posteriori seul, ou aucun contrôle de composition, il devient participant sans vote préalable. Chloé, elle, arrive quand le groupe compte déjà douze participants : elle s'inscrit sur la liste d'attente. Quand un participant quitte le groupe, les participants restants lui attribuent une note de comportement coopératif et il en attribue une à chacun d'eux (scénario 45) ; puis le premier membre de la liste d'attente, s'il existe, prend la place libérée, après vote des participants si le groupe contrôle sa composition a priori (scénario 44). Une entrée ne change pas le corps électoral d'un scrutin en cours : le nouveau participant vote au scrutin suivant.
 
 ## Acteurs en jeu
 
@@ -50,7 +50,7 @@ Bob demande à rejoindre le groupe de travail portant sur le Problème « Les v�
 ## Étapes du scénario
 
 1. Bob demande à rejoindre le groupe de travail portant sur le Problème.
-2. Si le groupe contrôle sa composition a priori, les participants votent sur son entrée : Bob n'est admis que si une majorité qualifiée des voix exprimées l'accepte (scénario 44). S'il n'a choisi que le contrôle a posteriori, Bob est admis sans vote préalable. Participant, il peut désormais écrire et voter dans le groupe.
+2. Si le groupe contrôle sa composition a priori, les participants votent sur son entrée : Bob n'est admis que si une majorité qualifiée des voix exprimées l'accepte (scénario 44). S'il a choisi le contrôle a posteriori seul, ou aucun contrôle de composition, Bob est admis sans vote préalable. Participant, il peut désormais écrire et voter dans le groupe.
 3. Chloé demande à son tour à rejoindre le groupe, alors qu'il compte déjà douze participants : elle s'inscrit sur la liste d'attente.
 4. Un participant quitte le groupe : les participants restants lui attribuent une note de comportement coopératif, et il en attribue une à chacun d'eux (scénario 45).
 5. Le premier membre de la liste d'attente, s'il existe, prend la place libérée ; si le groupe contrôle sa composition a priori, cette entrée est soumise au vote des participants, qui l'acceptent à la majorité qualifiée des voix exprimées (scénario 44).
