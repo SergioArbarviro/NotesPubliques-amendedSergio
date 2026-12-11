@@ -325,7 +325,7 @@ Les membres “amont” et les membres “aval” du membre démissionnaire, ex�
 ### 47. **Contrôler la conformité d'une proposition avant sa soumission**
 
 - **Acteur** : Des membres tirés au sort
-- **Scénario** : Le groupe a voté la publication de sa proposition. Avant qu'elle soit soumise au soutien de tous, des membres tirés au sort contrôlent deux choses : qu'elle respecte les principes de la communauté, et qu'elle cite les textes dont elle reprend des passages. Ils ne jugent pas l'opportunité de la proposition : cela, ce sont les jetons et le comité qui le diront. S'ils ne disent rien \[au terme de la durée fixée par la charte / *pas de solution identifiée pour fixer la fin du processus sans horloge*\], le contenu est publié. Un refus doit citer le passage en cause et la règle enfreinte.
+- **Scénario** : Le groupe a voté la publication de sa proposition. Avant qu'elle soit soumise au soutien de tous, des membres tirés au sort contrôlent deux choses : qu'elle respecte les principes de la communauté, et qu'elle cite les textes dont elle reprend des passages. Ils ne jugent pas l'opportunité de la proposition : cela, ce sont les Jetons de Priorité (pour les Problèmes) ou le Jugement Majoritaire (pour les Propositions d’Action) des membres de la communauté qui le diront. S'ils ne disent rien \[au terme de la durée fixée par la charte / *pas de solution identifiée pour fixer la fin du processus sans horloge*\], le contenu est publié. Un refus doit citer le passage en cause et la règle enfreinte.
 - **Fiche** : rKA Scénario 47 Contrôler la conformité d'une proposition avant sa soumission
 
 ## Cas d'utilisation 4 : Discuter
