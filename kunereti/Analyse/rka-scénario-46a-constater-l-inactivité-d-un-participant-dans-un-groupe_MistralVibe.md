@@ -1,7 +1,7 @@
+---
 statut: brouillon  
 para: projet  
 domaines:
-
 - recherche  
 auteurs:
 - Michaël Launay
@@ -19,12 +19,12 @@ themes:
 - workflow
 - kuneagi  
 resume: 'Bob n''a plus contribué au groupe de travail (vote ou amendement) depuis la durée maximale d''inactivité fixée par la charte. L''échéance est dépassée : Bob est évincé du groupe, la première personne de la liste d''attente est admise à sa place, et la sortie déclenche l''appréciation réciproque du comportement coopératif.'  
-schema\_version: 1  
+schema_version: 1  
 uid: 01M9ZHB7K4P9R2T5W8X3Y6A1CD  
-date\_creation: 2026-12-09  
+date_creation: 2026-12-09  
 langue: fr  
-date\_modification: 2026-12-09  
-metadata\_verifiees: false
+date_modification: 2026-12-09  
+metadata_verifiees: false
 
 ---
 
@@ -77,4 +77,4 @@ sequenceDiagram
 
 Dans KuneAgi, et dans la version de reteKuneAgi avec une horloge centrale,  une minuterie évince les participants inactifs. Sans serveur, personne ne déclenche rien tout seul : une échéance est un fait que tous peuvent lire dans l'historique, et c'est une participante du groupe qui la fait constater ; le système ne fait que vérifier que la demande est fondée. L'éviction pour inactivité n'est pas pour autant un vote d'exclusion (scénario 44) : elle ne juge pas un comportement, elle constate une absence de contribution, vérifiable par chaque application. L'inactivité du groupe entier, elle, est traitée à part (scénario 46b).
 
-Cas d'utilisation : « Co-écrire une proposition en groupe de travail ». Retour à l'analyse : \[\[rKA Analyse\]\].
+Cas d'utilisation : « Co-écrire une proposition en groupe de travail ». Retour à l'analyse : [[rKA Analyse]].
