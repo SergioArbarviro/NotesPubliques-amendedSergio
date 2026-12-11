@@ -43,7 +43,7 @@ Le groupe de travail animé par Chloé autour du Problème « Les vélos se rend
 
 ## Prérequis
 
-- La charte fixe la durée maximale d'inactivité d'un groupe (60 jours par défaut, valeur héritée de KuneAgi) et le délai d'avertissement avant l'échéance (15 jours par défaut), et la date est disponible \[par une horloge commune / *sans horloge centrale, seuls les fichiers signés datés de l'historique font foi*\].
+- La charte fixe la durée maximale d'inactivité d'un groupe (45 jours par défaut) et le délai d'avertissement avant l'échéance (15 jours par défaut), et la date est disponible \[par une horloge commune / *sans horloge centrale, seuls les fichiers signés datés de l'historique font foi*\].
 - L'activité d'un groupe se lit dans l'historique par ses dates : date de création du groupe, date où le quorum a été atteint pour la dernière fois, date d'adoption de la dernière version du document sur lequel le groupe travaillait (Problème ou Proposition d'Action, selon la nature de ce document).
 - Le groupe n'a pas encore publié son document : la publication amène à la clôture naturelle du groupe (scénario 31). Si elle a eu lieu, le groupe n'existe plus et ce scénario ne s'applique pas.
 
