@@ -7,7 +7,7 @@ confidentialite: publique
 publication:
   - notes-publiques
 rag: true
-titre: 'rKA Scénario 20 : Dépouiller le scrutin de Jugement Majoritaire et produire la nouvelle version'
+titre: 'rKA Scénario 20 — Dépouiller le scrutin de Jugement Majoritaire et produire la nouvelle version'
 type: document
 themes:
   - genie-logiciel
@@ -15,7 +15,7 @@ themes:
   - democratie
   - cryptographie
   - reteKuneAgi
-resume: 'Scénario de clôture et de dépouillement du Jugement Majoritaire : liste des bulletins figée, calcul déterministe reproductible par les participants, résultat co-signé et fusion des amendements retenus pour produire une nouvelle version du document.'
+resume: 'À la clôture du scrutin sur les amendements concurrents, l’application fige la liste des bulletins reçus, calcule les résultats selon le Jugement Majoritaire et produit une nouvelle version du document en appliquant les amendements retenus. Le calcul est reproductible et vérifiable par les participants.'
 schema_version: 1
 langue: fr
 metadata_verifiees: false
@@ -25,51 +25,51 @@ metadata_verifiees: false
 
 ## Résumé
 
-À la clôture du scrutin de Jugement Majoritaire, la liste des bulletins reçus est figée. Le dépouillement détermine, pour chaque ensemble d’amendements concurrents portant sur les mêmes passages, la version retenue : celle qui obtient la meilleure mention médiane.
+À la fin de la période de vote, les participants du groupe de travail disposent des résultats du scrutin de Jugement Majoritaire portant sur les amendements concurrents et le texte d’origine.
 
-Chaque participant peut reproduire le calcul sur son propre appareil. Le résultat n'est valable que lorsqu'il a été co-signé par plusieurs participants l'ayant vérifié. Les amendements retenus sont alors appliqués au texte de départ pour produire une nouvelle version du Problème ou de la Proposition d’Action.
+Le scrutin se clôt au terme de la durée du vote fixée au démarrage du groupe (scénario 14b) ou, pour les itérations suivantes, au terme de la durée du vote fixée lors de l’itération précédente (scénario 21).
 
-En l’absence de jugement sur un amendement, le texte d’origine est conservé par défaut.
+L’application fige alors la liste des bulletins reçus et calcule les résultats. Pour chaque ensemble d’amendements concurrents, la version retenue est celle dont la mention médiane est la meilleure. En l’absence de jugement sur un amendement, le texte d’origine est conservé par défaut.
 
-## Acteurs en jeu
+Les résultats sont présentés sous forme de visualisations permettant à chaque participant de vérifier le calcul et de le reproduire sur son propre appareil. Le résultat est signé par plusieurs participants et contrôlé par le vérificateur logiciel.
 
-- **Les participants du groupe de travail** : ils reproduisent le dépouillement et co-signent son résultat.
-- **L’autorité du groupe de travail** : elle administre le dépôt et effectue la fusion des amendements dont la transition a été reconnue comme légale.
-- **Le dépôt du groupe de travail** : il conserve les bulletins, la définition du scrutin, le résultat du dépouillement, les amendements et les différentes versions du document.
-- **Le vérificateur logiciel** : il contrôle la validité des fichiers et des transitions, et peut reproduire le calcul du dépouillement.
+Les amendements retenus sont ensuite appliqués au document pour produire une nouvelle version, qui devient la base de travail de l’itération suivante.
+
+## Acteurs
+
+- Les participants du groupe de travail, qui ont voté sur les amendements.
+- L’application reteKuneAgi, qui clôt le scrutin, calcule les résultats et produit la nouvelle version.
+- Le vérificateur logiciel, qui contrôle la validité du dépouillement et des transitions d’état.
+- L’autorité chargée de la fusion des amendements retenus dans le dépôt du groupe.
 
 ## Prérequis
 
-- Le groupe de travail fonctionne en mode avec amendements.
-- L'itération est arrivée à son terme et les amendements ont été soumis au scrutin de Jugement Majoritaire, conformément au scénario 19.
-- Les amendements portant sur les mêmes passages ont été regroupés dans les scrutins correspondants ; chaque scrutin compare les amendements concurrents et le texte d'origine.
-- Chaque scrutin comporte une définition précisant notamment les candidats, le corps électoral, la méthode de vote et les conditions de clôture.
-- Les bulletins sont des fichiers signés par leurs auteurs.
-- La version du texte servant de référence aux amendements est identifiable par son empreinte.
+- Le groupe de travail est actif.
+- Le document est travaillé en mode avec amendements.
+- Les amendements concurrents ont été soumis et enregistrés selon le scénario 18.
+- Les participants ont voté sur les amendements selon le scénario 19.
+- La durée du vote a été fixée au démarrage du groupe (scénario 14b) ou lors de l’itération précédente (scénario 21).
+- Les bulletins sont des fichiers signés.
 
-## Étapes du scénario
+## Déroulement
 
-1. **Clôturer le scrutin et figer les bulletins.**
+1. **Clôture du scrutin**
 
-   Lorsque la clôture du scrutin peut être établie conformément aux règles applicables, l'autorité du groupe signe l'opération de clôture.
+   Le scrutin se clôt au terme de la durée du vote fixée au démarrage du groupe (scénario 14b) ou, pour les itérations suivantes, au terme de la durée du vote fixée lors de l’itération précédente (scénario 21).
 
-   La liste des bulletins reçus est alors figée. Son empreinte est enregistrée dans la définition du scrutin. Un bulletin qui ne figure pas dans cette liste ne peut plus être pris en compte dans le dépouillement.
+   À cet instant, la liste des bulletins reçus est figée. Aucun nouveau bulletin ni remplacement de bulletin ne peut être pris en compte pour ce scrutin.
 
-2. **Vérifier les bulletins.**
+2. **Constitution de la liste des bulletins**
 
-   Le dépouillement écarte les bulletins qui ne satisfont pas aux conditions du scrutin, notamment :
-   - les bulletins émis par une personne qui ne figure pas dans le corps électoral ;
-   - les bulletins dont la signature est absente ou invalide ;
-   - les bulletins qui ne respectent pas le format attendu.
+   L’application rassemble les bulletins reçus avant la clôture du scrutin et vérifie leur signature ainsi que leur recevabilité.
 
-   Les bulletins valides sont ceux qui peuvent être pris en compte dans le calcul.
+   Les bulletins recevables constituent la base du dépouillement. Le scrutin ne comporte pas de quorum de participation.
 
-3. **Calculer le résultat du Jugement Majoritaire.**
+3. **Calcul des résultats du Jugement Majoritaire**
 
-   Pour chaque scrutin, le calcul porte sur les amendements concurrents et sur le texte d'origine.
+   Pour chaque scrutin portant sur des amendements concurrents, l’application calcule la mention médiane obtenue par chaque version soumise au jugement.
 
-   Chaque bulletin attribue une mention à chacune des versions en concurrence, parmi les sept mentions suivantes, classées de la meilleure à la moins bonne :
-
+   Les sept mentions possibles, ordonnées de la meilleure à la moins bonne, sont :
    - Excellent ;
    - Très bien ;
    - Bien ;
@@ -78,124 +78,103 @@ En l’absence de jugement sur un amendement, le texte d’origine est conservé
    - Insuffisant ;
    - À rejeter.
 
-   Pour chaque version, le dépouillement détermine la mention médiane à partir de l'ensemble des mentions valides qui lui ont été attribuées.
+   La version retenue est celle dont la mention médiane est la meilleure, selon les règles de calcul du Jugement Majoritaire.
 
-   La version dont la mention médiane est la meilleure est retenue. En cas d'égalité de mention médiane, le dépouillement applique la règle de départage du Jugement Majoritaire.
+4. **Traitement de l’absence de jugement**
 
-   En l'absence de jugement sur un amendement, le texte d'origine est conservé par défaut.
+   Lorsqu’un participant n’a pas exprimé de jugement sur un amendement, cette absence de jugement ne vaut ni approbation ni rejet.
 
-4. **Rendre le résultat lisible et vérifiable.**
+   En l’absence de jugement sur un amendement, le texte d’origine est conservé par défaut.
 
-   Le résultat du scrutin est enregistré dans sa définition.
+5. **Présentation des résultats**
 
-   Pour chaque amendement et pour le texte d'origine, l'application présente une visualisation des jugements reçus :
-   - les différentes mentions sont représentées par des couleurs ;
-   - les jugements sont représentés sous forme d'une barre horizontale, dans l'ordre des mentions ;
-   - la mention médiane apparaît sous la forme d'une droite verticale.
+   L’application présente les résultats de chaque scrutin sous forme d’une visualisation en couleurs : chaque mention est représentée par une couleur et les jugements sont ordonnés sur une barre horizontale.
 
-   Cette représentation permet de visualiser la distribution des jugements et de comprendre comment la mention médiane détermine le résultat.
+   La médiane apparaît sous la forme d’une droite verticale. Son intersection avec la représentation des jugements permet de visualiser la mention médiane et de comprendre le résultat.
 
-5. **Faire reproduire le dépouillement par les participants.**
+   Chaque participant peut refaire le calcul sur son téléphone ou son ordinateur à partir des bulletins disponibles.
 
-   Après synchronisation avec le dépôt du groupe, chaque participant peut refaire le calcul sur son téléphone ou son ordinateur, à partir :
-   - de la définition du scrutin ;
-   - de l'empreinte de la liste figée des bulletins ;
-   - des bulletins valides ;
-   - de la règle de calcul du Jugement Majoritaire.
+6. **Signature du résultat**
 
-   Le calcul étant déterministe, tous les participants qui l'effectuent correctement doivent obtenir le même résultat.
+   Le résultat du dépouillement est enregistré sous forme d’un fichier signé par plusieurs participants.
 
-6. **Co-signer le résultat.**
+   Le nombre de co-signatures nécessaires reste à fixer.
 
-   Les participants qui ont reproduit le dépouillement et obtenu le même résultat le co-signent.
+7. **Contrôle par le vérificateur logiciel**
 
-   Le résultat ne devient valable que lorsque le nombre de co-signatures exigé est atteint. En l'absence de cette co-signature, le résultat ne peut pas produire de transition légale.
+   Le vérificateur logiciel contrôle notamment :
+   - la conformité des bulletins pris en compte ;
+   - la reproductibilité du calcul du Jugement Majoritaire ;
+   - la cohérence entre les résultats calculés et les amendements déclarés retenus ;
+   - la légalité des transitions d’état des amendements.
 
-7. **Valider les transitions des amendements.**
+   Il refuse toute écriture qui ne respecte pas les règles définies.
 
-   Le vérificateur logiciel contrôle que le résultat du scrutin est valide et que les transitions correspondantes sont autorisées.
+8. **Application des amendements retenus**
 
-   L'amendement retenu peut alors passer à l'état `accepted`. Les amendements non retenus passent à l'état `rejected`.
+   L’autorité chargée de la fusion applique les amendements retenus au texte d’origine.
 
-   Lorsque le texte d'origine est retenu, ou qu'aucun amendement n'a reçu de jugement, aucun amendement n'est appliqué au passage concerné.
+   Les amendements retenus passent à l’état `accepted` et les amendements concurrents non retenus passent à l’état `rejected`.
 
-8. **Appliquer les amendements retenus.**
+   En l’absence de jugement sur un amendement, le texte d’origine correspondant est conservé.
 
-   Une fois les transitions validées, l'autorité du groupe fusionne les amendements retenus dans le document.
+9. **Production de la nouvelle version**
 
-   Les sections concernées sont mises à jour et leurs empreintes recalculées. Les passages qui ne font l'objet d'aucune modification retenue restent inchangés.
+   L’application enregistre la nouvelle version du document dans le dépôt du groupe.
 
-   Chaque modification de la nouvelle version conserve une référence vers l'amendement et le scrutin qui l'ont produite.
+   Elle met à jour les empreintes des fichiers concernés. Chaque modification conserve une référence à l’amendement et au scrutin dont elle résulte.
 
-9. **Publier la nouvelle version dans le dépôt du groupe.**
+   Cette nouvelle version devient la version de référence pour la suite du travail du groupe, notamment pour le scénario 21.
 
-   La nouvelle version du Problème ou de la Proposition d’Action est enregistrée dans le dépôt du groupe de travail.
+## Diagramme de séquence
 
-   Elle devient la version de référence pour la suite du travail collectif. Elle sera soumise au vote du groupe sur la publication du contenu ou la poursuite du travail, conformément au scénario 21.
-
-## Diagramme de séquence Mermaid
-
-```mermaid
+```mermaid id="r20dep"
 sequenceDiagram
-    participant A as Autorité du groupe
-    participant D as Dépôt du groupe
     participant P as Participants
+    participant A as Application rKA
     participant V as Vérificateur logiciel
+    participant D as Dépôt du groupe
+    participant U as Autorité chargée de la fusion
 
-    A->>D: Signe la clôture du scrutin
-    D->>D: Fige la liste des bulletins et son empreinte
-    D->>D: Vérifie les bulletins
-    D->>D: Calcule les mentions médianes et le résultat
-
-    P->>D: Synchronisent les données du scrutin
-    P->>P: Reproduisent le dépouillement
-    P->>D: Co-signent le résultat
-
-    D->>V: Soumet le résultat et les co-signatures au contrôle
-    V->>V: Vérifie le calcul et la légalité des transitions
-    V-->>D: Confirme les transitions autorisées
-
-    A->>D: Fusionne les amendements retenus
-    D->>D: Met à jour les sections et leurs empreintes
-    D->>D: Enregistre la nouvelle version
-    D-->>P: Rend disponible la nouvelle version
+    Note over P,A: Durée du vote fixée au scénario 14b ou 21
+    A->>A: Clôture le scrutin à l'échéance
+    A->>D: Fige la liste des bulletins reçus
+    A->>A: Vérifie les signatures et la recevabilité des bulletins
+    A->>A: Calcule les mentions médianes
+    A->>A: Détermine les amendements retenus
+    Note over A: En l'absence de jugement, le texte d'origine est conservé
+    A-->>P: Présente les résultats et les visualisations
+    P->>P: Peut reproduire le calcul localement
+    P->>D: Co-signe le résultat du dépouillement
+    D->>V: Soumet le résultat au contrôle
+    V->>V: Vérifie le calcul et les transitions d'état
+    V-->>D: Valide le résultat
+    D->>U: Rend disponibles les amendements retenus
+    U->>D: Applique les amendements retenus
+    U->>D: Marque les amendements retenus accepted
+    U->>D: Marque les autres amendements rejected
+    D->>D: Enregistre la nouvelle version et ses empreintes
+    D-->>P: Rend disponible la nouvelle version de référence
 ```
 
 ## Conclusion
 
-Le dépouillement du Jugement Majoritaire permet de déterminer, de façon reproductible et vérifiable par les participants, quels amendements sont retenus pour chaque ensemble de passages concurrents.
+Le dépouillement du Jugement Majoritaire permet de départager les amendements concurrents et de produire une nouvelle version du document.
 
-La co-signature du résultat garantit que celui-ci ne dépend pas de la confiance accordée à une application ou à une autorité particulière : plusieurs participants doivent avoir pu refaire le calcul et en confirmer le résultat.
+Le scrutin se clôt au terme de la durée du vote fixée au démarrage du groupe ou lors de l’itération précédente. La liste des bulletins reçus est alors figée. Le calcul est reproductible par les participants et contrôlé par le vérificateur logiciel.
 
-L'autorité du groupe n'intervient ensuite que pour exécuter la fusion des amendements dont l'acceptation a été validée par le processus. Elle ne décide pas elle-même des amendements à retenir.
+Les amendements retenus sont appliqués au document ; les autres sont rejetés. En l’absence de jugement sur un amendement, le texte d’origine est conservé par défaut.
 
-La nouvelle version du document est enfin soumise au processus de clôture de l'itération décrit dans le scénario 21.
+La nouvelle version, enregistrée avec ses empreintes et les références aux amendements et scrutins correspondants, devient la base de travail de l’itération suivante (scénario 21).
 
 ## Points restant à préciser
 
-- **Clôture du scrutin sans serveur de temps central** : le scrutin doit être clos au terme de la durée prévue, mais aucun mécanisme n'est actuellement spécifié pour déterminer de façon univoque et incontestable cet instant en l'absence d'horloge centrale.
-- **Nombre de co-signatures requis** : le nombre exact de participants devant co-signer le résultat reste à préciser.
+1. **Clôture du scrutin sans horloge centrale :** la durée du vote est désormais déterminée, mais il reste à établir comment fixer de manière univoque et incontestable l’instant de clôture du scrutin en l’absence d’horloge centrale.
+2. **Nombre de co-signatures :** déterminer le nombre de signatures nécessaires pour valider le résultat du dépouillement.
 
 ## Références
 
-- Présentation générale de reteKuneAgi :
-  - § 5.7 — Le travail par itérations ;
-  - § 5.8 — Le jugement majoritaire dans le vote sur les amendements.
-- rKA Analyse :
-  - Scénario 18 — Préparer et soumettre un amendement ;
-  - Scénario 19 — Voter les amendements au jugement majoritaire ;
-  - Scénario 20 — Dépouiller le scrutin de Jugement Majoritaire et produire la nouvelle version ;
-  - Scénario 21 — Clore l'itération : publier ou continuer.
-- rKA Glossaire métier :
-  - Amendement ;
-  - Empreinte ;
-  - Scrutin ;
-  - Bulletin ;
-  - Jugement majoritaire ;
-  - Mention ;
-  - Dépouillement ;
-  - Co-signature ;
-  - Autorité ;
-  - Vérificateur.
-- KuneReti :
-  - Scénario 20 — Dépouiller le scrutin et produire la nouvelle version.
+- Présentation générale de reteKuneAgi.
+- Analyse succincte de reteKuneAgi : scénarios 14b, 18, 19, 20 et 21.
+- Glossaire métier de reteKuneAgi : Amendement, Jugement Majoritaire, Itération, Mode avec amendements, Version.
+- KuneReti, scénario 20 — Dépouiller le scrutin de Jugement Majoritaire et produire la nouvelle version.
