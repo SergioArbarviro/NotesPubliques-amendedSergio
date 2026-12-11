@@ -1,151 +1,132 @@
 ---
-titre: Ouvrir un groupe de travail
-numero: 14b
+statut: brouillon
+para: projet
+domaines:
+  - recherche
+confidentialite: publique
+publication:
+  - notes-publiques
+rag: true
+titre: 'rKA Scénario 14b — Ouvrir un groupe de travail'
+type: document
+themes:
+  - genie-logiciel
+  - scenarios
+  - democratie
+  - cryptographie
+  - reteKuneAgi
+resume: 'Après validation de son contenu par la modération distribuée, Alice ouvre un groupe de travail. Elle en choisit les modalités de contrôle de composition et d’écriture collaborative, ainsi que, conjointement, les durées de la période de modification et du vote de la première itération, parmi les options définies dans la Charte. Le groupe est recensé dans le dépôt de communauté et devient actif lorsque son quorum est atteint.'
+schema_version: 1
+langue: fr
+metadata_verifiees: false
 ---
 
-# rKA Scénario 14b — Ouvrir un groupe de travail
+# Ouvrir un groupe de travail
 
 ## Résumé
 
-Après validation d'un Problème ou d'une Proposition d'Action par la Modération distribuée (scénario 41), l'application ouvre le groupe de travail correspondant.
+Une fois le contenu d’Alice validé par la modération distribuée, l’application ouvre un groupe de travail : un dépôt est créé et la première version du contenu (Problème ou Proposition d’Action) d’Alice y est enregistrée.
 
-Elle crée un dépôt pour ce groupe et y enregistre la première version du document, découpée en sections. Le document comprend notamment une section consacrée à son titre et une autre consacrée à son résumé.
+Alice choisit les caractéristiques du groupe de travail : son mode de contrôle de sa composition (aucun, a priori, a posteriori, ou les deux), le mode d’écriture collaborative de la première itération (mode wiki par défaut), ainsi que, conjointement, les durées de la période de modification et du vote de cette première itération, parmi les options définies dans la Charte. Les valeurs par défaut de ces deux durées sont précisées dans le Glossaire métier.
 
-Alice, qui a publié le document, choisit les modalités de fonctionnement du groupe :
-- le contrôle de la composition du groupe : a priori, a posteriori, ou les deux ;
-- le mode d'écriture collaborative de la première itération ;
-- la durée de cette première itération.
-
-Le groupe est recensé dans le dépôt de la communauté. Il attend que d'autres membres le rejoignent et devient actif lorsque le quorum fixé par la Charte est atteint.
+Le groupe est recensé dans le dépôt de communauté et attend ses participants. Lorsque le groupe atteint le quorum fixé par le dépôt de la communauté, il devient actif et peut amender le contenu initial proposé par Alice.
 
 ## Acteurs
 
-- **Alice** : membre ayant publié le Problème ou la Proposition d'Action à l'origine du groupe de travail.
-- **Application rKA** : crée le dépôt du groupe, y enregistre le document et recense le groupe dans le dépôt de la communauté.
-- **Autres membres** : peuvent rejoindre le groupe de travail.
+- Alice, membre et première participante du groupe.
+- Application reteKuneAgi.
+- Dépôt du groupe de travail.
+- Dépôt de communauté.
+- Vérificateur logiciel.
 
 ## Prérequis
 
 - Alice est membre de la communauté.
-- Alice a créé et publié un Problème ou une Proposition d'Action, selon le scénario 14a.
-- Le contenu a été validé par la Modération distribuée, selon le scénario 41.
-- La Charte définit les paramètres quantitatifs applicables aux groupes de travail, notamment :
-  - le nombre maximal de participants (12 par défaut) ;
-  - le quorum nécessaire pour activer un groupe (3 par défaut) ;
-  - le nombre maximal de groupes auxquels un membre peut participer (5 par défaut) ;
-  - la durée par défaut de la première itération (14 jours).
+- Alice a créé un Problème ou une Proposition d’Action selon le scénario 14a.
+- Le contenu a été validé par la modération distribuée selon le scénario 41.
+- Le dépôt de communauté contient la Charte et les paramètres quantitatifs nécessaires à la création et au fonctionnement des groupes de travail.
 
 ## Déroulement
 
-1. **Déclenchement de l'ouverture du groupe**
+1. **Déclenchement de l’ouverture du groupe**
 
-   À la suite de la validation du document par la Modération distribuée (scénario 41), l'application ouvre le groupe de travail correspondant au Problème ou à la Proposition d'Action publié par Alice.
+   À la suite de la validation du contenu d’Alice par la modération distribuée, l’application ouvre le processus de création du groupe de travail associé à ce contenu.
 
-2. **Choix du contrôle de la composition du groupe**
+2. **Choix du contrôle de composition**
 
-   L'application demande à Alice de choisir le mode de contrôle de la composition du groupe :
+   Alice choisit le mode de contrôle de la composition du groupe parmi les quatre possibilités suivantes :
+   - aucun ;
+   - a priori ;
+   - a posteriori ;
+   - les deux (a priori et a posteriori).
 
-   - **Contrôle a priori** : les demandes d'admission de nouveaux participants sont soumises au vote des participants déjà présents dans le groupe.
-   - **Contrôle a posteriori** : les participants peuvent voter sur l'exclusion d'un participant déjà admis.
-   - **Les deux contrôles** : les deux mécanismes précédents sont activés.
+3. **Choix du mode d’écriture collaborative**
 
-   Les modalités de ces contrôles sont décrites dans le scénario 44.
+   Alice choisit le mode d’écriture collaborative utilisé pendant la première itération :
+   - mode wiki ;
+   - mode avec amendements.
 
-3. **Choix du mode d'écriture collaborative**
+   Le mode wiki est proposé par défaut.
 
-   L'application demande à Alice de choisir le mode d'écriture collaborative de la première itération :
+4. **Choix conjoint des durées de la première itération**
 
-   - **Mode wiki** : chaque modification enregistrée produit une nouvelle version du document, sans validation préalable par un vote.
-   - **Mode avec amendements** : les participants travaillent chacun de leur côté sur des modifications, qui sont ensuite soumises à un vote pour déterminer celles qui seront intégrées au document.
+   Alice choisit conjointement la durée de la période de modification et la durée du vote, parmi les combinaisons proposées par la Charte.
 
-   Le mode wiki est le mode par défaut.
+   Les valeurs par défaut de ces deux durées sont précisées dans le Glossaire métier.
 
-4. **Choix de la durée de la première itération**
+5. **Création du dépôt du groupe**
 
-   L'application demande à Alice de choisir la durée de la première itération. La durée par défaut est de 14 jours.
+   L’application crée un dépôt propre au groupe de travail. Elle y enregistre la première version du contenu d’Alice, organisée en sections, ainsi que la notice du dépôt décrivant les caractéristiques du groupe et les modalités de sa première itération.
 
-5. **Création du dépôt du groupe de travail**
+6. **Inscription d’Alice comme première participante**
 
-   L'application crée un dépôt propre au groupe de travail.
-
-   Elle y enregistre :
-   - une notice décrivant le groupe et ses modalités de fonctionnement, signée ;
-   - la première version du document publié par Alice, découpée en fichiers correspondant à ses sections.
-
-   Le document comprend notamment une section pour le titre et une section pour le résumé. Ces deux éléments font donc partie du document lui-même, au même titre que ses autres sections.
-
-   La notice indique notamment les modalités de contrôle de la composition du groupe, le mode d'écriture collaborative et la durée de la première itération.
-
-6. **Inscription d'Alice comme première participante**
-
-   Alice est inscrite dans le groupe de travail comme première participante. Elle en est le premier membre actif.
+   Alice est inscrite comme première participante du groupe de travail.
 
 7. **Publication du dépôt du groupe**
 
-   L'application publie le dépôt du groupe de travail sur les forges utilisées par la communauté.
+   L’application publie le dépôt du groupe de travail sur les forges de la communauté, conformément aux modalités générales de création d’un dépôt.
 
-8. **Recensement du groupe dans le dépôt de la communauté**
+8. **Recensement du groupe dans le dépôt de communauté**
 
-   L'application inscrit le groupe de travail dans le dépôt de la communauté.
+   L’application inscrit le groupe de travail dans le dépôt de communauté. Le groupe est alors recensé, mais n’est pas encore actif : il attend que d’autres membres le rejoignent.
 
-   Le groupe est alors créé, mais n'est pas encore actif : il attend que d'autres membres le rejoignent.
+9. **Activation du groupe au quorum**
 
-9. **Constitution et activation du groupe**
-
-   D'autres membres peuvent demander à rejoindre le groupe, selon les modalités décrites dans le scénario 15.
-
-   Le groupe ne peut accueillir plus de 12 participants par défaut. Lorsque cette limite est atteinte, les nouveaux candidats peuvent être inscrits sur une liste d'attente.
-
-   Lorsque le nombre de participants atteint le quorum fixé par la Charte — 3 par défaut —, le groupe devient actif et sa première itération commence. Les participants peuvent alors commencer à travailler sur le document.
+   Les autres membres peuvent rejoindre le groupe selon le scénario 15. Lorsque le nombre de participants atteint le quorum défini dans les paramètres quantitatifs de la Charte, le groupe devient actif et peut commencer à amender le contenu initial proposé par Alice.
 
 ## Diagramme de séquence
 
-```mermaid
+```mermaid id="93i7kr"
 sequenceDiagram
-    actor Alice
+    participant Alice
     participant App as Application rKA
     participant DG as Dépôt du groupe
-    participant DC as Dépôt de la communauté
-    actor Membres as Autres membres
+    participant DC as Dépôt de communauté
 
-    Note over Alice,App: Le document a été validé par la Modération distribuée (scénario 41)
-
-    App->>Alice: Demande de choix du contrôle de composition
-    Alice->>App: Choix du contrôle a priori, a posteriori ou des deux
-
-    App->>Alice: Demande de choix du mode d'écriture collaborative
-    Alice->>App: Choix du mode wiki ou avec amendements
-
-    App->>Alice: Demande de choix de la durée de la première itération
-    Alice->>App: Durée choisie
-
-    App->>DG: Création du dépôt et enregistrement de la notice signée
-    App->>DG: Enregistrement de la première version du document et de ses sections
-    App->>DG: Inscription d'Alice comme première participante
-
-    App->>DC: Recensement du groupe de travail
-    Note over App,DC: Le groupe est créé et attend d'atteindre le quorum
-
-    Membres->>App: Demande d'inscription au groupe
-    Note over App,Membres: Admission des participants selon le scénario 15
-
-    alt Le quorum est atteint
-        App->>DC: Passage du groupe à l'état actif
-        Note over Alice,Membres: Début de la première itération
-    else Le quorum n'est pas atteint
-        Note over App,DC: Le groupe reste en attente de participants
-    end
+    Note over Alice,App: Contenu validé par la modération distribuée (scénario 41)
+    App->>Alice: Propose l'ouverture du groupe de travail
+    Alice->>App: Choisit le contrôle de composition
+    Alice->>App: Choisit le mode d'écriture collaborative
+    Alice->>App: Choisit conjointement les durées de modification et de vote
+    App->>DG: Crée le dépôt et enregistre le contenu initial
+    App->>DG: Crée la notice avec les caractéristiques du groupe
+    App->>DG: Inscrit Alice comme première participante
+    App->>DC: Recense le groupe de travail
+    Note over DG,DC: Le groupe attend d'autres participants
+    DC-->>App: Le quorum est atteint
+    App->>DG: Active le groupe de travail
+    Note over Alice,DG: Le groupe peut commencer à amender le contenu
 ```
 
 ## Conclusion
 
-Le scénario aboutit à la création d'un groupe de travail associé au Problème ou à la Proposition d'Action publié par Alice. Son dépôt contient la première version du document, structurée en sections, ainsi que la notice signée décrivant les modalités de fonctionnement du groupe.
+Le groupe de travail est créé après validation du contenu initial par la modération distribuée. Alice en choisit les modalités de contrôle de composition (aucun, a priori, a posteriori, ou les deux), le mode d’écriture collaborative et, conjointement, les durées de la période de modification et du vote de la première itération, parmi les options définies dans la Charte. Les valeurs par défaut de ces durées sont précisées dans le Glossaire métier.
 
-Le groupe est recensé dans le dépôt de la communauté et devient actif lorsque le quorum de participants fixé par la Charte est atteint. L'ouverture du groupe et son activation constituent donc deux étapes distinctes.
+Le groupe est ensuite recensé dans le dépôt de communauté. Il devient actif lorsque le quorum fixé par la Charte est atteint.
 
 ## Références
 
-- **Présentation générale de reteKuneAgi** : sections 4.2, 4.3, 4.4, 5.4, 5.6 et 5.7.
-- **rKA Analyse** : scénarios 14a, 14b, 15, 41 et 44.
-- **rKA Glossaire métier** : Charte, Dépôt, Notice, Groupe de travail, Participant, Itération, Mode wiki et Mode avec amendements.
-- **KuneReti — Scénario 14 : Ouvrir un groupe de travail** : référence pour la structure générale du scénario, sans reprise de son mécanisme de constitution à partir d'une idée mûre.
+- Présentation générale de reteKuneAgi.
+- Analyse succincte de reteKuneAgi : scénarios 14a, 14b, 15, 19, 20 et 21.
+- Glossaire métier de reteKuneAgi : Groupe de travail, Participant, Itération, Mode wiki, Mode avec amendements.
+- KuneReti, scénario 14 — Ouvrir un groupe de travail.
