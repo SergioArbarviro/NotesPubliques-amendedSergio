@@ -18,7 +18,7 @@ themes:
 - democratie
 - decentralisation
 - kuneagi
-resume: 'Glossaire métier de reteKuneAgi : communauté, membre, problème, proposition d'action, amendement, scrutin, bulletin, mention, jeton, agent et les autres termes du domaine.'
+resume: 'Glossaire métier de reteKuneAgi : communauté, membre, problème, proposition d''action, amendement, scrutin, bulletin, mention, jeton, agent et les autres termes du domaine.'
 schema_version: 1
 uid: 01M7AK890X92K64Q31SK54M489
 date_creation: 2026-11-13
@@ -73,6 +73,13 @@ metadata_verifiees: false
 | Durées par défaut de la première itération                                                                                              | 10 jours; 3 jours                                                                                                                       |
 | Durée d'un vote du groupe                                                                                                               | Choisie par le groupe à chaque itération                                                                                                |
 | Majorité qualifiée                                                                                                                      | 2/3                                                                                                                                     |
+| Valeurs possibles des mentions pour le Jugement Majoritaire, de la plus favorable à la moins favorable                                  | 1. Excellent                                                                                                                            | \
+|                                                                                                                                         | 2. Très bien                                                                                                                            | \
+|                                                                                                                                         | 3. Bien                                                                                                                                 | \
+|                                                                                                                                         | 4. Assez bien                                                                                                                           | \
+|                                                                                                                                         | 5. Passable                                                                                                                             | \
+|                                                                                                                                         | 6. Insuffisant                                                                                                                          | \
+|                                                                                                                                         | 7. À rejeter                                                                                                                            |
 | Valeurs numériques définition trois de conditions cumulatives pour qu’une Proposition d’Action soit sélectionnée                        | 1. Nombre de Jetons de Priorité reçus par le Problème auquel elle répond supérieur à : 20% du nombre total des membres de la communauté | \
 |                                                                                                                                         | 2. Mention médiane de la Proposition d’Action est supérieure ou égale à: “Bien”                                                         | \
 |                                                                                                                                         | 3. Nombre de jugements reçus par la Proposition d’Action supérieur ou égal à :  20% du nombre total des membres de la communauté        |
