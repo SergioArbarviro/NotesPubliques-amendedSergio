@@ -23,7 +23,7 @@ schema_version: 1
 uid: 01M9ZZ8F5NXR2K9C7T4WQ3HBDM
 date_creation: 2026-12-11
 langue: fr
-date_modification: 2026-12-11
+date_modification: 2026-12-18
 metadata_verifiees: false
 ---
 
@@ -48,7 +48,7 @@ La Proposition d'Action « Louer un garage à vélos mobile à la municipalité 
 
 1. Driss ouvre la Proposition d'Action « Louer un garage à vélos mobile à la municipalité », publiée et soumise au jugement de la communauté.
 2. Il a un avis mitigé sur cette Proposition d'Action : il a une mauvaise expérience de ces garages à vélos mobiles.
-3. Au Jugement Majoritaire, il lui attribue la mention « Passable », l'une des sept mentions, de « Excellent » à « À rejeter », la même échelle que pour les amendements (scénario 19).
+3. Au Jugement Majoritaire, il lui attribue la mention « Passable », l'une des sept que la charte définit (valeurs par défaut du Glossaire métier : Excellent, Très bien, Bien, Assez bien, Passable, Insuffisant, À rejeter), la même échelle que pour les amendements (scénario 19).
 4. L'application crée le fichier signé de son jugement.
 5. Le jugement de Driss est stocké sur le compte de Driss et sur le document de la Proposition d'Action.
 6. Chaque application recalcule, à partir des fichiers signés, la répartition des mentions reçues par la Proposition d'Action et sa mention médiane.
