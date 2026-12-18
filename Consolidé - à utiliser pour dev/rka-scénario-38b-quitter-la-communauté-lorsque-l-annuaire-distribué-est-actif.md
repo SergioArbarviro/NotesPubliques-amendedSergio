@@ -18,7 +18,7 @@ themes:
 - gouvernance
 - cryptographie
 - kuneagi
-resume: 'Scénario de départ d''un membre lorsque l''Annuaire Distribué est actif : substitution déterministe, case par case, de ses membres amont et aval, mise à jour de l''Image de l''Annuaire Distribué, notifications par messages privés et exécution des instructions par les membres concernés. Suivi des échanges par les seules métadonnées des messages privés, relance individuelle après trois jours sans réaction ; un membre "amont" ou "aval" défaillant est remplacé, sept jours après l'envoi initial, par un membre tiré au sort, jamais le membre qui part ; l''application ne contrôle pas les mises à jour des parts.'
+resume: 'Scénario de départ d''un membre lorsque l''Annuaire Distribué est actif : substitution déterministe, case par case, de ses membres amont et aval, mise à jour de l''Image de l''Annuaire Distribué, notifications par messages privés et exécution des instructions par les membres concernés. Suivi des échanges par les seules métadonnées des messages privés, relance individuelle après trois jours sans réaction ; un membre "amont" ou "aval" défaillant est remplacé, sept jours après l''envoi initial, par un membre tiré au sort, jamais le membre qui part ; l''application ne contrôle pas les mises à jour des parts.'
 schema_version: 1
 uid: 01M7AK89VGMPQ8GTD0868QZWGM
 date_creation: 2026-12-03
