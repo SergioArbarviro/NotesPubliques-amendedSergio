@@ -295,7 +295,7 @@ Les membres “amont” et les membres “aval” du membre démissionnaire, ex�
 ### 23. **Fusionner deux Problèmes concurrents**
 
 - **Acteur** : Émile, membre, puis les deux groupes
-- **Scénario** : Deux formulations de Problème, concurrentes, sur le stationnement des vélos (celles d’Alice et celle de Fatou) ont été publiées et se partagent les Jetons de Priorité. Émile propose de les réunir. Il ouvre un groupe de fusion à partir des deux dépôts, qui ont un ancêtre commun : les sections identiques sont reprises, les sections divergentes sont présentées côte à côte et deviennent des amendements concurrents, tranchés par le vote lors de la première itération.
+- **Scénario** : Deux formulations de Problème, concurrentes, sur le stationnement des vélos (celles d’Alice et celle de Fatou) ont été publiées et se partagent les Jetons de Priorité. Émile propose de les réunir. Il ouvre un groupe de fusion à partir des deux dépôts : les sections identiques sont reprises, les sections divergentes sont présentées côte à côte et deviennent des amendements concurrents, tranchés par le vote lors de la première itération.
 - **Fiche** : rKA Scénario 23 Fusionner deux Problèmes concurrents
 
 ### 44. **Admettre ou exclure un participant par un vote du groupe**
