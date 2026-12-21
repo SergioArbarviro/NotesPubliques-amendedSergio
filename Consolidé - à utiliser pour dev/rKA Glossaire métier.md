@@ -18,7 +18,7 @@ themes:
 - democratie
 - decentralisation
 - kuneagi
-resume: 'Glossaire métier de reteKuneAgi : communauté, membre, problème, proposition d'action, amendement, scrutin, bulletin, mention, jeton, agent et les autres termes du domaine.'
+resume: 'Glossaire métier de reteKuneAgi : communauté, membre, problème, proposition d''action, amendement, scrutin, bulletin, mention, jeton, agent et les autres termes du domaine.'
 schema_version: 1
 uid: 01M7AK890X92K64Q31SK54M489
 date_creation: 2026-11-13
