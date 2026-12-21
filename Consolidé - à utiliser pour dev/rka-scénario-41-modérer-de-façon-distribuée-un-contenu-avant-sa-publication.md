@@ -18,12 +18,12 @@ themes:
 - gouvernance
 - securite
 - kuneagi
-resume: 'Scénario de modération a priori, option de la charte : tout nouveau contenu (Problème ou Proposition d''Action) est soumis à trois membres tirés au sort de façon vérifiable, hors de l''autrice, qui ne jugent que le respect des personnes et de la charte ; approbation tacite à l''échéance, l''égalité profitant aussi à la publication ; refus obligatoirement motivé, puis chiffré aux seuls modérateurs et à l''autrice ; avis publics signés au pseudonyme du modérateur ; transition contrôlée par le vérificateur avant fusion par une autorité.'
+resume: 'Scénario de modération a priori : tout nouveau contenu (Problème ou Proposition d''Action) est soumis à trois membres tirés au sort de façon vérifiable, hors de l''autrice, qui ne jugent que le respect des personnes et de la charte ; approbation tacite à l''échéance, l''égalité profitant aussi à la publication ; refus obligatoirement motivé, puis chiffré aux seuls modérateurs et à l''autrice ; avis publics signés au pseudonyme du modérateur ; transition contrôlée par le vérificateur avant fusion par une autorité.'
 schema_version: 1
 uid: 01M9ZEGR40BXSZN92Q9FPS3SH9
 date_creation: 2026-12-05
 langue: fr
-date_modification: 2026-12-18
+date_modification: 2026-12-21
 metadata_verifiees: false
 ---
 
@@ -43,7 +43,7 @@ La charte des Tilleuls prévoit que tout nouveau contenu est modéré avant d'ê
 
 ## Prérequis
 
-- La charte des Tilleuls active la Modération avant publication : tout nouveau contenu, comme la première version d'un Problème ou d'une Proposition d'Action, est relu avant d'être affiché ; elle fixe le nombre de modérateurs (trois par défaut) et la durée de la modération (quinze jours dans les spécifications de 2011 de KuneAgi, sept jours en 2017).
+- La charte des Tilleuls prévoit que tout nouveau contenu, comme la première version d'un Problème ou d'une Proposition d'Action, est relu avant d'être affiché ; elle fixe le nombre de modérateurs (trois par défaut) et la durée de la modération (quinze jours dans les spécifications de 2011 de KuneAgi, sept jours en 2017).
 - Une graine publique imprévisible est disponible pour le tirage, comme au scénario 3b.
 - Alice vient de publier la première version de son contenu (scénario 14a) ; il réside dans le dépôt de communauté.
 
