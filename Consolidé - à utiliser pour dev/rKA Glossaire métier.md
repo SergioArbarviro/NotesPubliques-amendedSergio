@@ -18,7 +18,7 @@ themes:
 - democratie
 - decentralisation
 - kuneagi
-resume: 'Glossaire métier de reteKuneAgi : communauté, membre, problème, proposition d''action, amendement, scrutin, bulletin, mention, jeton, agent et les autres termes du domaine.'
+resume: 'Glossaire métier de reteKuneAgi : communauté, membre, problème, proposition d'action, amendement, scrutin, bulletin, mention, jeton, agent et les autres termes du domaine.'
 schema_version: 1
 uid: 01M7AK890X92K64Q31SK54M489
 date_creation: 2026-11-13
@@ -84,6 +84,7 @@ metadata_verifiees: false
 | Valeurs numériques définition trois de conditions cumulatives pour qu’une Proposition d’Action soit sélectionnée                        | 1. Nombre de Jetons de Priorité reçus par le Problème auquel elle répond supérieur à : 20% du nombre total des membres de la communauté | \
 |                                                                                                                                         | 2. Mention médiane de la Proposition d’Action est supérieure ou égale à: “Bien”                                                         | \
 |                                                                                                                                         | 3. Nombre de jugements reçus par la Proposition d’Action supérieur ou égal à :  20% du nombre total des membres de la communauté        |
+| Nombre de co-signatures nécessaires pour valider la sélection d’une Proposition d’Action                                                | 3                                                                                                                                       |
 | Durée maximale d’inactivité d'un participant avant éviction de son groupe de travail                                                    | 30 jours                                                                                                                                |
 | Durée maximale d’inactivité d’un groupe de travail avant clôture                                                                        | 45 jours                                                                                                                                |
 | Durée au terme de laquelle l’Équipe de mise en œuvre d’une Proposition d’Action doit être constituée                                    | 7 jours                                                                                                                                 |
