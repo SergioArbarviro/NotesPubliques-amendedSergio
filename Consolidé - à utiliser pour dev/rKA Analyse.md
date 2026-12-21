@@ -363,7 +363,7 @@ Les membres “amont” et les membres “aval” du membre démissionnaire, ex�
 ### 28. **Signaler un contenu et le faire juger**
 
 - **Acteur** : Chloé, membre, puis un jury tiré au sort
-- **Scénario** : Chloé lit dans un fil un message insultant. Si le nombre de signalements faits par Chloé au cours des derniers 7 jours est inférieur au nombre maximal fixé par la charte, elle le signale. Il n'y a pas de modérateur attitré : un jury est tiré au sort parmi les membres et vote sur la décision de maintenir le message ou de le masquer. Masquer n'est pas effacer : le message n'est plus affiché, mais il reste dans l'historique. S'ils ne disent rien \[au terme de la durée fixée par la charte / *pas de solution identifiée pour fixer la fin du processus sans horloge*\], le contenu est maintenu publié. Une décision de masquage doit citer le passage en cause et la règle enfreinte.
+- **Scénario** : Chloé lit dans un fil un message insultant. Si le nombre de signalements faits par Chloé au cours des derniers 7 jours est inférieur au nombre maximal fixé par la charte, elle le signale. Il n'y a pas de modérateur attitré : un jury est tiré au sort parmi les membres et vote sur la décision de maintenir le message ou de le masquer. Masquer n'est pas effacer : le message n'est plus affiché, mais il reste dans l'historique et reste consultable par son auteur. S'ils ne disent rien \[au terme de la durée fixée par la charte / *pas de solution identifiée pour fixer la fin du processus sans horloge*\], le contenu est maintenu publié. Une décision de masquage doit citer le passage en cause et la règle enfreinte.
 - **Fiche** : rKA Scénario 28 Signaler un contenu et le faire juger
 
 ### 29. **Modifier un contenu dans un groupe multilingue**
