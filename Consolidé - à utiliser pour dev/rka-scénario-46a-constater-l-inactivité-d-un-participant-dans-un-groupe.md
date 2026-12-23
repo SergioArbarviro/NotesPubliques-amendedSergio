@@ -18,12 +18,12 @@ themes:
 - git
 - workflow
 - kuneagi  
-resume: 'Bob n''a plus contribué au groupe de travail (vote ou amendement) depuis la durée maximale d''inactivité fixée par la charte. L''échéance est dépassée : Bob est évincé du groupe, le scénario 15 s''applique pour l''admission d''un éventuel nouveau participant à partir de la liste d''attente, et la sortie déclenche l''appréciation réciproque du comportement coopératif.'  
+resume: 'Bob n''a plus contribué au groupe de travail (vote ou amendement) depuis la durée maximale d''inactivité fixée par la charte. L''échéance est dépassée : Bob est évincé du groupe et perd son statut d''autorité du dépôt de ce groupe, le scénario 15 s''applique pour l''admission d''un éventuel nouveau participant à partir de la liste d''attente, et la sortie déclenche l''appréciation réciproque du comportement coopératif.'  
 schema_version: 1  
 uid: 01M9ZHB7K4P9R2T5W8X3Y6A1CD  
 date_creation: 2026-12-09  
 langue: fr  
-date_modification: 2026-12-20  
+date_modification: 2026-12-23  
 metadata_verifiees: false
 
 ---
@@ -32,7 +32,7 @@ metadata_verifiees: false
 
 ## Résumé
 
-Bob n'a plus fait de contribution (vote ou amendement) au groupe de travail constitué autour du Problème « Les vélos se rendant à la Coopérative des Tilleuls ne peuvent pas être stockés au sec et en sécurité » depuis la durée maximale d'inactivité d'un participant dans un groupe, fixée par la charte. \[Le système le constate en comparant les dates / *Fatou, participante du groupe, le constate et demande l'éviction de Bob*\]. Bob est évincé du groupe de travail et en est informé ; le scénario 15 s'applique pour l'admission d'un éventuel nouveau participant à partir de la liste d'attente ; cette sortie déclenche l'appréciation réciproque du comportement coopératif (scénario 45).
+Bob n'a plus fait de contribution (vote ou amendement) au groupe de travail constitué autour du Problème « Les vélos se rendant à la Coopérative des Tilleuls ne peuvent pas être stockés au sec et en sécurité » depuis la durée maximale d'inactivité d'un participant dans un groupe, fixée par la charte. \[Le système le constate en comparant les dates / *Fatou, participante du groupe, le constate et demande l'éviction de Bob*\]. Bob est évincé du groupe de travail : il en est informé et perd son statut d'autorité du dépôt de ce groupe ; le scénario 15 s'applique pour l'admission d'un éventuel nouveau participant à partir de la liste d'attente ; cette sortie déclenche l'appréciation réciproque du comportement coopératif (scénario 45).
 
 ## Acteurs en jeu
 
@@ -54,7 +54,7 @@ Bob n'a plus fait de contribution (vote ou amendement) au groupe de travail cons
 1. Avertissement : avant l'échéance, pendant le délai fixé par la charte (15 jours par défaut), l'application de Bob l'avertit qu'il approche de la limite d'inactivité : il a le temps de l'éviter en contribuant.
 2. \[Le système compare la date actuelle fournie par l'horloge commune avec la date de la dernière contribution de Bob (vote ou amendement) au groupe de travail et constate qu'elle est supérieure à la durée fixée d'inactivité maximale d'un participant dans un groupe / *Fatou constate que Bob n'a pas fait de contribution (vote ou amendement) au groupe depuis la durée fixée d'inactivité maximale d'un participant dans un groupe. Elle demande l'éviction de Bob. Le système vérifie que la date de dernière contribution de Bob au groupe de travail remonte à une durée supérieure à cette durée, et donc que la demande est légale. Si c'est le cas,*\] Bob est évincé du groupe de travail.
 3. La transition n'est légale que si les dates de l'historique la justifient : le Vérificateur lit l'historique et contrôle que la dernière contribution signée de Bob remonte à plus que la durée fixée, un calcul que chaque application peut refaire. Sinon, la demande est rejetée et Bob reste participant du groupe.
-4. Une autorité du groupe fusionne l'éviction dans le dépôt du groupe : Bob est évincé du groupe de travail ; il en est informé, il reste membre de la communauté, et le nombre de groupes de travail auxquels il participe est diminué de 1.
+4. Une autorité du groupe fusionne l'éviction dans le dépôt du groupe : Bob est évincé du groupe de travail : il en est informé et perd son statut d'autorité du dépôt de ce groupe ; il reste membre de la communauté, et le nombre de groupes de travail auxquels il participe est diminué de 1.
 5. Le scénario 15 s'applique pour l'admission d'un éventuel nouveau participant à partir de la liste d'attente.
 6. Cette sortie déclenche l'appréciation réciproque du comportement coopératif entre Bob et les participants restants (scénario 45).
 
@@ -77,7 +77,7 @@ sequenceDiagram
     alt Demande légale, échéance dépassée
         V-->>G: Transition légale
         U->>G: Fusionne l'éviction de Bob
-        G-->>Bo: Évincé du groupe de travail, et informé
+        G-->>Bo: Évincé du groupe de travail, informé, perd son statut d'autorité du dépôt du groupe
         G-->>At: Admise dans le groupe, et informée (scénario 15)
         A->>A: Appréciation réciproque (scénario 45)
     else Demande rejetée

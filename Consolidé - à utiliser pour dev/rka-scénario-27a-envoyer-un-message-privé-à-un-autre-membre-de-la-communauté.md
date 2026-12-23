@@ -23,7 +23,7 @@ schema_version: 1
 uid: 01M7AK88Z8GE2TGWV3T2XC99PF
 date_creation: 2026-12-03
 langue: fr
-date_modification: 2026-12-21
+date_modification: 2026-12-23
 metadata_verifiees: false
 ---
 
@@ -75,6 +75,6 @@ sequenceDiagram
     AB->>B: Affiche le message
 ```
 
-Ce diagramme montre que le secret d'un message ne dépend pas de l'hébergeur : les forges ne voient que des fichiers chiffrés. Le dépôt de communauté n'est qu'un support de stockage et de synchronisation : il n'a pas besoin de connaître le contenu des messages pour les rendre disponibles, et l'envoi comme la lecture n'ont lieu qu'aux synchronisations des appareils, ce n'est pas une messagerie instantanée. Il a deux limites à dire aux membres : l'existence de l'échange est visible, et qui perd sa clé perd ses messages (scénario 4). Différence avec KuneReti, plus polyvalent : le message privé de reteKuneAgi transite par le dépôt de communauté, si bien que deux membres n'ont pas besoin de partager un dépôt pour s'écrire. Ce scénario ne couvre que le message d'un membre à un autre membre : le message entre la candidate et ses vérificateurs (scénario 27b) et les messages adressés par le système lors de l'admission dans, ou du départ de, l'Annuaire Distribué (scénarios 3c et 38b) reposent sur le même mécanisme de chiffrement et de dépôt, mais font l'objet de scénarios distincts. Un point reste à trancher : la conservation des messages chiffrés dans l'historique du dépôt après leur lecture (rien ne les efface de l'historique Git).
+Ce diagramme montre que le secret d'un message ne dépend pas de l'hébergeur : les forges ne voient que des fichiers chiffrés. Le dépôt de communauté n'est qu'un support de stockage et de synchronisation : il n'a pas besoin de connaître le contenu des messages pour les rendre disponibles, et l'envoi comme la lecture n'ont lieu qu'aux synchronisations des appareils, ce n'est pas une messagerie instantanée. Il a deux limites à dire aux membres : l'existence de l'échange est visible, et qui perd sa clé perd ses messages (scénario 4). Différence avec KuneReti, plus polyvalent : le message privé de reteKuneAgi transite par le dépôt de communauté, si bien que deux membres n'ont pas besoin de partager un dépôt pour s'écrire. Ce scénario ne couvre que le message d'un membre à un autre membre : le message entre la candidate et ses vérificateurs (scénario 27b), celui entre deux participants d'un même groupe de travail (scénario 27c) et les messages adressés par le système lors de l'admission dans, ou du départ de, l'Annuaire Distribué (scénarios 3c et 38b) reposent sur le même mécanisme de chiffrement et de dépôt, mais font l'objet de scénarios distincts. Un point reste à trancher : la conservation des messages chiffrés dans l'historique du dépôt après leur lecture (rien ne les efface de l'historique Git).
 
 Cas d'utilisation : « Discuter ». Retour à l'analyse : [[rKA Analyse]].

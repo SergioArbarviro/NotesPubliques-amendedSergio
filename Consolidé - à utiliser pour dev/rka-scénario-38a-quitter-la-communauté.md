@@ -18,12 +18,12 @@ themes:
 - gouvernance
 - cryptographie
 - kuneagi  
-resume: 'Scénario de démission d''un membre : demande signée, délai de réflexion, confirmation, révocation de la clé avec enregistrement de la date de sortie, sortie des groupes, retrait des jetons, historique attribué au pseudonyme et, en mode d''admission robuste, quarantaine appliquée par le hashcode du triplet identifiant.'  
+resume: 'Scénario de démission d''un membre : demande signée, délai de réflexion, confirmation, révocation de la clé avec enregistrement de la date de sortie, perte du statut d''autorité du dépôt de la communauté, sortie des groupes, retrait des jetons, historique attribué au pseudonyme et, en mode d''admission robuste, quarantaine appliquée par le hashcode du triplet identifiant.'  
 schema_version: 1  
 uid: 01M9ZEGR40NFK6P4WP2YXTJ2CT  
 date_creation: 2026-12-05  
 langue: fr  
-date_modification: 2026-12-18  
+date_modification: 2026-12-23  
 metadata_verifiees: false
 
 ---
@@ -32,7 +32,7 @@ metadata_verifiees: false
 
 ## Résumé
 
-Bob quitte la Coopérative des Tilleuls. Il confirme sa démission après un délai de réflexion \[au terme de la durée fixée par la charte / *lors de son deuxième passage sur l'interface de démission*\] ; sa clé est révoquée, il sort de ses groupes et ses jetons sont retirés. Ce qu'il a écrit reste attribué à son pseudonyme : un historique signé et copié ne s'efface pas. En mode d'admission robuste, une quarantaine l'empêche de revenir aussitôt sous une identité vierge et un nouveau pseudonyme, ou avec le même pseudonyme; en mode léger, il est impossible de la faire respecter.
+Bob quitte la Coopérative des Tilleuls. Il confirme sa démission après un délai de réflexion \[au terme de la durée fixée par la charte / *lors de son deuxième passage sur l'interface de démission*\] ; sa clé est révoquée, il perd son statut d'autorité du dépôt de la communauté, il sort de ses groupes et ses jetons sont retirés. Ce qu'il a écrit reste attribué à son pseudonyme : un historique signé et copié ne s'efface pas. En mode d'admission robuste, une quarantaine l'empêche de revenir aussitôt sous une identité vierge et un nouveau pseudonyme, ou avec le même pseudonyme; en mode léger, il est impossible de la faire respecter.
 
 ## Acteurs en jeu
 
@@ -53,7 +53,7 @@ Bob quitte la Coopérative des Tilleuls. Il confirme sa démission après un dé
 
 1. Bob choisit « Quitter la communauté » dans l'application. Elle lui présente les conséquences de sa décision, ce qui va se passer et ce qui ne peut pas être défait : la révocation de sa clé, son retrait des groupes de travail, le retrait de ses Jetons de Priorité, ses écrits qui resteront attribués à son pseudonyme, et ses bulletins des scrutins déjà clos qui resteront comptés.
 2. L'application dépose dans le dépôt de communauté une demande de démission signée. Bob dispose du délai de réflexion pour changer d'avis ; sans confirmation \[au terme de la durée fixée par la charte / *lors de son deuxième passage sur l'interface de démission*\], la demande est annulée et rien d'autre n'est écrit.
-3. Bob confirme sa démission. Le vérificateur contrôle la légalité de la transition, puis une autorité la fusionne dans le dépôt : la fiche de Bob passe à l'état `resigned`, sa clé publique est révoquée, avec la date, et, en mode d'admission robuste, son enregistrement dans la liste des membres reçoit la date à laquelle il a quitté la communauté.
+3. Bob confirme sa démission. Le vérificateur contrôle la légalité de la transition, puis une autorité la fusionne dans le dépôt : la fiche de Bob passe à l'état `resigned`, sa clé publique est révoquée, avec la date, et, en mode d'admission robuste, son enregistrement dans la liste des membres reçoit la date à laquelle il a quitté la communauté. En quittant la communauté, Bob perd son statut d'autorité du dépôt de la communauté.
 4. Il est retiré de ses groupes de travail ; les participants de chaque groupe apprécient son comportement coopératif (scénario 45), puis la première personne de chaque liste d'attente, si elle existe, prend sa place selon les règles de contrôle de la composition choisies par le groupe (scénario 15).
 5. Ses Jetons de Priorité, dont le nombre est fixé par la charte de la communauté, sont retirés. Ses bulletins des scrutins déjà clos restent comptés ; ceux des scrutins ouverts sont écartés.
 6. Ses contributions, messages et amendements restent dans l'historique, attribués à son pseudonyme, que les applications affichent désormais comme « ancien membre » : un historique signé et copié ne s'efface pas.
@@ -74,7 +74,7 @@ sequenceDiagram
     A->>C: Dépose la demande de démission signée
     B->>A: Confirme après le délai de réflexion
     U->>C: Fusionne la transition contrôlée par le vérificateur
-    C->>C: Fiche à resigned, clé révoquée, date de sortie enregistrée
+    C->>C: Fiche à resigned, clé révoquée, date de sortie enregistrée, statut d'autorité perdu
     C->>C: Retire les Jetons de Priorité
     C-->>G: Bob sort de ses groupes
     G->>G: Apprécie son comportement coopératif (scénario 45)
