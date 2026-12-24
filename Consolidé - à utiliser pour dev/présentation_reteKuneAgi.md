@@ -601,7 +601,7 @@ Un **scrutin** est un fichier qui fixe la question, les candidats, le mode de sc
 
 Le **dépouillement** est un calcul entièrement déterminé : il écarte les bulletins hors liste, mal signés ou arrivés après la clôture, puis applique la règle. Pour le jugement majoritaire, la règle de départage entre deux candidats de même mention doit être spécifiée sans aucune ambiguïté, pour que deux programmes différents trouvent exactement le même résultat. Ce résultat n'est valable qu'une fois recalculé et co-signé par plusieurs membres.
 
-Reste la question du temps : sans serveur, pas d'horloge commune. La clôture est donc elle-même un acte signé qui fige la liste des bulletins reçus. Un bulletin absent de cette liste est refusé, quelle que soit la date qu'il affiche ; un membre écarté à tort peut produire son bulletin signé comme preuve, et un jury peut annuler le scrutin.
+Reste la question du temps : sans serveur, pas d'horloge commune. La clôture est donc elle-même un acte signé qui fige la liste des bulletins reçus. Un bulletin absent de cette liste est refusé, quelle que soit la date qu'il affiche.
 
 | Niveau de secret | Comment                                                                                                                                     | Ce que cela garantit                                          | Ce que cela ne garantit pas                                             |
 |------------------|---------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------|-------------------------------------------------------------------------|
