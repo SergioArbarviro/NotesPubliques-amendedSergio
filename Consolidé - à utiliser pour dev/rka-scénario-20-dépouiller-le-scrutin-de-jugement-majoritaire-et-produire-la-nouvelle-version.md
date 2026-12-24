@@ -44,18 +44,19 @@ Le scrutin, qui ne comporte pas de quorum de participation, se clôt \[au terme 
 ## Prérequis
 
 - Le groupe travaille en mode avec amendements (scénarios 18 à 20), à l'issue d'une itération.
-- Les amendements ont été soumis (scénario 18) puis votés au jugement majoritaire (scénario 19) : chaque version en présence, du texte d'origine aux amendements concurrents d'un même passage, a reçu des mentions, parmi les sept que la charte définit (valeurs par défaut du Glossaire métier : Excellent, Très bien, Bien, Assez bien, Passable, Insuffisant, À rejeter), sur des bulletins signés.
+- Les amendements au texte d’origine, s’ils existent, ont été soumis (scénario 18) puis votés au jugement majoritaire (scénario 19) : chaque version en présence, du texte d'origine aux amendements concurrents d'un même passage, a reçu des mentions, parmi les sept que la charte définit (valeurs par défaut du Glossaire métier : Excellent, Très bien, Bien, Assez bien, Passable, Insuffisant, À rejeter), sur des bulletins signés.
 - La charte fixe le nombre de co-signatures qui valident le résultat du dépouillement (deux par défaut, Glossaire métier).
 
 ## Étapes du scénario
 
 1. Le scrutin se clôt \[au terme de la durée fixée au démarrage du groupe (scénario 14b) ou au terme de l'itération précédente (scénario 21) / *pas de solution identifiée pour fixer la fin du processus sans horloge*\] : la clôture est signée par l'autorité du groupe, ce qui fige l'empreinte de la liste des bulletins reçus ; un bulletin absent de cette liste est refusé, quelle que soit la date qu'il porte. Le scrutin ne comporte pas de quorum de participation : le dépouillement a lieu sur les bulletins de la liste figée, quel que soit leur nombre.
-2. Le dépouillement est calculé : l'amendement retenu est celui dont la mention médiane est la meilleure, avec application de l'algorithme (publié) du Jugement Majoritaire pour départager les ex-aequo.
-3. En l'absence de jugement sur un amendement, le texte d'origine est conservé par défaut : l'absence de jugement ne vaut ni approbation ni rejet.
-4. Les jugements sur chaque amendement sont représentés par une visualisation en couleurs (chaque mention ayant une couleur) sous forme d'une barre horizontale, en ordre croissant d'approbation et faisant apparaître la médiane sous forme d'une droite verticale (voir un exemple sur [cette page](https://mieuxvoter.fr/presse/mj-tracker-2027) de l'association « Mieux voter »). L'intersection de la droite verticale avec le graphique représentant les jugements reçus par chaque amendement fait apparaître la médiane, et rend ainsi visible la justification du choix.
-5. De surcroît, chaque participant peut refaire le calcul sur son téléphone ou son ordinateur ; les applications de plusieurs participants le refont, et si elles trouvent le même résultat, leurs propriétaires co-signent le résultat.
-6. Quand le nombre de co-signatures fixé par la charte (deux par défaut, Glossaire métier) est atteint, le Vérificateur valide la conformité formelle du dépouillement : la transition `accepted` de l'amendement gagnant devient légale, les autres amendements passant à `rejected`.
-7. L'autorité du groupe applique alors la fusion des amendements retenus dans le dépôt du groupe, ce qui produit la nouvelle version ; celle-ci conserve la trace des votes qui y ont mené, chaque modification portant référence à l'amendement retenu et au scrutin dont il résulte.
+2. En l’absence d’amendement, le texte d’origine est retenu en l’état et constitue  la nouvelle version.
+3. Le dépouillement est calculé : l'amendement retenu est celui dont la mention médiane est la meilleure, avec application de l'algorithme (publié) du Jugement Majoritaire pour départager les ex-aequo.
+4. En l'absence de jugement sur un amendement, le texte d'origine est conservé par défaut : l'absence de jugement ne vaut ni approbation ni rejet.
+5. Les jugements sur chaque amendement sont représentés par une visualisation en couleurs (chaque mention ayant une couleur) sous forme d'une barre horizontale, en ordre croissant d'approbation et faisant apparaître la médiane sous forme d'une droite verticale (voir un exemple sur [cette page](https://mieuxvoter.fr/presse/mj-tracker-2027) de l'association « Mieux voter »). L'intersection de la droite verticale avec le graphique représentant les jugements reçus par chaque amendement fait apparaître la médiane, et rend ainsi visible la justification du choix.
+6. De surcroît, chaque participant peut refaire le calcul sur son téléphone ou son ordinateur ; les applications de plusieurs participants le refont, et si elles trouvent le même résultat, leurs propriétaires co-signent le résultat.
+7. Quand le nombre de co-signatures fixé par la charte (deux par défaut, Glossaire métier) est atteint, le Vérificateur valide la conformité formelle du dépouillement : la transition `accepted` de l'amendement gagnant devient légale, les autres amendements passant à `rejected`.
+8. L'autorité du groupe applique alors la fusion des amendements retenus dans le dépôt du groupe, ce qui produit la nouvelle version ; celle-ci conserve la trace des votes qui y ont mené, chaque modification portant référence à l'amendement retenu et au scrutin dont il résulte.
 
 ## Diagramme de séquence Mermaid
 
