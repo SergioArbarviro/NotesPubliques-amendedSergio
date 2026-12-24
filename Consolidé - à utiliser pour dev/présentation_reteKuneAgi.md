@@ -427,7 +427,7 @@ Chaque Membre Actif du Groupe de Travail donne à chaque Amendement concurrent s
 
 Ce qui est nouveau n'est pas le scrutin, c'est sa vérification. En 2017, « Nova-Ideo calcule la médiane » : il fallait croire Nova-Ideo. Aujourd'hui un bulletin est un fichier signé par son auteur, la liste des votants est figée à l'ouverture, et le dépouillement est un calcul que chaque participant peut refaire sur son téléphone. Le résultat n'est valable que s'il est signé par plusieurs participants qui l'ont recalculé.
 
-Dans un groupe de douze, le vote est nominatif sous pseudonyme : chacun assume ses mentions devant ses pairs. Pour les scrutins de toute la communauté, les mentions restent scellées jusqu'à la clôture, afin que les premiers résultats n'influencent pas les derniers votants.
+Dans un groupe de travail, le vote est nominatif sous pseudonyme : chacun assume ses mentions devant ses pairs. 
 
 Une fois les votes sur les Amendements dépouillés, les modifications de texte retenues sont appliquées, une nouvelle version est produite. Cette nouvelle version est alors soumise au vote du Groupe de Travail pour choisir entre la publication immédiate de cette nouvelle version ou le démarrage d'une nouvelle itération d’un cycle d’amendement.
 
@@ -471,6 +471,8 @@ Les actions dans lesquelles la communauté s’engagent sont celles qu’elle a 
 2. dont la Proposition d’Action correspondante a une note médiane supérieure ou égale à un certain seuil (par exemple : un jugement médian supérieur ou égal à “Assez bien”).
 
 Dans les deux cas, les paramètres sont définis au départ et sont modifiables par la communauté.
+
+Les Jugements pour départager les Propositions d’Action concurrentes répondant à un même Problème sont publics. La justification est que, dans un Jugement Majoritaire, il n’y a aucun enjeu à savoir ce que pensent les autres, car il n’y a pas d’effet de seuil (comme ce le serait pour un scrutin majoritaire à deux tours).
 
 ## 5.12 La mise en œuvre des actions sélectionnées par la communauté
 
