@@ -49,7 +49,7 @@ L'itération est échue \[au terme de la durée fixée au démarrage du groupe (
 ## Étapes du scénario
 
 1. À l'échéance de la période de modification, les scrutins s'ouvrent : le calcul des recouvrements, fait sur le texte et non par un modèle de langage, regroupe en un seul scrutin les amendements qui portent sur les mêmes passages (KuneReti).
-2. Pour chaque scrutin, les candidats sont les amendements concurrents d'un même passage et le texte d'origine ; la liste des votants est figée au début de la période de vote.
+2. Pour chaque scrutin, les candidats sont les amendements concurrents d'un même passage et le texte d'origine ; la liste des votants est figée au début de la période de vote. Dans le cas où l’amendement X modifie les sections 1 et 2, l’amendement Y uniquement le même passage de 1 et l’amendement Z uniquement le même passage de 2, alors Y et Z sont séparément en concurrence contre X. L’amendement Y comprend : son texte modifié dans la section 1 et la section 2 d’origine. L’amendement Z comprend : la section 1 d’origine et son texte modifié dans 2.
 3. À sa synchronisation, l'application de Bob détecte les scrutins ouverts et lui indique le nombre de scrutins qui l'attendent : aucun serveur ne lui a rien poussé (scénario 25).
 4. Bob ouvre le scrutin : l'application affiche les versions concurrentes, avec l'intention et la justification de chaque amendement (scénario 18), de manière à permettre leur comparaison.
 5. Il attribue à chaque version une mention parmi les sept que la charte définit (valeurs par défaut du Glossaire métier : Excellent, Très bien, Bien, Assez bien, Passable, Insuffisant, À rejeter), le texte d'origine compris.
