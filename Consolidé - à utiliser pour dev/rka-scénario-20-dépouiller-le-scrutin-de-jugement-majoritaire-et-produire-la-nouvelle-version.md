@@ -31,11 +31,11 @@ metadata_verifiees: false
 
 ## Résumé
 
-Le scrutin, qui ne comporte pas de quorum de participation, se clôt \[au terme de la durée fixée au démarrage du groupe (scénario 14b) ou au terme de l'itération précédente (scénario 21) / *pas de solution identifiée pour fixer la fin du processus sans horloge*\] : la clôture, signée par l'autorité du groupe, fige l'empreinte de la liste des bulletins reçus. En l’absence d’amendement, le texte d’origine est retenu en l’état et constitue la nouvelle version. En présence d’amendements, le dépouillement est calculé : l'amendement retenu est celui dont la mention médiane est la meilleure, l'algorithme publié du Jugement Majoritaire départageant les ex-aequo, et en l'absence de jugement sur un amendement, le texte d'origine est conservé par défaut. Les jugements sur chaque amendement sont représentés par une visualisation en couleurs, sous forme d'une barre horizontale en ordre croissant d'approbation qui fait apparaître la médiane sous forme d'une droite verticale : la justification du choix est ainsi visible. De surcroît, chaque participant peut refaire le calcul sur son téléphone ou son ordinateur.  Le résultat du calcul est validé dans sa conformité formelle par le Vérificateur : l'autorité du groupe applique alors la fusion des amendements retenus dans le dépôt, la transition `accepted` de l'amendement gagnant devenant légale et les autres passant à `rejected`. Dans le cas avec amendements, la nouvelle version produite conserve la trace des votes qui y ont mené.
+Le scrutin, qui ne comporte pas de quorum de participation, se clôt \[au terme de la durée fixée au démarrage du groupe (scénario 14b) ou au terme de l'itération précédente (scénario 21) / *pas de solution identifiée pour fixer la fin du processus sans horloge*\] : la clôture, signée par l'autorité du groupe, fige l'empreinte de la liste des bulletins reçus. En l’absence d’amendement, le texte d’origine est retenu en l’état et constitue la nouvelle version. En présence d’amendements, le dépouillement est calculé : l'amendement retenu est celui dont la mention médiane est la meilleure, l'algorithme publié du Jugement Majoritaire départageant les ex-aequo, et en l'absence de jugement sur un amendement, le texte d'origine est conservé par défaut. Les jugements sur chaque amendement sont représentés par une visualisation en couleurs, sous forme d'une barre horizontale en ordre croissant d'approbation qui fait apparaître la médiane sous forme d'une droite verticale : la justification du choix est ainsi visible. De surcroît, chaque participant peut refaire le calcul sur son téléphone ou son ordinateur. Le résultat du calcul est validé dans sa conformité formelle par le Vérificateur : l'autorité du groupe applique alors la fusion des amendements retenus dans le dépôt, la transition `accepted` de l'amendement gagnant devenant légale et les autres passant à `rejected`. Dans le cas avec amendements, la nouvelle version produite conserve la trace des votes qui y ont mené.
 
 ## Acteurs en jeu
 
-- **Les participants** du groupe de travail : ont voté au scrutin (scénario 19), refont le calcul et co-signent le résultat.
+- **Les participants** du groupe de travail : ont voté au scrutin (scénario 19) et refont le calcul.
 - **Autorité du groupe** : signe la clôture du scrutin, puis applique la fusion des amendements retenus dans le dépôt du groupe.
 - **Application reteKuneAgi** : calcule le dépouillement et produit la visualisation.
 - **Vérificateur** : rejoue le dépouillement, en valide la conformité formelle et refuse toute écriture qu'aucun scrutin dépouillé ne justifie (scénario 33).
@@ -74,7 +74,6 @@ sequenceDiagram
         A->>A: Calcule les mentions médianes, texte d'origine conservé sans jugement
         A->>G: Écrit le résultat, barre de couleurs avec médiane en droite verticale
         P->>P: Refont le calcul sur leur téléphone ou ordinateur
-        P->>G: Co-signent le résultat (nombre fixé par la charte, deux par défaut)
         V->>V: Rejoue le dépouillement, en valide la conformité formelle
         G->>G: Amendement gagnant accepted, les autres rejected
         U->>G: Applique la fusion des amendements retenus, ce qui produit la nouvelle version
