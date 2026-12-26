@@ -25,7 +25,6 @@ date_creation: 2026-12-05
 langue: fr  
 date_modification: 2026-12-23  
 metadata_verifiees: false
-
 ---
 
 # **Quitter la communauté**
@@ -57,7 +56,7 @@ Bob quitte la Coopérative des Tilleuls. Il confirme sa démission après un dé
 4. Il est retiré de ses groupes de travail ; les participants de chaque groupe apprécient son comportement coopératif (scénario 45), puis la première personne de chaque liste d'attente, si elle existe, prend sa place selon les règles de contrôle de la composition choisies par le groupe (scénario 15).
 5. Ses Jetons de Priorité, dont le nombre est fixé par la charte de la communauté, sont retirés. Ses bulletins des scrutins déjà clos restent comptés ; ceux des scrutins ouverts sont écartés.
 6. Ses contributions, messages et amendements restent dans l'historique, attribués à son pseudonyme, que les applications affichent désormais comme « ancien membre » : un historique signé et copié ne s'efface pas.
-7. En mode d'admission robuste, la quarantaine (six mois par défaut) s'ouvre : pendant ce délai, les deux propositions du scénario 3b refusent le retour de Bob — la proposition A, parce que le hashcode de son triplet identifiant figure dans la liste des membres existants ou ayant quitté la communauté depuis une durée inférieure à la durée de quarantaine ; la proposition B, parce que la date de démission est enregistrée dans son enregistrement et que la durée écoulée depuis cette date est inférieure à la durée de la quarantaine. Au terme de la quarantaine, Bob peut revenir sur son propre enregistrement, par la proposition B, avec son pseudonyme, ou avec un nouveau pseudonyme et une nouvelle identité, par la proposition A. L'examen est automatique, les vérificateurs d'identité n'ont pas à le mener. En mode léger, la communauté ne conserve aucune donnée permettant de faire respecter une quarantaine : Bob peut se réinscrire immédiatement sous un autre pseudonyme (scénario 3a).
+7. En mode d'admission robuste, la quarantaine (définie par la Charte, 180 jours par défaut d’après le Glossaire métier) s'ouvre : pendant ce délai, les deux propositions du scénario 3b refusent le retour de Bob — la proposition A, parce que le hashcode de son triplet identifiant figure dans la liste des membres existants ou ayant quitté la communauté depuis une durée inférieure ou égale à la durée de quarantaine ; la proposition B, parce que la date de démission est enregistrée dans son enregistrement et que la durée écoulée depuis cette date est inférieure ou égale à la durée de la quarantaine. Au terme de la quarantaine, Bob peut revenir sur son propre enregistrement, par la proposition B, avec son pseudonyme, ou avec un nouveau pseudonyme et une nouvelle identité, par la proposition A. L'examen est automatique, les vérificateurs d'identité n'ont pas à le mener. En mode léger, la communauté ne conserve aucune donnée permettant de faire respecter une quarantaine : Bob peut se réinscrire immédiatement sous un autre pseudonyme (scénario 3a).
 8. Si l'Annuaire Distribué est actif, les substitutions de ses membres « amont » et « aval » suivent le scénario 38b ; Bob n'est pas notifié, sa clé étant révoquée.
 9. L'application de Bob lui indique que sa démission est enregistrée. Bob supprime l'application ; ses clés privées disparaissent avec elle.
 
