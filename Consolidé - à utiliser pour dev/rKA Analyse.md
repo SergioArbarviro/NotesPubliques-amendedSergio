@@ -212,8 +212,8 @@ Les membres “amont” et les membres “aval” du membre démissionnaire, ex�
 ### 39. **Gérer son profil**
 
 - **Acteur** : Chloé, membre
-- **Scénario** : Chloé complète son profil. Les autres membres ne voient que ce que porte sa fiche : son pseudonyme, un texte de présentation, un avatar, ses langues, ses rôles et ses groupes. Ses centres d'intérêt et ses réglages restent sur son téléphone. Elle peut choisir de lever son pseudonymat, par exemple pour se porter candidate à un comité.
-- **Fiche** : [[KR Scénario 39 Gérer son profil]]
+- **Scénario** : Chloé complète son profil. Les autres membres ne voient que ce que porte sa fiche : son pseudonyme, un texte de présentation, un avatar, ses langues, ses rôles et ses groupes. Ses centres d'intérêt et ses réglages restent sur son téléphone. 
+- **Fiche** : rKA Scénario 39 Gérer son profil
 
 ### 40. **Suspendre et rétablir les droits d'un membre**
 
