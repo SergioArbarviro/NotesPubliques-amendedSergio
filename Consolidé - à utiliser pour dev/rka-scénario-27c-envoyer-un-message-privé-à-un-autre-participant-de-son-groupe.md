@@ -18,12 +18,12 @@ themes:
 - messagerie
 - cryptographie
 - kuneagi
-resume: 'Scénario de message privé entre deux participants d''un même groupe de travail : le message porte uniquement sur ce qui relève du groupe : le contenu (Problème ou Proposition d''Action) sur lequel le groupe travaille, les amendements ou éditions en mode wiki apportés à ce contenu, les participants à ce groupe de travail ou les discussions de ce groupe ; chiffrement pour les clés publiques des deux parties, dépôt dans le dépôt du groupe, qui n''en révèle que l''existence et la taille ; l''envoi et la lecture n''ont lieu qu''aux synchronisations, ce n''est pas une messagerie instantanée.'
+resume: 'Scénario de message privé entre deux participants d''un même groupe de travail : le message porte uniquement sur ce qui relève du groupe : le contenu (Problème ou Proposition d''Action) sur lequel le groupe travaille, les amendements ou éditions en mode wiki apportés à ce contenu, les participants à ce groupe de travail ou les discussions de ce groupe ; chiffrement pour les clés publiques des deux parties, dépôt dans le dépôt du groupe, qui n''en révèle que l''existence du message, sa date-heure d’expédition, son destinataire et sa taille ; l''envoi et la lecture n''ont lieu qu''aux synchronisations, ce n''est pas une messagerie instantanée.'
 schema_version: 1
 uid: 01M9ZZ9H5QYW7J4T9Z6F4TSDPE
 date_creation: 2026-12-23
 langue: fr
-date_modification: 2026-12-23
+date_modification: 2026-12-28
 metadata_verifiees: false
 ---
 
@@ -68,12 +68,13 @@ sequenceDiagram
     Al->>AA: Écrit un message privé pour Bob (cite un objet propre au groupe)
     AA->>AA: Chiffre pour Bob et Alice, signe
     AA->>G: Dépose le fichier chiffré (liste des messages de Bob)
+    Note over G: Métadonnées visibles : existence, date-heure d’expédition, destinataire et taille, pas le contenu
     AB->>G: Synchronise
     AB->>AB: Vérifie la signature d'Alice
     AB->>AB: Déchiffre avec la clé privée de Bob
     AB->>B: Affiche le message
 ```
 
-Ce diagramme montre que le secret d'un message ne dépend pas de l'hébergeur : les forges ne voient que des fichiers chiffrés. Le dépôt du groupe n'est qu'un support de stockage et de synchronisation : il n'a pas besoin de connaître le contenu des messages pour les rendre disponibles, et l'envoi comme la lecture n'ont lieu qu'aux synchronisations des appareils, ce n'est pas une messagerie instantanée. Il a deux limites à dire aux participants : l'existence de l'échange est visible, et qui perd sa clé perd ses messages (scénario 4). Différence avec le scénario 27a : le message transite par le dépôt du groupe et non par le dépôt de la communauté ; il reste dans le périmètre du groupe et suit son dépôt, y compris si celui-ci est dupliqué avec tout son historique (scénario 22). Ce scénario ne couvre que le message entre deux participants d'un même groupe, dont l'objet relève spécifiquement de ce groupe : le contenu (Problème ou Proposition d'Action) sur lequel il travaille, les amendements ou éditions en mode wiki apportés à ce contenu, les participants à ce groupe ou les discussions de ce groupe. Le message entre deux membres de la communauté n’appartenant pas au même groupe (scénario 27a), celui entre la candidate et ses vérificateurs (scénario 27b) et les messages adressés par le système lors de l'admission dans, ou du départ de, l'Annuaire Distribué (scénarios 3c et 38b) reposent sur le même mécanisme de chiffrement et de dépôt, mais font l'objet de scénarios distincts. Un point reste à trancher : la conservation des messages chiffrés dans l'historique du dépôt après leur lecture (rien ne les efface de l'historique Git).
+Ce diagramme montre que le secret d'un message ne dépend pas de l'hébergeur : les forges ne voient que des fichiers chiffrés. Le dépôt du groupe n'est qu'un support de stockage et de synchronisation : il n'a pas besoin de connaître le contenu des messages pour les rendre disponibles, et l'envoi comme la lecture n'ont lieu qu'aux synchronisations des appareils, ce n'est pas une messagerie instantanée. Il a deux limites à dire aux participants : les métadonnées visibles sont l'existence du message, sa date-heure d’expédition, son destinataire et sa taille, jamais son contenu, et qui perd sa clé perd ses messages (scénario 4). Différence avec le scénario 27a : le message transite par le dépôt du groupe et non par le dépôt de la communauté ; il reste dans le périmètre du groupe et suit son dépôt, y compris si celui-ci est dupliqué avec tout son historique (scénario 22). Ce scénario ne couvre que le message entre deux participants d'un même groupe, dont l'objet relève spécifiquement de ce groupe : le contenu (Problème ou Proposition d'Action) sur lequel il travaille, les amendements ou éditions en mode wiki apportés à ce contenu, les participants à ce groupe ou les discussions de ce groupe. Le message entre deux membres de la communauté n’appartenant pas au même groupe (scénario 27a), celui entre la candidate et ses vérificateurs (scénario 27b) et les messages adressés par le système lors de l'admission dans, ou du départ de, l'Annuaire Distribué (scénarios 3c et 38b) reposent sur le même mécanisme de chiffrement et de dépôt, mais font l'objet de scénarios distincts. Un point reste à trancher : la conservation des messages chiffrés dans l'historique du dépôt après leur lecture (rien ne les efface de l'historique Git).
 
 Cas d'utilisation : « Discuter ». Retour à l'analyse : [[rKA Analyse]].

@@ -5,11 +5,12 @@ domaines:
 - recherche
 auteurs:
 - Michaël Launay
+- Sergio Arbarviro
 confidentialite: publique
 publication:
 - notes-publiques
 rag: true
-titre: 'KR Scénario 39 : Gérer son profil'
+titre: 'rKA Scénario 39 : Gérer son profil'
 type: document
 themes:
 - genie-logiciel
@@ -21,7 +22,7 @@ schema_version: 1
 uid: 01M7AQA2EP8TJSD9TF8NF7XX63
 date_creation: 2026-11-13
 langue: fr
-date_modification: 2026-11-13
+date_modification: 2026-12-28
 metadata_verifiees: false
 ---
 
@@ -72,4 +73,4 @@ sequenceDiagram
 
 Ce diagramme montre que le pseudonymat est la règle, comme dans KuneAgi depuis 2017. Il n'y a pas d'adresse de courriel à masquer : la communauté n'en connaît aucune.
 
-Cas d'utilisation : « Faire vivre la communauté ». Retour à l'analyse : [[KR Analyse]].
+Cas d'utilisation : « Faire vivre la communauté ».

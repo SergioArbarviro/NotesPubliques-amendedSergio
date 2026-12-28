@@ -18,12 +18,12 @@ themes:
 - messagerie
 - cryptographie
 - kuneagi
-resume: 'Scénario de messages privés entre une candidate en mode d''admission robuste et ses vérificateurs : création automatique et envoi chiffré du triplet identifiant à chacun d''eux, envoi en retour signé et chiffré de leur adresse de courriel, dépôt sur le dépôt de communauté qui n''en révèle que l'existence du message, sa date-heure d’expédition, son destinataire et sa taille ; les messages sont supprimés du dépôt quand la candidature quitte l''état under_verification (admise ou rejetée).'
+resume: 'Scénario de messages privés entre une candidate en mode d''admission robuste et ses vérificateurs : création automatique et envoi chiffré du triplet identifiant à chacun d''eux, envoi en retour signé et chiffré de leur adresse de courriel, dépôt sur le dépôt de communauté qui n''en révèle que l''existence du message, sa date-heure d’expédition, son destinataire et sa taille ; les messages sont supprimés du dépôt quand la candidature quitte l''état under_verification (admise ou rejetée).'
 schema_version: 1
 uid: 01M7AK88Z8GE2TGWV3T2XC99QG
 date_creation: 2026-12-03
 langue: fr
-date_modification: 2026-12-21
+date_modification: 2026-12-28
 metadata_verifiees: false
 ---
 
@@ -71,7 +71,7 @@ sequenceDiagram
     participant V as Émile, Fatou, Gerhard
     AC->>AC: Crée et chiffre automatiquement le triplet identifiant pour chaque vérificateur et pour Chloé
     AC->>C: Dépose un fichier chiffré par vérificateur (leurs listes de messages)
-    Note over C: Le dépôt révèle l'existence et la taille des fichiers, pas leur contenu
+    Note over C: Le dépôt révèle l'existence du message, sa date-heure d’expédition, son destinataire et sa taille, pas son contenu
     AE->>C: Synchronisent
     AE->>AE: Vérifient la signature, déchiffrent avec leurs clés privées
     AE->>V: Présentent le triplet identifiant déclaré
@@ -84,6 +84,6 @@ sequenceDiagram
     AC->>C: Supprime les messages échangés quand la candidature quitte under_verification
 ```
 
-Ce diagramme montre que l'échange entre la candidate et ses vérificateurs repose sur le même mécanisme que le message privé entre membres (scénario 27a) : chiffrement sur l'appareil de l'expéditeur pour les clés publiques des deux correspondants, signature, dépôt dans le dépôt de la communauté, qui n'est qu'un support de stockage et de synchronisation. Trois spécificités le distinguent : le périmètre, restreint aux seuls vérificateurs de la candidate, qui n'a pas accès aux contenus non publics de la communauté ; le caractère automatique du message contenant le triplet identifiant, créé et déposé par l'application dès le passage de la candidature à l'état `under_verification`, sans action de Chloé ; et le caractère engagé de ce message, que Chloé ne peut plus voir ni modifier une fois déposé, si bien qu'elle ne peut pas varier le triplet déclaré d'un vérificateur à l'autre. Ce mécanisme a les mêmes limites que le scénario 27a : l'existence des échanges et la taille des fichiers chiffrés sont visibles, et les messages dépendent des clés. Le sort des messages suit celui de la candidature : quand elle quitte l'état `under_verification`, qu'elle ait été admise ou rejetée, les messages échangés dans ce scénario, ceux qui contiennent le triplet identifiant comme ceux qui contiennent les adresses de courriel, sont supprimés du dépôt de la communauté par l'application de Chloé, dès ce changement d'état que le logiciel sait détecter : la suppression ne peut pas dépendre de la récupération des messages par leurs destinataires, que le système ne peut pas connaître. Elle complète l'effacement du triplet identifiant de l'appareil de Chloé et la destruction par les vérificateurs de la copie des documents reçue (scénario 3b) ; les fichiers chiffrés demeurent toutefois dans l'historique Git du dépôt, où ils restent illisibles sans les clés de leurs destinataires.
+Ce diagramme montre que l'échange entre la candidate et ses vérificateurs repose sur le même mécanisme que le message privé entre membres (scénario 27a) : chiffrement sur l'appareil de l'expéditeur pour les clés publiques des deux correspondants, signature, dépôt dans le dépôt de la communauté, qui n'est qu'un support de stockage et de synchronisation. Trois spécificités le distinguent : le périmètre, restreint aux seuls vérificateurs de la candidate, qui n'a pas accès aux contenus non publics de la communauté ; le caractère automatique du message contenant le triplet identifiant, créé et déposé par l'application dès le passage de la candidature à l'état `under_verification`, sans action de Chloé ; et le caractère engagé de ce message, que Chloé ne peut plus voir ni modifier une fois déposé, si bien qu'elle ne peut pas varier le triplet déclaré d'un vérificateur à l'autre. Ce mécanisme a les mêmes limites que le scénario 27a : les métadonnées visibles sont l'existence du message, sa date-heure d’expédition, son destinataire et sa taille, jamais son contenu, et les messages dépendent des clés. Le sort des messages suit celui de la candidature : quand elle quitte l'état `under_verification`, qu'elle ait été admise ou rejetée, les messages échangés dans ce scénario, ceux qui contiennent le triplet identifiant comme ceux qui contiennent les adresses de courriel, sont supprimés du dépôt de la communauté par l'application de Chloé, dès ce changement d'état que le logiciel sait détecter : la suppression ne peut pas dépendre de la récupération des messages par leurs destinataires, que le système ne peut pas connaître. Elle complète l'effacement du triplet identifiant de l'appareil de Chloé et la destruction par les vérificateurs de la copie des documents reçue (scénario 3b) ; les fichiers chiffrés demeurent toutefois dans l'historique Git du dépôt, où ils restent illisibles sans les clés de leurs destinataires.
 
 Cas d'utilisation : « Discuter ». Retour à l'analyse : [[rKA Analyse]].
