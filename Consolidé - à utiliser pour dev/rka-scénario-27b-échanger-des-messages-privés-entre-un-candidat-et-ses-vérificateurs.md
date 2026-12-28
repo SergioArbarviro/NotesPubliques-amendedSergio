@@ -18,7 +18,7 @@ themes:
 - messagerie
 - cryptographie
 - kuneagi
-resume: 'Scénario de messages privés entre une candidate en mode d''admission robuste et ses vérificateurs : création automatique et envoi chiffré du triplet identifiant à chacun d''eux, envoi en retour signé et chiffré de leur adresse de courriel, dépôt sur le dépôt de communauté qui n''en révèle que l''existence et la taille ; les messages sont supprimés du dépôt quand la candidature quitte l''état under_verification (admise ou rejetée).'
+resume: 'Scénario de messages privés entre une candidate en mode d''admission robuste et ses vérificateurs : création automatique et envoi chiffré du triplet identifiant à chacun d''eux, envoi en retour signé et chiffré de leur adresse de courriel, dépôt sur le dépôt de communauté qui n''en révèle que l'existence du message, sa date-heure d’expédition, son destinataire et sa taille ; les messages sont supprimés du dépôt quand la candidature quitte l''état under_verification (admise ou rejetée).'
 schema_version: 1
 uid: 01M7AK88Z8GE2TGWV3T2XC99QG
 date_creation: 2026-12-03
@@ -45,14 +45,14 @@ Chloé est candidate dans la procédure d'admission en mode robuste (scénario 3
 
 - Chloé est candidate dans la procédure d'admission en mode robuste (scénario 3b) : les premières vérifications automatiques ont eu lieu (présomption d'humanité, unicité de son pseudonyme), puis sa candidature est passée de l'état `applied` à l'état `under_verification` et ses vérificateurs ont été désignés par le tirage au sort.
 - Ses vérificateurs (Émile, Fatou et Gerhard) sont désignés ; leurs clés publiques de chiffrement figurent dans leurs fiches de membre dans le dépôt de communauté.
-- Chloé a enregistré localement son triplet identifiant (tel que défini dans le glossaire métier) lors de sa candidature ; il est conservé sur son téléphone / son ordinateur, uniquement pour les besoins de la procédure d'admission.
+- Chloé a enregistré localement son triplet identifiant (tel que défini dans le glossaire métier) lors de sa candidature ; il est conservé en clair sur son téléphone / son ordinateur, uniquement pour les besoins de la procédure d'admission.
 - La clé publique de chiffrement de Chloé, créée lors de sa candidature (scénario 2), est connue de ses vérificateurs.
 - Le périmètre d'échange de la candidate est limité à ses vérificateurs : elle n'a pas accès aux contenus non publics de la communauté (scénario 2).
 
 ## Étapes du scénario
 
 1. Quand la candidature de Chloé passe à l'état `under_verification`, l'application de Chloé prépare automatiquement, sans action de sa part, un message contenant le triplet identifiant qu'elle a enregistré lors de sa candidature.
-2. Elle chiffre ce message pour la clé publique d'Émile et pour celle de Chloé, ce qui lui permettra de retrouver et de relire plus tard le message envoyé, signe l'ensemble et dépose le fichier chiffré sur le dépôt de la communauté, sur la liste des messages destinés à Émile. Le dépôt de la communauté ne révèle que l'existence du message et sa taille, pas son contenu.
+2. L’application chiffre ce message pour la clé publique d'Émile et pour celle de Chloé, ce qui permettra à Chloé de retrouver et de relire plus tard le message envoyé, signe l'ensemble et dépose le fichier chiffré sur le dépôt de la communauté, sur la liste des messages destinés à Émile. Le dépôt de la communauté ne révèle que l'existence du message, sa date-heure d’expédition, son destinataire et sa taille, pas son contenu.
 3. Une fois déposé, ce message n'est pas visible par Chloé, et elle ne peut pas le modifier : le triplet identifiant est engagé auprès du vérificateur.
 4. La procédure est répétée pour Fatou et Gerhard : chacun des trois vérificateurs reçoit ainsi, sur sa propre liste de messages, un message chiffré distinct contenant le triplet identifiant déclaré par Chloé.
 5. À leur prochaine synchronisation, les applications d'Émile, de Fatou et de Gerhard repèrent les messages chiffrés qui leur sont destinés, vérifient la signature de Chloé et les déchiffrent avec leurs clés privées, qui n'ont jamais quitté leurs appareils : les vérificateurs prennent connaissance du triplet identifiant déclaré, qu'ils conserveront pour le comparer à la copie partielle des documents d'identité que Chloé leur transmettra par courrier électronique (scénario 3b).

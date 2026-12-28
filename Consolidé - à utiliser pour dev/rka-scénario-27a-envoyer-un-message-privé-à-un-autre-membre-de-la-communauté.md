@@ -31,7 +31,7 @@ metadata_verifiees: false
 
 ## Résumé
 
-Alice veut dire à Bob, sans que qui que ce soit ne lise le message, qu'elle trouve son amendement prématuré. Son application chiffre le message pour la clé publique de Bob et pour la sienne, ce qui lui permet de relire plus tard ses propres messages, puis le dépose dans le dépôt de communauté, où il figure dans la liste des messages privés destinés à Bob. Le dépôt ne révèle que l'existence du message et sa taille ; l'envoi et la lecture n'ont lieu qu'aux synchronisations des appareils, ce n'est pas une messagerie instantanée.
+Alice veut dire à Bob, sans que qui que ce soit ne lise le message, qu'elle trouve son amendement prématuré. Son application chiffre le message pour la clé publique de Bob et pour la sienne, ce qui lui permet de relire plus tard ses propres messages, puis le dépose dans le dépôt de communauté, où il figure dans la liste des messages privés destinés à Bob. Le dépôt ne révèle que l'existence du message, sa date-heure d’expédition, son destinataire et sa taille ; l'envoi et la lecture n'ont lieu qu'aux synchronisations des appareils, ce n'est pas une messagerie instantanée.
 
 ## Acteurs en jeu
 
@@ -54,7 +54,7 @@ Alice veut dire à Bob, sans que qui que ce soit ne lise le message, qu'elle tro
 5. Le téléphone de Bob se synchronise et repère, dans la liste des messages qui lui sont destinés, un message chiffré.
 6. Il vérifie la signature d'Alice, puis déchiffre le message avec la clé privée de Bob, qui n'a jamais quitté le téléphone.
 7. Bob lit le message et répond de la même façon ; l'ensemble des messages qui citent le même objet forment un fil de discussion.
-8. Les autres membres voient qu'un fichier chiffré existe ; ils ne peuvent pas le lire.
+8. Les autres membres voient l'existence du message, sa date-heure d’expédition, son destinataire et sa taille ; ils ne peuvent pas le lire.
 
 ## Diagramme de séquence Mermaid
 
@@ -75,6 +75,6 @@ sequenceDiagram
     AB->>B: Affiche le message
 ```
 
-Ce diagramme montre que le secret d'un message ne dépend pas de l'hébergeur : les forges ne voient que des fichiers chiffrés. Le dépôt de communauté n'est qu'un support de stockage et de synchronisation : il n'a pas besoin de connaître le contenu des messages pour les rendre disponibles, et l'envoi comme la lecture n'ont lieu qu'aux synchronisations des appareils, ce n'est pas une messagerie instantanée. Il a deux limites à dire aux membres : l'existence de l'échange est visible, et qui perd sa clé perd ses messages (scénario 4). Différence avec KuneReti, plus polyvalent : le message privé de reteKuneAgi transite par le dépôt de communauté, si bien que deux membres n'ont pas besoin de partager un dépôt pour s'écrire. Ce scénario ne couvre que le message d'un membre à un autre membre : le message entre la candidate et ses vérificateurs (scénario 27b), celui entre deux participants d'un même groupe de travail (scénario 27c) et les messages adressés par le système lors de l'admission dans, ou du départ de, l'Annuaire Distribué (scénarios 3c et 38b) reposent sur le même mécanisme de chiffrement et de dépôt, mais font l'objet de scénarios distincts. Un point reste à trancher : la conservation des messages chiffrés dans l'historique du dépôt après leur lecture (rien ne les efface de l'historique Git).
+Ce diagramme montre que le secret d'un message ne dépend pas de l'hébergeur : les forges ne voient que des fichiers chiffrés. Le dépôt de communauté n'est qu'un support de stockage et de synchronisation : il n'a pas besoin de connaître le contenu des messages pour les rendre disponibles, et l'envoi comme la lecture n'ont lieu qu'aux synchronisations des appareils, ce n'est pas une messagerie instantanée. Il a deux limites à dire aux membres : l'existence de l'échange est visible, et qui perd sa clé perd ses messages (scénario 4). Différence avec KuneReti, plus polyvalent : le message privé de reteKuneAgi transite par le dépôt de communauté, si bien que deux membres n'ont pas besoin de partager un dépôt de groupe pour s'écrire. Ce scénario ne couvre que le message d'un membre à un autre membre : le message entre la candidate et ses vérificateurs (scénario 27b), celui entre deux participants d'un même groupe de travail (scénario 27c) et les messages adressés par le système lors de l'admission dans, ou du départ de, l'Annuaire Distribué (scénarios 3c et 38b) reposent sur le même mécanisme de chiffrement et de dépôt, mais font l'objet de scénarios distincts. Un point reste à trancher : la conservation des messages chiffrés dans l'historique du dépôt après leur lecture (rien ne les efface de l'historique Git).
 
 Cas d'utilisation : « Discuter ». Retour à l'analyse : [[rKA Analyse]].
