@@ -18,12 +18,12 @@ themes:
 - git
 - workflow
 - kuneagi
-resume: 'Scénario de duplication d''un contenu par copie du dépôt du groupe, avec tout son historique : tout membre de la communauté peut le dupliquer, qu''il en soit ou non participant et que le groupe d''origine soit actif ou clos ; Fatou, qui ne partage pas l''orientation prise par le groupe, ouvre un groupe concurrent sans bloquer ni perturber le groupe précédent ; nouvelle notice citant le contenu d''origine et la version dont elle part, nouveau groupe recrutant ses participants et recensé dans le dépôt de communauté ; les publications des deux groupes sont indépendantes, chacun des contenus étant soumis à la priorisation (Problème) ou au Jugement Majoritaire (Proposition d''Action) de la communauté lorsque son groupe de travail respectif en aura décidé ainsi (scénarios 21 puis 47).'
+resume: 'Scénario de duplication d''un contenu par copie du dépôt du groupe, avec tout son historique : tout membre de la communauté (et tout membre d''une communauté ayant accès en lecture et duplication - scénario 07) peut le dupliquer, qu''il en soit ou non participant et que le groupe d''origine soit actif ou clos ; Fatou, qui ne partage pas l''orientation prise par le groupe, ouvre un groupe concurrent sans bloquer ni perturber le groupe précédent ; nouvelle notice citant le contenu d''origine et la version dont elle part, nouveau groupe recrutant ses participants et recensé dans le dépôt de communauté ; les publications des deux groupes sont indépendantes, chacun des contenus étant soumis à la priorisation (Problème) ou au Jugement Majoritaire (Proposition d''Action) de la communauté lorsque son groupe de travail respectif en aura décidé ainsi (scénarios 21 puis 47).'
 schema_version: 1
 uid: 01M9ZV6X9KYR8WC4Z3E5T7D9PN
 date_creation: 2026-12-09
 langue: fr
-date_modification: 2026-12-18
+date_modification: 2026-12-29
 metadata_verifiees: false
 ---
 
@@ -43,7 +43,7 @@ Fatou ne partage pas l'orientation prise par le groupe autour du Problème « Le
 
 ## Prérequis
 
-- Un groupe de travail (scénario 14b), actif ou clos, travaille ou a travaillé un Problème ou une Proposition d'Action ; les modes de travail utilisés peuvent être n'importe quelle combinaison du mode wiki et du mode avec amendements. Tout membre de la communauté peut dupliquer son contenu, qu'il en soit ou non participant.
+- Un groupe de travail (scénario 14b), actif ou clos, travaille ou a travaillé un Problème ou une Proposition d'Action ; les modes de travail utilisés peuvent être n'importe quelle combinaison du mode wiki et du mode avec amendements. Tout membre de la communauté (et tout membre d’une communauté ayant accès en lecture et duplication - scénario 07) peut dupliquer son contenu, qu'il en soit ou non participant.
 - Le membre qui duplique participe à moins de groupes de travail que la limite de la charte : la charte limite le nombre de groupes de travail auxquels chaque membre peut participer, un nombre qu'elle définit (cinq par défaut, la valeur du Glossaire métier).
 - La seule condition portant sur Fatou est qu'elle est membre de la communauté  (ou d’une communauté ayant accès en lecture et duplication - scénario 07).
 
@@ -60,7 +60,7 @@ Fatou ne partage pas l'orientation prise par le groupe autour du Problème « Le
 
 ```mermaid
 sequenceDiagram
-    participant Fa as Fatou, membrede la communauté (ou d’une communauté ayant accès en lecture et duplication - scénario 07) 
+    participant Fa as Fatou, membre de la communauté (ou d’une communauté ayant accès en lecture et duplication - scénario 07) 
     participant A as Application reteKuneAgi
     participant O as Dépôt du groupe d'origine
     participant N as Dépôt du nouveau groupe
@@ -73,6 +73,6 @@ sequenceDiagram
     O-->>Fa: Le groupe d'origine poursuit ses itérations, non perturbé
 ```
 
-Ce scénario est le droit de sortie du groupe de travail : le *fork*, métaphore empruntée au logiciel libre, est devenu le mécanisme lui-même. Une minorité qui perd le vote n'est jamais enfermée : elle garde la main, son travail n'est pas perdu, et un groupe en désaccord ne se bloque pas, puisque la copie se fait sans bloquer ni perturber le groupe précédent — la minorité ne peut pas faire obstruction, la majorité ne peut pas la faire taire. Et ce droit n'appartient pas aux seuls participants du groupe : tout membre de la communauté(ou d’une communauté ayant accès en lecture et duplication - scénario 07) peut dupliquer un contenu, y compris sans y avoir jamais participé, et même après la clôture du groupe d'origine, dont l'archive reste disponible. La concurrence entre groupes, que la petitesse des groupes rend possible (scénario 14b), trouve ici sa fonction : plutôt qu'un grand groupe qui s'épuise en disputes, deux contenus issus d'un même ancêtre, dont la notice garde la trace, que la communauté arbitre à la publication (scénarios 21 puis 47), chacun selon sa nature : Jetons de Priorité pour un Problème (scénario 30a), Jugement Majoritaire pour une Proposition d'Action (scénario 30b). Le même mécanisme sert ailleurs qu'après un désaccord : reprendre le contenu archivé d'un groupe clos pour inactivité ou d'une Proposition d'Action désélectionnée (scénarios 46b et 31), ou dupliquer le dépôt d'un groupe d'une autre communauté (scénario 1b).
+Ce scénario est le droit de sortie du groupe de travail : le *fork*, métaphore empruntée au logiciel libre, est devenu le mécanisme lui-même. Une minorité qui perd le vote n'est jamais enfermée : elle garde la main, son travail n'est pas perdu, et un groupe en désaccord ne se bloque pas, puisque la copie se fait sans bloquer ni perturber le groupe précédent — la minorité ne peut pas faire obstruction, la majorité ne peut pas la faire taire. Et ce droit n'appartient pas aux seuls participants du groupe : tout membre de la communauté (ou d’une communauté ayant accès en lecture et duplication - scénario 07) peut dupliquer un contenu, y compris sans y avoir jamais participé, et même après la clôture du groupe d'origine, dont l'archive reste disponible. La concurrence entre groupes, que la petitesse des groupes rend possible (scénario 14b), trouve ici sa fonction : plutôt qu'un grand groupe qui s'épuise en disputes, deux contenus issus d'un même ancêtre, dont la notice garde la trace, que la communauté arbitre à la publication (scénarios 21 puis 47), chacun selon sa nature : Jetons de Priorité pour un Problème (scénario 30a), Jugement Majoritaire pour une Proposition d'Action (scénario 30b). Le même mécanisme sert ailleurs qu'après un désaccord : reprendre le contenu archivé d'un groupe clos pour inactivité ou d'une Proposition d'Action désélectionnée (scénarios 46b et 31), ou dupliquer le dépôt d'un groupe d'une autre communauté (scénario 1b).
 
 Cas d'utilisation : « Co-écrire une proposition en groupe de travail ». Retour à l'analyse : [[rKA Analyse]].
