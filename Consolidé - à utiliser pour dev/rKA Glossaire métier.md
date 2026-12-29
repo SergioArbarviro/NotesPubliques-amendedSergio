@@ -1,28 +1,29 @@
-statut: brouillon
-para: projet
+---
+statut: "brouillon"
+para: "projet"
 domaines:
-- recherche
+  - "recherche"
 auteurs:
-- Michaël Launay
-- Sergio Arbarviro
-confidentialite: publique
+  - "Michaël Launay"
+  - "Sergio Arbarviro"
+confidentialite: "publique"
 publication:
-- notes-publiques
+  - "notes-publiques"
 rag: true
-titre: rKA Glossaire métier
-type: document
+titre: "rKA Glossaire métier"
+type: "document"
 themes:
-- genie-logiciel
-- glossaire
-- democratie
-- decentralisation
-- kuneagi
-resume: 'Glossaire métier de reteKuneAgi : communauté, membre, problème, proposition d''action, amendement, scrutin, bulletin, mention, jeton, agent et les autres termes du domaine. Les définitions incluent les fractions entières, les assiettes, les vues et les dossiers de calcul.'
+  - "genie-logiciel"
+  - "glossaire"
+  - "democratie"
+  - "decentralisation"
+  - "kuneagi"
+resume: "Glossaire métier de reteKuneAgi : communauté, membre, problème, proposition d'action, amendement, scrutin, bulletin, mention, jeton, agent et les autres termes du domaine. Les définitions incluent les fractions entières, les assiettes, les vues et les dossiers de calcul."
 schema_version: 1
-uid: 01M7AK890X92K64Q31SK54M489
-date_creation: 2026-11-13
-langue: fr
-date_modification: 2026-12-29
+uid: "01M7AK890X92K64Q31SK54M489"
+date_creation: "2026-11-13"
+langue: "fr"
+date_modification: "2026-12-29"
 metadata_verifiees: false
 ---
 
