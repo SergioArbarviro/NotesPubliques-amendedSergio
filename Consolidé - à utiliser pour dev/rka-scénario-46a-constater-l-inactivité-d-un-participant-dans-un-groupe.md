@@ -18,12 +18,12 @@ themes:
 - git
 - workflow
 - kuneagi  
-resume: 'Bob n''a plus contribué au groupe de travail (édition en mode wiki, vote ou amendement en mode « modification par amendement ») depuis la durée maximale d''inactivité fixée par la charte. L''échéance est dépassée : Bob est évincé du groupe et perd son statut d''autorité du dépôt de ce groupe, le scénario 15 s''applique pour l''admission d''un éventuel nouveau participant à partir de la liste d''attente, et la sortie déclenche l''appréciation réciproque du comportement coopératif.'  
+resume: 'Bob n''a plus contribué au groupe de travail (édition en mode wiki, vote ou amendement en mode « modification par amendement ») depuis la durée maximale d''inactivité fixée par la charte. L''échéance est dépassée : Bob est évincé du groupe et perd son statut d''autorité du dépôt de ce groupe, le scénario 15 s''applique pour l''admission d''un éventuel nouveau participant à partir de la liste d''attente, et la sortie déclenche l''appréciation réciproque du comportement coopératif. L’éviction versionne la liste des participants sans modifier les scrutins ouverts.'  
 schema_version: 1  
 uid: 01M9ZHB7K4P9R2T5W8X3Y6A1CD  
 date_creation: 2026-12-09  
 langue: fr  
-date_modification: 2026-12-24  
+date_modification: 2026-12-29  
 metadata_verifiees: false
 
 ---
@@ -33,6 +33,8 @@ metadata_verifiees: false
 ## Résumé
 
 Bob n'a plus fait de contribution (édition en mode wiki, vote ou amendement en mode « modification par amendement ») au groupe de travail constitué autour du Problème « Les vélos se rendant à la Coopérative des Tilleuls ne peuvent pas être stockés au sec et en sécurité » depuis la durée maximale d'inactivité d'un participant dans un groupe, fixée par la charte. \[Le système le constate en comparant les dates / *Fatou, participante du groupe, le constate et demande l'éviction de Bob*\]. Bob est évincé du groupe de travail : il en est informé et perd son statut d'autorité du dépôt de ce groupe ; le scénario 15 s'applique pour l'admission d'un éventuel nouveau participant à partir de la liste d'attente ; cette sortie déclenche l'appréciation réciproque du comportement coopératif (scénario 45).
+
+L'éviction produit une nouvelle version canonique de la liste des participants et une nouvelle empreinte selon [[rKA Dossiers de calcul et seuils entiers]]. Les scrutins ouverts conservent la référence de leur liste figée, et les scrutins suivants utilisent la nouvelle version. Le scénario 15 applique la même règle lors du remplacement de Bob.
 
 ## Acteurs en jeu
 

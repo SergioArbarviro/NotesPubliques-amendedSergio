@@ -18,12 +18,12 @@ themes:
 - gouvernance
 - git
 - kuneagi
-resume: 'Scénario de fondation d''une communauté reteKuneAgi à partir de rien : dépôt de communauté, clé racine, Charte fondatrice (modèles de documents, étiquettes, paramètres quantitatifs, mode d''admission), miroirs sur deux forges et QR code d''invitation.'
+resume: 'Scénario de fondation d''une communauté reteKuneAgi à partir de rien : dépôt de communauté, clé racine, Charte fondatrice (modèles de documents, étiquettes, paramètres quantitatifs, mode d''admission), miroirs sur deux forges et QR code d''invitation. La charte et la liste initiale sont canoniques et hachées, et les seuils proportionnels sont des fractions.'
 schema_version: 1
 uid: 01M7AK88V624B0NX0479PT4V2S
 date_creation: 2026-12-03
 langue: fr
-date_modification: 2026-12-23
+date_modification: 2026-12-29
 metadata_verifiees: false
 ---
 
@@ -32,6 +32,8 @@ metadata_verifiees: false
 ## Résumé
 
 Driss fonde la communauté de la Coopérative des Tilleuls. Il crée le dépôt de communauté, y dépose la Charte fondatrice, puis génère la clé racine, publie le dépôt sur deux forges et obtient le QR code qui permettra aux autres de rejoindre la communauté.
+
+La Charte fondatrice et la liste initiale des membres sont sérialisées sous forme canonique et identifiées par leurs empreintes selon [[rKA Dossiers de calcul et seuils entiers]]. Les seuils proportionnels de la charte sont écrits comme des fractions réduites, avec leur comparaison, et non comme des pourcentages.
 
 ## Acteurs en jeu
 

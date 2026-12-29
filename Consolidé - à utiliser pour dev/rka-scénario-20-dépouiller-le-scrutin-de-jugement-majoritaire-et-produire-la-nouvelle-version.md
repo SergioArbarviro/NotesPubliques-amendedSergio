@@ -18,12 +18,12 @@ themes:
 - git
 - workflow
 - kuneagi
-resume: 'Scénario de clôture et de dépouillement du scrutin de Jugement Majoritaire : clôture signée par l''autorité du groupe, qui fige l''empreinte de la liste des bulletins reçus, sans quorum de participation ; en l’absence d’amendement, le texte d’origine est retenu en l’état et constitue la nouvelle version ; en présence d’amendements, calcul de la mention médiane de chaque version, l''amendement retenu étant celui dont la mention médiane est la meilleure, l''algorithme publié du Jugement Majoritaire départageant les ex-aequo, et le texte d''origine étant conservé par défaut en l''absence de jugement ; visualisation en couleurs faisant apparaître la médiane et la justification du choix ; calcul refaisable par chaque participant sur son téléphone ou son ordinateur, conformité formelle validée par le Vérificateur puis fusion des amendements retenus appliquée dans le dépôt du groupe par l''autorité, la transition accepted de l''amendement gagnant devenant alors légale et les autres passant à rejected ; dans le cas avec amendements, la nouvelle version produite conserve la trace des votes qui y ont mené.'
+resume: 'Scénario de clôture et de dépouillement du scrutin de Jugement Majoritaire : clôture signée par l''autorité du groupe, qui fige l''empreinte de la liste des bulletins reçus, sans quorum de participation ; en l’absence d’amendement, le texte d’origine est retenu en l’état et constitue la nouvelle version ; en présence d’amendements, calcul de la mention médiane de chaque version, l''amendement retenu étant celui dont la mention médiane est la meilleure, l''algorithme publié du Jugement Majoritaire départageant les ex-aequo, et le texte d''origine étant conservé par défaut en l''absence de jugement ; visualisation en couleurs faisant apparaître la médiane et la justification du choix ; calcul refaisable par chaque participant sur son téléphone ou son ordinateur, conformité formelle validée par le Vérificateur puis fusion des amendements retenus appliquée dans le dépôt du groupe par l''autorité, la transition accepted de l''amendement gagnant devenant alors légale et les autres passant à rejected ; dans le cas avec amendements, la nouvelle version produite conserve la trace des votes qui y ont mené. Le dépouillement référence un dossier haché, sans quorum ajouté.'
 schema_version: 1
 uid: 01M9ZT5W8KXQ7VB3YD2H4RC6JN
 date_creation: 2026-12-09
 langue: fr
-date_modification: 2026-12-24
+date_modification: 2026-12-29
 metadata_verifiees: false
 ---
 
@@ -32,6 +32,8 @@ metadata_verifiees: false
 ## Résumé
 
 Le scrutin, qui ne comporte pas de quorum de participation, se clôt \[au terme de la durée fixée au démarrage du groupe (scénario 14b) ou au terme de l'itération précédente (scénario 21) / *pas de solution identifiée pour fixer la fin du processus sans horloge*\] : la clôture, signée par l'autorité du groupe, fige l'empreinte de la liste des bulletins reçus. En l’absence d’amendement, le texte d’origine est retenu en l’état et constitue la nouvelle version. En présence d’amendements, le dépouillement est calculé : l'amendement retenu est celui dont la mention médiane est la meilleure, l'algorithme publié du Jugement Majoritaire départageant les ex-aequo, et en l'absence de jugement sur un amendement, le texte d'origine est conservé par défaut. Les jugements sur chaque amendement sont représentés par une visualisation en couleurs, sous forme d'une barre horizontale en ordre croissant d'approbation qui fait apparaître la médiane sous forme d'une droite verticale : la justification du choix est ainsi visible. De surcroît, chaque participant peut refaire le calcul sur son téléphone ou son ordinateur. Le résultat du calcul est validé dans sa conformité formelle par le Vérificateur : l'autorité du groupe applique alors la fusion des amendements retenus dans le dépôt, la transition `accepted` de l'amendement gagnant devenant légale et les autres passant à `rejected`. Dans le cas avec amendements, la nouvelle version produite conserve la trace des votes qui y ont mené.
+
+La clôture fige la vue canonique des bulletins et produit un dossier de dépouillement qui référence la charte, la liste des votants du scénario 19 et les bulletins par empreinte, selon [[rKA Dossiers de calcul et seuils entiers]]. Le résultat et la fusion référencent l'empreinte de ce dossier. Aucun quorum de participation ni seuil proportionnel n'est ajouté.
 
 ## Acteurs en jeu
 

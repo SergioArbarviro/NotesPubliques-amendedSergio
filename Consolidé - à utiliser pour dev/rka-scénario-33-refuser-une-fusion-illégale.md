@@ -1,0 +1,85 @@
+---
+statut: brouillon
+para: projet
+domaines:
+- recherche
+auteurs:
+- Michaël Launay
+- Sergio Arbarviro
+confidentialite: publique
+publication:
+- notes-publiques
+rag: true
+titre: 'rKA Scénario 33 : Refuser une fusion illégale'
+type: document
+themes:
+- genie-logiciel
+- scenarios
+- securite
+- workflow
+- kuneagi
+resume: 'Scénario d''erreur : une autorité tente de fusionner un amendement non adopté ; le vérificateur refuse la transition en rejouant le scrutin et son dossier de calcul.'
+schema_version: 1
+uid: 01MAZHHG00YV62970EE4V6TNE9
+date_creation: 2026-12-29
+langue: fr
+date_modification: 2026-12-29
+metadata_verifiees: false
+---
+
+# **Refuser une fusion illégale**
+
+## Résumé
+
+Une autorité du groupe, pressée ou de mauvaise foi, tente de fusionner un amendement que le scrutin n'a pas retenu. Elle détient le bouton de fusion, mais pas la décision. Le vérificateur, hébergé hors du dépôt et épinglé, constate qu'aucun scrutin dépouillé ne justifie la transition et refuse. Si l'autorité passe outre, chaque application le voit.
+
+Le contrôle porte aussi sur les empreintes de la charte, des listes et des actes, ainsi que sur le recalcul entier des seuils. Règles communes : [[rKA Dossiers de calcul et seuils entiers]].
+
+## Acteurs en jeu
+
+- **Vérificateur** : les scripts de contrôle, hébergés hors du dépôt qu'ils contrôlent.
+- **Autorité du groupe** : tente la fusion.
+- **Dépôt du groupe**.
+- **Applications des membres**.
+
+## Prérequis
+
+- Un amendement est à l'état `rejected`, ou `to_vote` sans scrutin dépouillé.
+- Le vérificateur est actif sur la forge, dans la version désignée par le manifeste de la communauté.
+- Le scrutin et son dossier de calcul sont disponibles lorsque la transition invoque un vote.
+
+## Étapes du scénario
+
+1. L'autorité propose une fusion qui fait passer l'amendement à `accepted` et modifie la section.
+2. La forge appelle le vérificateur.
+3. Le vérificateur lit la définition du processus : cette transition exige un scrutin clos, dépouillé, dont le résultat désigne cet amendement.
+4. Il cherche ce scrutin, vérifie les empreintes de sa vue et rejoue son dépouillement. Il recalcule les populations, les mesures et les comparaisons entières de chaque quorum ou majorité selon [[rKA Dossiers de calcul et seuils entiers]].
+5. Il refuse la fusion si le résultat désigne une autre version, si une empreinte ne correspond pas, si un seuil échoue ou si une entrée nécessaire est absente. Il indique la cause, par exemple : « transition `accepted` non justifiée par un scrutin ».
+6. L'autorité, qui administre le dépôt, désactive le contrôle et force la fusion.
+7. À leur synchronisation, les applications des membres rejouent les mêmes contrôles : elles refusent la version forcée, restent sur la dernière version légale et alertent leurs propriétaires.
+8. Les membres demandent la révocation de l'autorité ou poursuivent sur un autre miroir du dépôt.
+
+## Diagramme de séquence Mermaid
+
+```mermaid
+sequenceDiagram
+    participant U as Autorité du groupe
+    participant G as Dépôt du groupe
+    participant V as Vérificateur
+    participant M as Applications des membres
+    U->>G: Propose la fusion d'un amendement non adopté
+    G->>V: Demande le contrôle
+    V->>V: Vérifie les empreintes et rejoue le dépouillement
+    V->>V: Recalcule les seuils entiers
+    V-->>G: Refuse si la transition n'est pas justifiée
+    opt L'autorité force la fusion
+        U->>G: Désactive le contrôle et fusionne
+        M->>G: Synchronise
+        M->>M: Rejoue les contrôles
+        M-->>U: Refuse la version et alerte les membres
+    end
+```
+
+La légitimité vient des signatures et des calculs rejouables, pas de l'hébergement. Le vérificateur de la forge est un premier filet. Le filet de fond est que chaque membre contrôle lui-même ce qu'il reçoit.
+
+Cas d'utilisation : « Garantir la confiance sans serveur ». Retour à l'analyse : [[rKA Analyse]].

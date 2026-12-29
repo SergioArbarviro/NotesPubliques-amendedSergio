@@ -18,12 +18,12 @@ themes:
 - gouvernance
 - cryptographie
 - kuneagi
-resume: 'Scénario d''admission d''un candidat en mode léger : vérifications automatiques de l''humanité du candidat et de l''unicité de son pseudonyme lors du dépôt de candidature, puis passage immédiat à l''état de membre.'
+resume: 'Scénario d''admission d''un candidat en mode léger : vérifications automatiques de l''humanité du candidat et de l''unicité de son pseudonyme lors du dépôt de candidature, puis passage immédiat à l''état de membre, la nouvelle membre devenant également autorité du dépôt de la communauté. Chaque admission versionne et hache la liste des membres pour les calculs suivants.'
 schema_version: 1
 uid: 01M7AK88VGMPQ8GTD0868QZWGJ
 date_creation: 2026-11-29
 langue: fr
-date_modification: 2026-12-16
+date_modification: 2026-12-29
 metadata_verifiees: false
 ---
 
@@ -31,7 +31,9 @@ metadata_verifiees: false
 
 ## Résumé
 
-La candidature de Chloé déclenche le processus d'admission léger. Lors du dépôt de candidature, le système vérifie que (1) Chloé est une personne réelle, c'est-à-dire un humain et non un robot, et (2) le pseudonyme choisi par Chloé n'est pas déjà utilisé par un membre. Lorsque ces vérifications sont faites, Chloé devient membre, sans intervention d'aucun autre acteur humain. Ce mode ne garantit pas qu'une même personne ne possède pas plusieurs comptes sous des pseudonymes différents : cette limite est acceptée en contrepartie de sa fluidité.
+La candidature de Chloé déclenche le processus d'admission léger. Lors du dépôt de candidature, le système vérifie que (1) Chloé est une personne réelle, c'est-à-dire un humain et non un robot, et (2) le pseudonyme choisi par Chloé n'est pas déjà utilisé par un membre. Lorsque ces vérifications sont faites, Chloé devient membre, ce qui l'amène à devenir également autorité du dépôt de la communauté, sans intervention d'aucun autre acteur humain. Ce mode ne garantit pas qu'une même personne ne possède pas plusieurs comptes sous des pseudonymes différents : cette limite est acceptée en contrepartie de sa fluidité.
+
+Chaque admission produit une nouvelle version canonique de la liste des membres et une nouvelle empreinte pour les calculs suivants, selon [[rKA Dossiers de calcul et seuils entiers]]. Les dossiers antérieurs conservent la référence de la version qu'ils ont utilisée.
 
 ## Acteurs en jeu
 
@@ -57,7 +59,7 @@ Aucun membre humain n'intervient dans la décision d'admission : c'est ce qui di
 3. L'application vérifie l'unicité du pseudonyme : le pseudonyme choisi par Chloé est comparé à la liste des pseudonymes des membres enregistrés dans le dépôt de communauté. En cas de collision, Chloé est invitée à en choisir un autre, et rien n'est écrit tant que le pseudonyme n'est pas disponible.
 4. Les deux vérifications étant satisfaites, la fiche de Chloé est écrite dans le dépôt de communauté, signée, avec son pseudonyme, sa clef publique et son état d'admission. Elle ne contient ni triplet identifiant, ni hashcode : le mode léger ne les exige pas.
 5. La transition `applied → member` est alors légale ; le vérificateur (les scripts de contrôle) recalcule les vérifications et contrôle les signatures avant qu'une autorité fusionne l'écriture dans le dépôt de communauté.
-6. Chloé est informée de son admission et membre : elle reçoit le nombre de Jetons de Priorité défini par la charte de la communauté (sept par défaut, la valeur du Glossaire métier, mais le fondateur peut en avoir décidé autrement) et peut désormais consulter les contenus réservés aux membres, contribuer, discuter, participer aux groupes de travail et voter dans les scrutins de la communauté.
+6. Chloé est informée de son admission et membre, ce qui l'amène à devenir également autorité du dépôt de la communauté : elle reçoit le nombre de Jetons de Priorité défini par la charte de la communauté (sept par défaut, la valeur du Glossaire métier, mais le fondateur peut en avoir décidé autrement) et peut désormais consulter les contenus réservés aux membres, contribuer, discuter, participer aux groupes de travail et voter dans les scrutins de la communauté.
 
 ## Diagramme de séquence Mermaid
 
@@ -75,7 +77,7 @@ sequenceDiagram
     C->>V: Demande le contrôle de la transition
     V->>V: Recalcule les vérifications, contrôle les signatures
     V-->>C: Transition applied vers member légale
-    C-->>Ch: Chloé est membre (Jetons de Priorité fixés par la charte)
+    C-->>Ch: Chloé est membre et autorité du dépôt de la communauté (Jetons de Priorité fixés par la charte)
 ```
 
 Ce diagramme montre que l'admission légère ne fait intervenir personne d'autre que la candidate et des calculs automatiques : c'est sa fluidité, et c'est aussi sa faiblesse. Rien ne distingue deux comptes créés par une même personne, ce qui contredit le principe démocratique « une personne = une voix » : le mode léger est vulnérable à la multiplication des comptes. Le remède prévu n'est pas une bascule de la communauté, qui est impossible : une communauté ne peut pas passer du mode léger au mode robuste, et la seule solution envisagée à ce stade est de recréer une autre communauté en mode robuste à partir de la première (scénario 1b), et d'en informer les membres de l'ancienne (cf. scénario 3b). Ce mode léger a aussi une conséquence sur la perte de clés (scénario 04a) : Chloé peut se réinscrire immédiatement après avoir perdu les siennes, à condition de choisir un autre pseudonyme, sa connexion avec son historique étant perdue. Deux points restent à trancher : la forme exacte de la preuve (ou de la forte présomption) d'humanité, qui devra être choisie pour être vérifiable par chaque application sans serveur, et le sort des écritures d'un candidat refusé, dont la fiche ne doit laisser aucune trace dans l'historique public.

@@ -1,4 +1,3 @@
----
 statut: brouillon
 para: projet
 domaines:
@@ -18,12 +17,12 @@ themes:
 - democratie
 - decentralisation
 - kuneagi
-resume: 'Glossaire métier de reteKuneAgi : communauté, membre, problème, proposition d''action, amendement, scrutin, bulletin, mention, jeton, agent et les autres termes du domaine.'
+resume: 'Glossaire métier de reteKuneAgi : communauté, membre, problème, proposition d''action, amendement, scrutin, bulletin, mention, jeton, agent et les autres termes du domaine. Les définitions incluent les fractions entières, les assiettes, les vues et les dossiers de calcul.'
 schema_version: 1
 uid: 01M7AK890X92K64Q31SK54M489
 date_creation: 2026-11-13
 langue: fr
-date_modification: 2026-11-20
+date_modification: 2026-12-29
 metadata_verifiees: false
 ---
 
@@ -58,7 +57,7 @@ metadata_verifiees: false
 | Durée minimale entre deux procédures de réinscription                                                                                   | 60 jours                                                                                                                                        |
 | Nombre maximal de contenus qu’un membre peut publier par période glissante de 7 jours                                                   | 7                                                                                                                                               |
 | Participants d'un groupe, au plus                                                                                                       | 12                                                                                                                                              |
-| Quorum de groupe: nombre minimal de Participants pour qu'un groupe soit actif                                                           | 3                                                                                                                                               |
+| Quorum de groupe: nombre minimal de Participants pour qu'un groupe soit actif                                                           | 3, sous forme de `minimum_absolu`, pas de fraction                                                                                             |
 | Groupes par membre, et listes d'attente par membre                                                                                      | 5 ; les listes d'attente ne sont pas plafonnées                                                                                                 |
 | Nombre de vérificateurs d'identité; délai                                                                                               | 3; 10 jours                                                                                                                                     |
 | Nombre de modérateurs avant publication de la version initiale du contenu et appel à la création du groupe de travail; délai pour voter | 3; 10 jours                                                                                                                                     |
@@ -72,7 +71,7 @@ metadata_verifiees: false
 |                                                                                                                                         | 5. 30 jours; 7 jours                                                                                                                            |
 | Durées par défaut de la première itération                                                                                              | 10 jours; 3 jours                                                                                                                               |
 | Durée d'un vote du groupe                                                                                                               | Choisie par le groupe à chaque itération, parmi les options ci-dessus                                                                           |
-| Majorité qualifiée                                                                                                                      | 2/3                                                                                                                                             |
+| Majorité qualifiée                                                                                                                      | Fraction inclusive `2/3` des voix exprimées, selon le scénario 44                                                                              |
 | Valeurs possibles des mentions pour le Jugement Majoritaire, de la plus favorable à la moins favorable                                  | 1. Excellent                                                                                                                                    | \
 |                                                                                                                                         | 2. Très bien                                                                                                                                    | \
 |                                                                                                                                         | 3. Bien                                                                                                                                         | \
@@ -80,9 +79,10 @@ metadata_verifiees: false
 |                                                                                                                                         | 5. Passable                                                                                                                                     | \
 |                                                                                                                                         | 6. Insuffisant                                                                                                                                  | \
 |                                                                                                                                         | 7. À rejeter                                                                                                                                    |
-| Valeurs numériques de trois conditions cumulatives pour qu’une Proposition d’Action soit sélectionnée                                   | 1. Nombre de Jetons de Priorité reçus par le Problème auquel elle répond supérieur ou égal à : 20% du nombre total des membres de la communauté | \
+| Valeurs numériques de trois conditions cumulatives pour qu’une Proposition d’Action soit sélectionnée                                   | 1. Nombre de Jetons de Priorité reçus par le Problème, supérieur ou égal à la fraction inclusive `1/5` de `M`                                  | \
 |                                                                                                                                         | 2. Mention médiane de la Proposition d’Action est supérieure ou égale à: “Bien”                                                                 | \
-|                                                                                                                                         | 3. Nombre de jugements reçus par la Proposition d’Action supérieur ou égal à :  20% du nombre total des membres de la communauté                |
+|                                                                                                                                         | 3. Nombre de jugements réels reçus par la Proposition d’Action, supérieur ou égal à la fraction inclusive `1/5` de `M`                       | \
+|                                                                                                                                         | Dans les conditions 1 et 3, `M` est le nombre de membres susceptibles de voter, hors membres suspendus. Les mentions synthétiques de R sont exclues du quorum. Voir le scénario 31a. |
 | Durée maximale d’inactivité d'un participant avant éviction de son groupe de travail                                                    | 30 jours                                                                                                                                        |
 | Durée maximale d’inactivité d’un groupe de travail avant clôture                                                                        | 45 jours                                                                                                                                        |
 | Durée au terme de laquelle l’Équipe de mise en œuvre d’une Proposition d’Action doit être constituée                                    | 7 jours                                                                                                                                         |
@@ -92,6 +92,13 @@ metadata_verifiees: false
 | Jetons de Priorité par membre                                                                                                           | 7                                                                                                                                               |
 
 - **Membre** : Personne admise dans la communauté après procédure d’admisson (légère ou robuste). Connue par un pseudonyme et des clés publiques, jamais par son identité civile.
+- **Population des membres** : Ensemble des personnes ayant un enregistrement de membre, quels que soient leurs droits du moment.
+- **Membres susceptibles de voter** : Membres dont la vue de calcul établit le droit de voter. Les candidats, les démissionnaires et les membres suspendus en sont exclus. Le scénario 31a utilise cette population pour `M`.
+- **Corps électoral** : Liste des identifiants autorisés à participer à un scrutin ou à un calcul déterminé. Il peut être une liste de membres, une liste de participants ou une liste dérivée pour un scrutin particulier.
+- **Assiette** : Ensemble à partir duquel le dénominateur `M` est calculé. Elle est déclarée séparément de la mesure `X` comptée au numérateur.
+- **Fraction entière** : Seuil proportionnel écrit `numerateur/denominateur`, sous forme réduite et avec une comparaison inclusive ou stricte. Les pourcentages et les arrondis ne sont pas utilisés. La forme canonique et les calculs sont définis dans [[rKA Dossiers de calcul et seuils entiers]].
+- **Vue de calcul** : Ensemble immuable et canonique de la charte, des listes, des actes et des références temporelles utilisés pour un calcul. Elle est identifiée par empreinte.
+- **Dossier de calcul** : Dossier qui référence une vue par empreinte et consigne les populations, mesures, seuils et résultats rejouables. Sa structure commune est définie dans [[rKA Dossiers de calcul et seuils entiers]].
 - **Fiche de membre** : Le fichier qui représente un membre dans le dépôt de communauté : son pseudonyme, ses clés publiques, son état d'admission, ses rôles. Elle ne contient aucune donnée d'identité en clair. Lorsque l’admission se fait par mode “robuste”, elle contient le hashcode du triplet identifiant du membre (prénoms, noms, date de naissance). Lorsque l’Annuaire Distribué est actif, elle contient de surcroît la liste des pseudonymes des membres “amont” et des membres “aval” du membre. Dans ce cas, le membre conserve sur son ordinateur / son téléphone, un fichier non partagé contenant : les clefs publiques de ses membres “amont” et les adresses de courriel de ses membres “aval”.
 - **Candidat** : Personne qui a déposé sa candidature et n'est pas encore admise. Elle n’a pas accès aux contenus (ni en lecture, ni en écriture).
 - **Triplet identifiant** : Le triplet identifiant d’une personne physique est constitué de (1) son ou ses prénoms, (2) son ou ses noms de famille, (3) sa date de naissance.
@@ -119,14 +126,14 @@ metadata_verifiees: false
 - **Mode wiki** : Mode de co-écriture où chaque modification enregistrée produit une nouvelle version, sans validation.
 - **Mode avec amendements** : Mode de co-écriture en parallèle : chacun modifie de son côté, puis les modifications sont mises en concurrence par le vote.
 - **Amendement** : Une ou plusieurs modifications corrélées, réunies par une même intention et justifiées par leur auteur.
-- **Empreinte** : Courte suite de caractères calculée à partir d'un texte, qui change dès que le texte change. Elle désigne la version exacte sur laquelle on vote.
-- **Scrutin** : La définition d'un vote : la question, les candidats, la liste figée des votants, les dates, le quorum, la méthode.
+- **Empreinte** : Empreinte SHA-256 des octets canoniques d'un texte, d'une liste ou d'un dossier. Elle désigne la version exacte utilisée pour un vote ou un calcul. La sérialisation canonique est définie dans [[rKA Dossiers de calcul et seuils entiers]].
+- **Scrutin** : La définition d'un vote : la question, les candidats, les dates, la méthode, les seuils et leurs assiettes. Elle référence par empreinte la charte, le corps électoral figé et les vues utilisées.
 - **Bulletin** : Le vote d'un membre : un fichier signé, un par votant.
 - **Jugement majoritaire** : Méthode de vote de Balinski et Laraki. Chaque votant attribue à chaque candidat une mention parmi sept, de « Excellent » à « À rejeter » ; le candidat retenu est celui dont la mention médiane est la meilleure, avec une règle pour départager les propositions ayant la meilleur note médiane.
-- **Mention** : L'appréciation qu'un votant attribue à un candidat dans un scrutin au jugement majoritaire. Il y en a sept, de « Excellent » à « À rejeter ». Un bulletin porte une mention par candidat. Le mot est réservé à ce sens.
+- **Mention** : L'appréciation qu'un votant attribue à un candidat dans un scrutin au jugement majoritaire. Il y en a sept, de « Excellent » à « À rejeter ». Un bulletin porte une mention par candidat. Le mot est réservé à ce sens. Une mention synthétique produite par une règle de calcul est distinguée d'un jugement réel.
 - **Dépouillement** : Le calcul du résultat d'un scrutin. Il est déterministe : chacun peut le refaire et doit trouver le même résultat.
-- **Scrutin scellé** : Scrutin où chaque votant ne publie d'abord que l'empreinte de son bulletin, et ne le révèle qu'après la clôture.
-- **Quorum** : Nombre minimal de bulletins pour qu'un scrutin produise un effet.
+- **Scrutin scellé** : Scrutin où chaque votant ne publie d'abord que l'empreinte de son bulletin, et ne le révèle qu'après la clôture. Le scénario 05 précise que son quorum porte sur les engagements valides.
+- **Quorum** : Seuil minimal requis pour qu'un calcul produise l'effet prévu. Son assiette est explicite : participants pour une activation absolue, engagements valides pour le scrutin du scénario 05, ou jugements réels pour le scénario 31a. Il peut être un entier absolu ou une fraction entière.
 - **Jeton de Priorité** : Marque de priorité qu'un membre pose sur un Problème publié. Chaque membre en a sept ; quand ils sont tous posés, il faut en reprendre un pour le placer ailleurs.
 - **Avis** : *Avis d'un membre tiré au sort* : la réponse signée d'un membre vérificateur, d'un modérateur, d'un contrôleur de conformité ou d'un juré ; la décision se prend à la majorité des avis exprimés.
 - **Rôle** : Qualité inscrite dans la fiche d'un membre à la suite d'un vote : autorité, examinateur, membre du comité. Il n'existe pas de compte privilégié.
@@ -143,12 +150,12 @@ metadata_verifiees: false
 - **Masquer** : Décision d'un jury : le contenu n'est plus affiché, mais il reste dans l'historique.
 - **Agent** : Modèle de langage muni d'une clé, d'une mission et d'un périmètre d'écriture limité, déclarés dans une fiche votée par la communauté. Cinq agents : curateur, assistant d'amendement, synthétiseur, traducteur, veilleur de modération.
 - **Exécutant** : Le membre volontaire ou la tâche planifiée qui fait tourner un agent pour le compte de la communauté.
-- **Objet dérivé** : Contenu produit par un agent ou par un calcul, que l'on peut effacer et recalculer : synthèse, traduction, index. Il n'a aucun poids dans les décisions.
+- **Objet dérivé** : Contenu produit par un agent ou par un calcul, que l'on peut effacer et recalculer : synthèse, traduction, index, mention synthétique. Il ne constitue pas un acte réel et ne compte pas dans un quorum de jugements réels. Lorsqu'une règle comme R l'utilise pour un classement, son effet est limité à ce calcul et le dossier le distingue des actes réels.
 - **Synthèse** : Résumé d'un fil ou d'une itération rédigé par un agent, toujours marqué comme tel.
 - **Lien de catalogue** : Référence signée d'une communauté vers une autre. La fédération est la somme de ces liens.
 - **QR code** : L'image qui contient l'adresse du dépôt de communauté et l'empreinte de sa clé racine. On rejoint une communauté en le scannant.
 - **Observateur** : Membre qui suit un groupe de travail sans y participer : il lit, apporte des arguments, ne vote pas.
-- **Statut de membre** : Qualité qui ouvre des droits différents selon la charte, par exemple membre ordinaire et coopérateur. Un droit peut être suspendu et rétabli.
+- **Statut de membre** : Qualité qui ouvre des droits différents selon la charte, par exemple membre ordinaire et coopérateur. Un droit peut être suspendu et rétabli. Un membre suspendu est exclu des membres susceptibles de voter pour les calculs futurs, selon les scénarios 40 et 31a.
 - **Quarantaine** : Délai pendant lequel une personne qui a quitté la communauté ne peut pas y être réadmise (180 jours dans KuneAgi).
 - **Modération avant publication** : Option de la charte : tout nouveau contenu est relu par des membres tirés au sort, qui ne jugent que sa forme. À ne pas confondre avec le signalement, qui intervient après coup.
 - **Principes** : Les valeurs et règles de fond de la communauté, auxquelles une proposition doit être conforme pour être soumise à tous.

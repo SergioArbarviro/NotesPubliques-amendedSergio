@@ -18,12 +18,12 @@ themes:
 - git
 - workflow
 - kuneagi
-resume: 'Scénario du contrôle de la composition d''un groupe : vote des participants sur l''entrée d''un candidat qui demande à y entrer ou qui est premier sur la liste d''attente, à la majorité qualifiée des voix exprimées, en regardant en particulier sa Note de Comportement Coopératif ; admis, il devient immédiatement participant et autorité du dépôt du groupe ; refusé, il n''est pas admis et, s''il était sur la liste d''attente, il en est retiré, sa place de premier revenant à un autre membre ; vote d''exclusion d''un participant qui sabote le travail, auquel il ne prend pas part, au même seuil ; l''exclu perd son statut d''autorité du dépôt du groupe ; notes de comportement coopératif mutuelles à l''exclusion ; une décision prise vaut pour une durée fixée, on ne revote pas la même chose le lendemain.'
+resume: 'Scénario du contrôle de la composition d''un groupe : vote des participants sur l''entrée d''un candidat qui demande à y entrer ou qui est premier sur la liste d''attente, à la majorité qualifiée des voix exprimées, en regardant en particulier sa Note de Comportement Coopératif ; admis, il devient immédiatement participant et autorité du dépôt du groupe ; refusé, il n''est pas admis et, s''il était sur la liste d''attente, il en est retiré, sa place de premier revenant à un autre membre ; vote d''exclusion d''un participant qui sabote le travail, auquel il ne prend pas part, au même seuil ; l''exclu perd son statut d''autorité du dépôt du groupe ; notes de comportement coopératif mutuelles à l''exclusion ; une décision prise vaut pour une durée fixée, on ne revote pas la même chose le lendemain. La majorité qualifiée est la fraction 2/3 des voix exprimées, avec corps électoral et dossier hachés.'
 schema_version: 1
 uid: 01M9ZX8Z1M2T9YE6B3C5V7D9FR
 date_creation: 2026-12-09
 langue: fr
-date_modification: 2026-12-23
+date_modification: 2026-12-29
 metadata_verifiees: false
 ---
 
@@ -32,6 +32,10 @@ metadata_verifiees: false
 ## Résumé
 
 Le groupe « Des vélos partagés » a choisi de contrôler sa composition a priori et a posteriori. Quand une place est disponible dans le groupe (le nombre maximal de participants fixé par la charte n'est pas atteint) et que Chloé demande à y entrer, ou quand Chloé est la première sur la liste d'attente (elle est celle dont l'inscription sur la liste d'attente est la plus ancienne), les participants votent sur son entrée, en regardant en particulier sa Note de Comportement Coopératif (scénario 45), que l'application les invite explicitement à consulter ; à la clôture, elle est admise si elle a reçu une majorité qualifiée des voix exprimées, devenant immédiatement participante et autorité du dépôt du groupe, sinon elle n'est pas admise et, si elle était sur la liste d'attente, elle en est retirée, sa place de première revenant à un autre membre s'il existe. Plus tard, Alice, qui sabote le travail, fait l'objet d'un vote d'exclusion, auquel elle ne prend pas part : elle est exclue du groupe si une majorité qualifiée des voix exprimées a voté en ce sens, perdant son statut d'autorité du dépôt du groupe ; Alice et les participants restant dans le groupe s'attribuent alors mutuellement des notes de comportement coopératif (scénario 45). Une décision prise vaut pour une durée fixée : on ne revote pas la même chose le lendemain.
+
+La majorité qualifiée est la fraction inclusive `2/3` par défaut. Son assiette `M` est le nombre de **voix exprimées** valides, Oui ou Non, et non le nombre de participants ou de membres de la communauté. La mesure `X` est le nombre de voix Oui. Le calcul entier est défini dans [[rKA Dossiers de calcul et seuils entiers]].
+
+Le corps électoral est la liste des participants figée à l'ouverture du scrutin. Pour une admission, la candidate n'en fait pas encore partie. Pour une exclusion, la personne visée est retirée de ce corps électoral et ne vote pas. Le dossier référence par empreinte la charte, cette liste et la vue des suffrages.
 
 ## Acteurs en jeu
 

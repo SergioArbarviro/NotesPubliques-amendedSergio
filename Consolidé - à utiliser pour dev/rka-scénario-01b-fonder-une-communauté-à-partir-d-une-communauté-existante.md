@@ -18,12 +18,12 @@ themes:
 - gouvernance
 - git
 - kuneagi
-resume: 'Scénario de fondation d''une nouvelle communauté reteKuneAgi par duplication du dépôt d''une communauté existante : modifications libres dont le passage au mode d''admission robuste, nouvelle clé racine, publication sur deux forges, QR code et information des membres de la communauté d''origine.'
+resume: 'Scénario de fondation d''une nouvelle communauté reteKuneAgi par duplication du dépôt d''une communauté existante : modifications libres dont le passage au mode d''admission robuste, nouvelle clé racine, publication sur deux forges, QR code et information des membres de la communauté d''origine. Les nouvelles versions initiales de la charte et de la liste sont hachées, avec conservation des références historiques.'
 schema_version: 1
 uid: 01M9ZEGR40YHXHK982EY9SMN24
 date_creation: 2026-12-05
 langue: fr
-date_modification: 2026-12-16
+date_modification: 2026-12-29
 metadata_verifiees: false
 ---
 
@@ -32,6 +32,8 @@ metadata_verifiees: false
 ## Résumé
 
 Driss, membre de la Coopérative des Tilleuls, fonde une nouvelle communauté à partir de celle-ci : il duplique le dépôt de communauté, le modifie comme il le souhaite (par exemple en passant le mode d'admission du léger au robuste), génère une nouvelle clé racine, publie le nouveau dépôt sur deux forges et obtient le QR code qui permettra aux autres de rejoindre la communauté. La nouvelle communauté ne peut pas modifier les contenus des groupes de la communauté d'origine ; en revanche, un de ses membres peut dupliquer le dépôt d'un groupe de la communauté d'origine (scénario 22) et constituer un nouveau groupe, issu de la nouvelle communauté, pour travailler dessus.
+
+Après les modifications de Driss, l'application crée les versions initiales canoniques de la nouvelle charte et de la nouvelle liste des membres, puis calcule leurs empreintes selon [[rKA Dossiers de calcul et seuils entiers]]. Les références aux versions de la communauté d'origine sont conservées pour permettre le rejeu de son historique, sans les utiliser comme listes de calcul de la nouvelle communauté.
 
 ## Acteurs en jeu
 

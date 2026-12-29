@@ -18,12 +18,12 @@ themes:
 - git
 - workflow
 - kuneagi  
-resume: 'Scénario d''ouverture d''un groupe de travail à partir de la première version d''un Problème ou d''une Proposition d''Action publiée (scénario 14a) : création du dépôt du groupe, qui porte cette première version, choix par l''autrice des caractéristiques du groupe (mode de contrôle de sa composition (aucun, a priori, a posteriori ou les deux), mode d''écriture collaborative de la première itération, durées du premier cycle : durée de la période de modification et durée du vote, choisies conjointement entre plusieurs options combinant ces deux valeurs, dont la liste par défaut est donnée dans le Glossaire métier), recensement dans le dépôt de communauté après contrôle du vérificateur et fusion par une autorité, puis activation du groupe quand il atteint son quorum (trois participants par défaut) ; la publication du contenu amendé est l''objet du scénario 21.'  
+resume: 'Scénario d''ouverture d''un groupe de travail à partir de la première version d''un Problème ou d''une Proposition d''Action publiée (scénario 14a) : création du dépôt du groupe, qui porte cette première version, choix par l''autrice des caractéristiques du groupe (mode de contrôle de sa composition (aucun, a priori, a posteriori ou les deux), mode d''écriture collaborative de la première itération, durées du premier cycle : durée de la période de modification et durée du vote, choisies conjointement entre plusieurs options combinant ces deux valeurs, dont la liste par défaut est donnée dans le Glossaire métier), recensement dans le dépôt de communauté après contrôle du vérificateur et fusion par une autorité, puis activation du groupe quand il atteint son quorum (trois participants par défaut) ; la publication du contenu amendé est l''objet du scénario 21. Chaque activation produit un dossier haché et le quorum reste un minimum absolu de participants.'  
 schema_version: 1  
 uid: 01M9ZKHQ3XT8RPB2C7WJN4GDE5  
 date_creation: 2026-12-05  
 langue: fr  
-date_modification: 2026-12-11  
+date_modification: 2026-12-29  
 metadata_verifiees: false
 
 ---
@@ -33,6 +33,8 @@ metadata_verifiees: false
 ## Résumé
 
 La première version du contenu d'Alice, un Problème ou une Proposition d'Action, a été validée par la Modération distribuée et publiée dans le dépôt de communauté (scénarios 14a et 41). Depuis ce contenu, l'application ouvre le groupe de travail : un dépôt est créé, qui porte la première version du contenu d'Alice. Alice choisit les caractéristiques du groupe : le mode de contrôle de sa composition (aucun, a priori, a posteriori ou les deux), le mode d'écriture collaborative de la première itération (mode wiki par défaut) et les durées du premier cycle de modifications : la durée de la période de modification et la durée du vote sur les amendements, choisies conjointement entre plusieurs options combinant ces deux valeurs (liste par défaut donnée dans le Glossaire métier). Le groupe est recensé dans le dépôt de communauté et attend ses participants. Lorsqu'il atteint son quorum, fixé par le dépôt de la communauté (trois participants par défaut), il devient actif et peut amender le contenu initial proposé par Alice. La publication du contenu amendé est l'objet du scénario 21.
+
+Le quorum d'activation est un **minimum absolu** de participants, `minimum_absolu`, et non une fraction. Chaque fois qu'il est atteint, y compris après un retour sous le seuil, l'application produit un nouveau dossier d'activation qui référence par empreinte la charte et la liste canonique des participants, selon [[rKA Dossiers de calcul et seuils entiers]]. Le scénario 46b référence le dossier le plus récent pour établir la date d'atteinte du quorum sans la recalculer.
 
 ## Acteurs en jeu
 
@@ -61,7 +63,7 @@ La première version du contenu d'Alice, un Problème ou une Proposition d'Actio
 4. Le dépôt est publié sur les forges de la communauté.
 5. L'application propose au dépôt de communauté l'entrée de recensement du groupe, dans la liste des groupes créés, actifs et clos ; le Vérificateur la contrôle, puis une autorité la fusionne.
 6. Le groupe est créé : il recrute et attend ses participants (scénario 15).
-7. Quand le nombre minimal de participants fixé par le dépôt de la communauté est atteint (trois par défaut), le groupe devient actif : il peut amender le contenu initial proposé par Alice (scénarios 16, 18 à 20). La publication du contenu amendé est l'objet du scénario 21.
+7. Quand le nombre minimal de participants fixé par le dépôt de la communauté est atteint (trois par défaut), le groupe devient actif : il peut amender le contenu initial proposé par Alice (scénarios 16, 18 à 20). L'application produit le dossier d'activation décrit ci-dessus. La publication du contenu amendé est l'objet du scénario 21.
 
 ## Diagramme de séquence Mermaid
 
@@ -81,6 +83,7 @@ sequenceDiagram
     V-->>U: Contrôle le recensement (scripts hors dépôts)
     U->>C: Fusionne le recensement
     C-->>Al: Le groupe est visible de tous, il recrute
+    A->>G: Produit le dossier d'activation haché si le quorum est atteint
     G-->>Al: Quorum atteint (trois par défaut), le groupe devient actif
 ```
 

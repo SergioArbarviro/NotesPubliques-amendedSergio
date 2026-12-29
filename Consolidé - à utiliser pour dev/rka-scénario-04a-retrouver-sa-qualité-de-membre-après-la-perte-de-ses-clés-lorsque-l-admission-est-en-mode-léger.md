@@ -18,12 +18,12 @@ themes:
 - cryptographie
 - securite
 - kuneagi
-resume: 'Scénario de perte de clés en mode d''admission léger : aucun guichet « mot de passe oublié », aucun rattachement possible car le pseudonyme est public, réinscription immédiate sous un autre pseudonyme, connexion avec l''historique perdue ; si l''Annuaire Distribué est actif, insertion comme tout nouveau membre.'
+resume: 'Scénario de perte de clés en mode d''admission léger : aucun guichet « mot de passe oublié », aucun rattachement possible car le pseudonyme est public, réinscription immédiate sous un autre pseudonyme, connexion avec l''historique perdue ; si l''Annuaire Distribué est actif, insertion comme tout nouveau membre. La réinscription versionne la liste des membres selon le scénario 03a.'
 schema_version: 1
 uid: 01M7AK88VNX34CFE1CPNCSNZP9
 date_creation: 2026-12-04
 langue: fr
-date_modification: 2026-12-16
+date_modification: 2026-12-29
 metadata_verifiees: false
 ---
 
@@ -32,6 +32,8 @@ metadata_verifiees: false
 ## Résumé
 
 Bob a perdu son téléphone et n'a pas conservé sa phrase de secours. Il n'existe pas de guichet « mot de passe oublié ». Dans le mode d'admission léger, il peut se réinscrire immédiatement, à condition d'utiliser un autre pseudonyme, car il n'existe pas de manière d'empêcher une personne d'usurper son compte en utilisant son pseudonyme (qui est public). La connexion avec son historique est perdue. Si l'Annuaire Distribué est actif, Bob y est inséré comme tout nouveau membre (scénario 3c).
+
+La réinscription applique le scénario 03a, qui produit une nouvelle version canonique et une nouvelle empreinte de la liste des membres selon [[rKA Dossiers de calcul et seuils entiers]]. L'ancienne fiche et les références des dossiers clos sont conservées.
 
 ## Acteurs en jeu
 

@@ -18,12 +18,12 @@ themes:
 - gouvernance
 - workflow
 - kuneagi
-resume: 'Scénario des droits conditionnels : une communauté peut lier le droit de vote à une condition (cotisation, part sociale) ou le suspendre par sanction ; la date de fin de validité, inscrite dans la fiche du membre par l''application où s''effectue le paiement ou par le trésorier élu, est lue par chaque application et par le vérificateur, qui en tirent les conséquences.'
+resume: 'Scénario des droits conditionnels : une communauté peut lier le droit de vote à une condition (cotisation, part sociale) ou le suspendre par sanction ; la date de fin de validité, inscrite dans la fiche du membre par l''application où s''effectue le paiement ou par le trésorier élu, est lue par chaque application et par le vérificateur, qui en tirent les conséquences. Les suspensions et rétablissements produisent une liste électorale dérivée et hachée, hors suspendus.'
 schema_version: 1
 uid: 01M9ZEGR40811HXH41BAZEP4EC
 date_creation: 2026-12-05
 langue: fr
-date_modification: 2026-12-18
+date_modification: 2026-12-29
 metadata_verifiees: false
 ---
 
@@ -32,6 +32,8 @@ metadata_verifiees: false
 ## Résumé
 
 La Coopérative des Tilleuls réserve le vote aux membres à jour de leur cotisation. Celle d'Alice est échue \[Cet événement est détecté parce que le logiciel tournant sur le dépôt de la communauté compare la date courante fournie par l'horloge centrale à celle de fin de validité de la cotisation d'Alice / *pas de solution identifiée pour détecter cette fin de validité de cotisation sans horloge*\] : ses droits de vote sont suspendus, puis rétablis dès qu'elle a payé. Cela est manuel ou automatisé : la date de validité est inscrite dans la fiche d'Alice par l'application où s'effectue le paiement ou par le trésorier élu, et chaque application en tire la conséquence.
+
+Chaque suspension ou rétablissement produit, pour les calculs suivants, une liste électorale dérivée des membres susceptibles de voter, sérialisée sous forme canonique et identifiée par empreinte selon [[rKA Dossiers de calcul et seuils entiers]]. Les membres suspendus en sont exclus. Lorsque la suspension résulte automatiquement d'une date, la vue de calcul contient la référence temporelle exacte et sa source signée, sans écriture rétroactive. Les dossiers clos conservent leurs anciennes références.
 
 ## Acteurs en jeu
 

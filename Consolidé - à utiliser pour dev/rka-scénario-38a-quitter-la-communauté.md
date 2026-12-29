@@ -18,7 +18,7 @@ themes:
 - gouvernance
 - cryptographie
 - kuneagi  
-resume: 'Scénario de démission d''un membre : demande signée, délai de réflexion, confirmation, révocation de la clé avec enregistrement de la date de sortie, perte du statut d''autorité du dépôt de la communauté, sortie des groupes, retrait des jetons, historique attribué au pseudonyme et, en mode d''admission robuste, quarantaine appliquée par le hashcode du triplet identifiant.'  
+resume: 'Scénario de démission d''un membre : demande signée, délai de réflexion, confirmation, révocation de la clé avec enregistrement de la date de sortie, perte du statut d''autorité du dépôt de la communauté, sortie des groupes, retrait des jetons, historique attribué au pseudonyme et, en mode d''admission robuste, quarantaine appliquée par le hashcode du triplet identifiant. La démission versionne la liste des membres et préserve les dossiers clos.'  
 schema_version: 1  
 uid: 01M9ZEGR40NFK6P4WP2YXTJ2CT  
 date_creation: 2026-12-05  
@@ -32,6 +32,8 @@ metadata_verifiees: false
 ## Résumé
 
 Bob quitte la Coopérative des Tilleuls. Il confirme sa démission après un délai de réflexion \[au terme de la durée fixée par la charte / *lors de son deuxième passage sur l'interface de démission*\] ; sa clé est révoquée, il perd son statut d'autorité du dépôt de la communauté, il sort de ses groupes et ses jetons sont retirés. Ce qu'il a écrit reste attribué à son pseudonyme : un historique signé et copié ne s'efface pas. En mode d'admission robuste, une quarantaine l'empêche de revenir aussitôt sous une identité vierge et un nouveau pseudonyme, ou avec le même pseudonyme; en mode léger, il est impossible de la faire respecter.
+
+La démission produit une nouvelle version canonique de la liste des membres et une nouvelle empreinte, selon [[rKA Dossiers de calcul et seuils entiers]]. Les bulletins des scrutins clos et leurs dossiers restent inchangés. Pour les scrutins ouverts, l'exclusion des bulletins de Bob est appliquée avant de figer leur vue des actes. Les nouveaux scrutins et les calculs qui reconstruisent leur vue à chaque évaluation, comme le scénario 31a, utilisent la nouvelle liste, qui ne comprend plus Bob parmi les membres susceptibles de voter. Un scrutin qui fige son corps électoral à l'ouverture, comme le scénario 05, conserve son dénominateur `M` ; le retrait des bulletins de Bob modifie seulement sa mesure `X`.
 
 ## Acteurs en jeu
 

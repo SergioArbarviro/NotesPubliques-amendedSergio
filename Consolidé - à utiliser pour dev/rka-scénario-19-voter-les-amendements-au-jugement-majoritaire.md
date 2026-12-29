@@ -18,12 +18,12 @@ themes:
 - git
 - workflow
 - kuneagi
-resume: 'Scénario de vote : à l''échéance de l''itération, les amendements qui portent sur les mêmes passages sont regroupés en un seul scrutin et votés les uns contre les autres et contre le texte d''origine ; Bob attribue à chaque version une mention parmi sept, de « Excellent » à « À rejeter », sur un bulletin signé \[et daté / *non daté*\] qu''il peut remplacer jusqu''à la clôture ; la liste des votants est figée au début de la période de vote ; le dépouillement est l''objet du scénario 20.'
+resume: 'Scénario de vote : à l''échéance de l''itération, les amendements qui portent sur les mêmes passages sont regroupés en un seul scrutin et votés les uns contre les autres et contre le texte d''origine ; Bob attribue à chaque version une mention parmi sept, de « Excellent » à « À rejeter », sur un bulletin signé \[et daté / *non daté*\] qu''il peut remplacer jusqu''à la clôture ; la liste des votants est figée au début de la période de vote ; le dépouillement est l''objet du scénario 20. La charte et la liste des votants sont figées par empreinte.'
 schema_version: 1
 uid: 01M9ZWMY7P9VDB4F6T3KQJ2GSC
 date_creation: 2026-12-11
 langue: fr
-date_modification: 2026-12-18
+date_modification: 2026-12-29
 metadata_verifiees: false
 ---
 
@@ -32,6 +32,8 @@ metadata_verifiees: false
 ## Résumé
 
 L'itération est échue \[au terme de la durée fixée au démarrage du groupe (scénario 14b) ou au terme de l'itération précédente (scénario 21) / *pas de solution identifiée pour fixer la fin du processus sans horloge*\]. Les amendements qui portent sur les mêmes passages sont regroupés en un seul scrutin et votés les uns contre les autres et contre le texte d'origine. Bob attribue à chaque version l'une des sept mentions, de « Excellent » à « À rejeter ». Son bulletin est un fichier signé \[et daté / *non daté*\].
+
+À l'ouverture, chaque scrutin référence par empreinte la charte applicable et la liste figée des votants, selon [[rKA Dossiers de calcul et seuils entiers]]. Les bulletins et leurs remplacements forment une vue d'actes canonique. Ce scénario n'ajoute aucun quorum de participation.
 
 ## Acteurs en jeu
 

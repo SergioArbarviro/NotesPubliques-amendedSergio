@@ -18,7 +18,7 @@ themes:
 - gouvernance
 - git
 - kuneagi
-resume: 'Scénario de fédération : à l''initiative de Driss, la Coopérative des Tilleuls vote par un scrutin de toute la communauté l''ouverture de l''accès en lecture et le droit de duplication (scénario 22) à ses contenus (Problèmes, Propositions d''Action) à l''association des Jardins du Canal, puis inscrit dans son dépôt un lien de catalogue signé vers le dépôt de l''association. Pas d''annuaire : la fédération est la somme de ces liens ; pas d''obligation de réciprocité ; la communauté reliée est informée de l''ouverture par un moyen externe à reteKuneAgi (un courriel, par exemple) ; les membres de la communauté reliée lisent les contenus publiés sans voter ni poser de Jetons de Priorité ; le lien se retire par un nouveau vote ; ni l''ouverture ni le retrait ne modifient le dépôt de l''autre communauté.'
+resume: 'Scénario de fédération : à l''initiative de Driss, la Coopérative des Tilleuls vote par un scrutin de toute la communauté l''ouverture de l''accès en lecture et le droit de duplication (scénario 22) à ses contenus (Problèmes, Propositions d''Action) à l''association des Jardins du Canal, puis inscrit dans son dépôt un lien de catalogue signé vers le dépôt de l''association. Pas d''annuaire : la fédération est la somme de ces liens ; pas d''obligation de réciprocité ; la communauté reliée est informée de l''ouverture par un moyen externe à reteKuneAgi (un courriel, par exemple) ; les membres de la communauté reliée lisent les contenus publiés sans voter ni poser de Jetons de Priorité ; le lien se retire par un nouveau vote ; ni l''ouverture ni le retrait ne modifient le dépôt de l''autre communauté. Les scrutins et les transitions référencent un dossier de calcul par empreinte.'
 schema_version: 1
 uid: 01MCW3J8R5N7T9X2B4D6F8H0KQ
 date_creation: 2026-12-18
@@ -32,6 +32,8 @@ metadata_verifiees: false
 ## Résumé
 
 À l'initiative de Driss, la Coopérative des Tilleuls vote, par un scrutin de toute la communauté, sur l'ouverture de l'accès en lecture et le droit de duplication (scénario 22) à ses contenus (Problèmes, Propositions d'Action) à l'association voisine des Jardins du Canal. Le vote étant positif \[au terme de la durée fixée par la charte / *pas de solution identifiée pour fixer la fin du processus sans horloge*\], la communauté inscrit dans son dépôt un lien de catalogue signé vers le dépôt des Jardins du Canal. Il n'y a pas d'annuaire : la fédération est la somme de ces liens. Il n'y a pas d'obligation de réciprocité : l'association des Jardins du Canal n'est pas obligée d'ouvrir ses contenus en lecture à la Coopérative des Tilleuls. L'association des Jardins du Canal est informée de l'ouverture par un moyen externe à reteKuneAgi, un courriel par exemple ; ses membres peuvent lire les Problèmes et Propositions d'Action publiés par les Tilleuls, et les dupliquer (scénario 22), sans voter dans leurs scrutins ni y poser de Jetons de Priorité : pour cela, ils devraient être admis dans la communauté (scénario 2). Le lien peut être retiré par un nouveau vote, sans demander l'accord de l'autre communauté ; ni l'ouverture ni le retrait ne modifient le dépôt de l'autre communauté.
+
+Les scrutins d'ouverture et de retrait figent la charte et le corps électoral par empreinte et produisent un dossier selon [[rKA Dossiers de calcul et seuils entiers]]. La charte fixe leurs assiettes et leurs seuils, que ce scénario ne complète pas. Le lien de catalogue ou son retrait référence l'empreinte du dossier qui autorise la transition.
 
 ## Acteurs en jeu
 

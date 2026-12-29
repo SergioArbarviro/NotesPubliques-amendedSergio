@@ -18,12 +18,12 @@ themes:
 - git
 - workflow
 - kuneagi
-resume: 'Le groupe de travail animé par Chloé n''a plus eu d''activité depuis la durée maximale d''inactivité d''un groupe, fixée par la charte. L''échéance est dépassée : la clôture n''est légale que si les dates de l''historique la justifient, ce que le Vérificateur contrôle ; une autorité de la communauté l''enregistre dans le dépôt de la communauté et dans le dépôt du groupe, le groupe est clos, les participants s''attribuent mutuellement la note de comportement coopératif, et l''archive du groupe reste disponible pour une reprise à tout moment.'
+resume: 'Le groupe de travail animé par Chloé n''a plus eu d''activité depuis la durée maximale d''inactivité d''un groupe, fixée par la charte. L''échéance est dépassée : la clôture n''est légale que si les dates de l''historique la justifient, ce que le Vérificateur contrôle ; une autorité de la communauté l''enregistre dans le dépôt de la communauté et dans le dépôt du groupe, le groupe est clos, les participants s''attribuent mutuellement la note de comportement coopératif, et l''archive du groupe reste disponible pour une reprise à tout moment. La date du quorum est lue dans le dossier d’activation le plus récent.'
 schema_version: 1
 uid: 01M9ZHC5K8P2R7T4W9X3Y6A1BE
 date_creation: 2026-12-09
 langue: fr
-date_modification: 2026-12-21
+date_modification: 2026-12-29
 metadata_verifiees: false
 ---
 
@@ -32,6 +32,8 @@ metadata_verifiees: false
 ## Résumé
 
 Le groupe de travail animé par Chloé autour du Problème « Les vélos se rendant à la Coopérative des Tilleuls ne peuvent pas être stockés au sec et en sécurité » n'a plus eu d'activité depuis la durée maximale d'inactivité d'un groupe, fixée par la charte. \[Le système le constate en comparant les dates / *Émile le constate et demande la clôture du groupe ; le système vérifie que la demande est légale*\]. La transition n'est légale que si les dates de l'historique la justifient, ce que le Vérificateur contrôle et que chaque application peut refaire ; une demande refusée laisse le groupe actif. Une autorité de la communauté enregistre la clôture dans le dépôt de la communauté et dans le dépôt du groupe, pour que ses participants, même hors ligne au moment de la clôture, ne continuent pas à y travailler inutilement : le groupe de travail est clos, tous ses participants en sont informés, s'attribuent mutuellement une note de Comportement Coopératif (scénario 45), le nombre de groupes de travail auxquels ils participent est diminué de 1, et l'archive du groupe reste disponible : son contenu peut être repris par une nouvelle création de groupe à tout moment (scénario 22).
+
+La date d'atteinte du quorum est lue dans le dossier d'activation le plus récent produit selon le scénario 14b. Le Vérificateur référence l'empreinte et la date de ce dossier au lieu de recalculer le quorum. Les dossiers antérieurs sont conservés. Les listes, les vues et leurs empreintes suivent [[rKA Dossiers de calcul et seuils entiers]].
 
 ## Acteurs en jeu
 
@@ -48,7 +50,7 @@ Le groupe de travail animé par Chloé autour du Problème « Les vélos se rend
 
 - La charte fixe la durée maximale d'inactivité d'un groupe (45 jours par défaut, valeur du glossaire métier) et le délai d'avertissement avant l'échéance (15 jours par défaut), et la date est disponible \[par une horloge commune / *sans horloge centrale, seuls les fichiers signés datés de l'historique font foi*\].
 - L'activité d'un groupe se lit dans l'historique par ses dates : date de création du groupe, date où le quorum a été atteint pour la dernière fois, date d'adoption de la dernière version du document sur lequel le groupe travaillait (Problème ou Proposition d'Action, selon la nature de ce document).
-- Le groupe n'a pas encore publié son document : la publication amène à la clôture naturelle du groupe (scénario 31). Si elle a eu lieu, le groupe n'existe plus et ce scénario ne s'applique pas.
+- Le groupe n'a pas encore publié son document : la publication amène à la clôture naturelle du groupe (scénario 21). Si elle a eu lieu, le groupe n'existe plus et ce scénario ne s'applique pas.
 
 ## Étapes du scénario
 
@@ -89,6 +91,6 @@ sequenceDiagram
 
 ## Discussion
 
-Dans KuneAgi, et dans la version de reteKuneAgi avec une horloge centrale, une minuterie dissolvait les groupes infructueux. Sans serveur, personne ne déclenche rien tout seul : une échéance est un fait que tous peuvent lire dans l'historique, et le Vérificateur ne fait que vérifier que la demande est fondée, pendant qu'une autorité de la communauté enregistre la clôture dans le dépôt de la communauté, qui recense les groupes, et dans le dépôt du groupe : la clôture d'un groupe a un effet sur l'ensemble de la communauté, là où l'éviction d'un participant ne concerne que le dépôt du groupe (scénario 46a), et son inscription dans le dépôt du groupe fait qu'un participant qui était hors ligne, ou qui ferait comme s'il n'avait pas été informé, constate à la synchronisation que le groupe est clos et ne continue pas à y travailler inutilement. À la différence de l'éviction d'un participant, qui ne peut être demandée que par un participant du groupe (scénario 46a), la clôture d'un groupe endormi peut être demandée par tout membre de la communauté : c'est le silence des participants eux-mêmes qui a laissé le groupe s'endormir. Et si personne ne demande la transition, il ne se passe rien : un groupe endormi ne gêne personne. Un groupe qui a publié son document, lui, n'attend pas cette échéance : la publication amène elle-même à la clôture naturelle du groupe (scénario 31) ; ce scénario ne concerne que les groupes qui n'ont pas publié. Rien n'est perdu : l'archive du groupe de travail reste disponible, et son contenu peut être repris par une nouvelle création de groupe à tout moment (scénario 22).
+Dans KuneAgi, et dans la version de reteKuneAgi avec une horloge centrale, une minuterie dissolvait les groupes infructueux. Sans serveur, personne ne déclenche rien tout seul : une échéance est un fait que tous peuvent lire dans l'historique, et le Vérificateur ne fait que vérifier que la demande est fondée, pendant qu'une autorité de la communauté enregistre la clôture dans le dépôt de la communauté, qui recense les groupes, et dans le dépôt du groupe : la clôture d'un groupe a un effet sur l'ensemble de la communauté, là où l'éviction d'un participant ne concerne que le dépôt du groupe (scénario 46a), et son inscription dans le dépôt du groupe fait qu'un participant qui était hors ligne, ou qui ferait comme s'il n'avait pas été informé, constate à la synchronisation que le groupe est clos et ne continue pas à y travailler inutilement. À la différence de l'éviction d'un participant, qui ne peut être demandée que par un participant du groupe (scénario 46a), la clôture d'un groupe endormi peut être demandée par tout membre de la communauté : c'est le silence des participants eux-mêmes qui a laissé le groupe s'endormir. Et si personne ne demande la transition, il ne se passe rien : un groupe endormi ne gêne personne. Un groupe qui a publié son document, lui, n'attend pas cette échéance : la publication amène elle-même à la clôture naturelle du groupe (scénario 21) ; ce scénario ne concerne que les groupes qui n'ont pas publié. Rien n'est perdu : l'archive du groupe de travail reste disponible, et son contenu peut être repris par une nouvelle création de groupe à tout moment (scénario 22).
 
 Cas d'utilisation : « Co-écrire une proposition en groupe de travail ». Retour à l'analyse : [[rKA Analyse]].

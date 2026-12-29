@@ -18,12 +18,12 @@ themes:
 - cryptographie
 - securite
 - kuneagi
-resume: 'Scénario de perte de clés en mode d''admission robuste : génération de la nouvelle paire de clefs dès l''étape 1 pour permettre les messages privés avec les vérificateurs, procédure de réinscription protégée par la vérification du pseudonyme, par le hashcode du triplet identifiant et par des vérificateurs tirés au sort, révocation des anciennes clés après le succès de la vérification, compte et historique retrouvés.'
+resume: 'Scénario de perte de clés en mode d''admission robuste : génération de la nouvelle paire de clefs dès l''étape 1 pour permettre les messages privés avec les vérificateurs, procédure de réinscription protégée par la vérification du pseudonyme, par le hashcode du triplet identifiant et par des vérificateurs tirés au sort, révocation des anciennes clés après le succès de la vérification, compte et historique retrouvés. Le remplacement des clés versionne la liste des membres et préserve les références antérieures.'
 schema_version: 1
 uid: 01M7AK88VNX34CFE1CPNCSNZQA
 date_creation: 2026-12-04
 langue: fr
-date_modification: 2026-12-27
+date_modification: 2026-12-29
 metadata_verifiees: false
 ---
 
@@ -32,6 +32,8 @@ metadata_verifiees: false
 ## Résumé
 
 Bob a perdu son téléphone et n'a pas conservé sa phrase de secours. Il n'existe pas de guichet « mot de passe oublié ». Dans le mode d'admission robuste, il déclare qu'il a perdu ses identifiants et entame une procédure de réinscription, en fournissant son pseudonyme et son triplet identifiant. L'application génère dès cette étape sa nouvelle paire de clefs, qui lui permet d'échanger des messages privés avec les vérificateurs à l'étape 5. L'application vérifie d'abord que le pseudonyme fourni par Bob figure dans la liste des pseudonymes des membres de la communauté, puis que le hashcode du triplet identifiant fourni correspond à celui enregistré pour ce pseudonyme dans le dépôt de la communauté ; si les deux correspondent, la procédure du scénario 3b est reprise avec des vérificateurs tirés au sort. En cas de succès, les anciennes clés de Bob sont révoquées, sa fiche de membre est mise à jour avec sa nouvelle clef publique, et Bob retrouve l'intégralité de son compte et de son historique. En cas d'échec de la vérification d'identité, il ne peut pas engager de nouvelle procédure de réinscription avant la durée fixée par la charte (60 jours par défaut).
+
+Après la révocation des anciennes clés et la mise à jour de la fiche de Bob, l'application produit une nouvelle version canonique de la liste des membres et son empreinte selon [[rKA Dossiers de calcul et seuils entiers]]. Les dossiers antérieurs conservent les références des versions précédentes pour leur rejeu.
 
 ## Acteurs en jeu
 
