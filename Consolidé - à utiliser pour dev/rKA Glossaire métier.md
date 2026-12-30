@@ -1,4 +1,3 @@
----
 statut: "brouillon"
 para: "projet"
 domaines:
@@ -18,12 +17,12 @@ themes:
   - "democratie"
   - "decentralisation"
   - "kuneagi"
-resume: "Glossaire métier de reteKuneAgi : communauté, membre, problème, proposition d'action, amendement, scrutin, bulletin, mention, jeton, agent et les autres termes du domaine. Les définitions incluent les fractions entières, les assiettes, les vues et les dossiers de calcul."
+resume: "Glossaire métier de reteKuneAgi : communauté, membre, problème, proposition d'action, amendement, scrutin, bulletin, mention, jeton, agent et les autres termes du domaine. Les définitions incluent les fractions entières, les assiettes, les vues, les dossiers de calcul, la mention majoritaire, le classement majoritaire et la règle R."
 schema_version: 1
 uid: "01M7AK890X92K64Q31SK54M489"
 date_creation: "2026-11-13"
 langue: "fr"
-date_modification: "2026-12-29"
+date_modification: "2026-12-30"
 metadata_verifiees: false
 ---
 
@@ -81,7 +80,7 @@ metadata_verifiees: false
 |                                                                                                                                         | 6. Insuffisant                                                                                                                                  | \
 |                                                                                                                                         | 7. À rejeter                                                                                                                                    |
 | Valeurs numériques de trois conditions cumulatives pour qu’une Proposition d’Action soit sélectionnée                                   | 1. Nombre de Jetons de Priorité reçus par le Problème, supérieur ou égal à la fraction inclusive `1/5` de `M`                                  | \
-|                                                                                                                                         | 2. Mention médiane de la Proposition d’Action est supérieure ou égale à: “Bien”                                                                 | \
+|                                                                                                                                         | 2. Mention majoritaire de la Proposition d’Action, calculée par médiane inférieure sur le profil adapté par R, supérieure ou égale à: “Bien”                                                                 | \
 |                                                                                                                                         | 3. Nombre de jugements réels reçus par la Proposition d’Action, supérieur ou égal à la fraction inclusive `1/5` de `M`                       | \
 |                                                                                                                                         | Dans les conditions 1 et 3, `M` est le nombre de membres susceptibles de voter, hors membres suspendus. Les mentions synthétiques de R sont exclues du quorum. Voir le scénario 31a. |
 | Durée maximale d’inactivité d'un participant avant éviction de son groupe de travail                                                    | 30 jours                                                                                                                                        |
@@ -112,7 +111,7 @@ metadata_verifiees: false
 - **Phrase de secours** : Suite de mots que l'application fait noter au membre quand elle crée ses clés, et qui lui permet de les retrouver sur un autre appareil. Qui a perdu à la fois son appareil et sa phrase de secours doit être réadmis par ses pairs.
 - **Signature** : Preuve, vérifiable par tous, qu'un fichier a été écrit par le détenteur d'une clé et n'a pas été modifié depuis. Publier, voter, soutenir : c'est toujours signer.
 - **Dépôt** : Un dossier de fichiers avec tout son historique, géré par Git, que chaque membre copie intégralement. Il existe un dépôt de communauté et un dépôt par groupe de travail.
-- **Notice** : Le fichier qui présente un dépôt et en porte les règles. La notice d'un dépôt de communauté contient la charte et la liste fixe de ses étiquettes ; celle d'un dépôt de groupe de travail contient le titre et le résumé de la proposition, la liste de ses sections, la durée et le mode de l'itération en cours. Elle est signée.
+- **Notice** : Le fichier qui présente un dépôt et en porte les règles. La notice d'un dépôt de communauté contient la charte et la liste fixe de ses étiquettes ; celle d'un dépôt de groupe de travail contient le titre et le résumé de la proposition, la liste de ses sections, la paire de durées et le mode de l'itération en cours. Elle est signée. Pour le vote du scénario 21, la paire courante est celle de l'itération qui se termine, figée par empreinte à l'ouverture des votes.
 - **Forge** : Un service qui héberge des dépôts Git. La communauté en utilise au moins deux ; aucune n'est indispensable.
 - **Copie personnelle (fork)** : La copie d'un dépôt qui n'appartient qu'à un membre. C'est là que vivent ses brouillons. C'est aussi le moyen de dupliquer une proposition ou de se séparer d'un groupe.
 - **Synchronisation** : L'échange des nouveautés entre l'appareil d'un membre et un dépôt partagé. Rien n'arrive ni ne part en dehors d'elle.
@@ -130,9 +129,12 @@ metadata_verifiees: false
 - **Empreinte** : Empreinte SHA-256 des octets canoniques d'un texte, d'une liste ou d'un dossier. Elle désigne la version exacte utilisée pour un vote ou un calcul. La sérialisation canonique est définie dans [[rKA Dossiers de calcul et seuils entiers]].
 - **Scrutin** : La définition d'un vote : la question, les candidats, les dates, la méthode, les seuils et leurs assiettes. Elle référence par empreinte la charte, le corps électoral figé et les vues utilisées.
 - **Bulletin** : Le vote d'un membre : un fichier signé, un par votant.
-- **Jugement majoritaire** : Méthode de vote de Balinski et Laraki. Chaque votant attribue à chaque candidat une mention parmi sept, de « Excellent » à « À rejeter » ; le candidat retenu est celui dont la mention médiane est la meilleure, avec une règle pour départager les propositions ayant la meilleur note médiane.
-- **Mention** : L'appréciation qu'un votant attribue à un candidat dans un scrutin au jugement majoritaire. Il y en a sept, de « Excellent » à « À rejeter ». Un bulletin porte une mention par candidat. Le mot est réservé à ce sens. Une mention synthétique produite par une règle de calcul est distinguée d'un jugement réel.
-- **Dépouillement** : Le calcul du résultat d'un scrutin. Il est déterministe : chacun peut le refaire et doit trouver le même résultat.
+- **Jugement majoritaire** : Méthode de vote de Balinski et Laraki. Chaque votant attribue une mention aux candidats qu'il juge, parmi sept, de « Excellent » à « À rejeter ». Les candidats sont comparés par leur mention majoritaire et leur classement majoritaire. Le calcul, le sens du tri et les vecteurs de test sont définis dans [[rKA Jugement majoritaire : algorithme et vecteurs de test]] ; chaque scénario déclare les adaptations de profils et l'issue des égalités qui lui sont propres.
+- **Mention majoritaire** : Mention obtenue par médiane inférieure dans le profil trié de la plus favorable à la moins favorable. Pour un effectif pair `n`, elle occupe la position `(n+2)/2` dans ce tri. Le pseudo-code et les exemples chiffrés figurent dans [[rKA Jugement majoritaire : algorithme et vecteurs de test]].
+- **Classement majoritaire** : Comparaison lexicographique des valeurs majoritaires obtenues en retirant successivement une occurrence de la mention majoritaire de chaque profil. L'algorithme et les cas d'égalité parfaite sont définis dans [[rKA Jugement majoritaire : algorithme et vecteurs de test]].
+- **Mention** : L'appréciation qu'un votant attribue à un candidat dans un scrutin au Jugement Majoritaire. Il y en a sept, de « Excellent » à « À rejeter ». Le mot est réservé à ce sens. Un candidat sans jugement n'a pas reçu de rejet réel. Une mention synthétique produite par une règle de calcul est distinguée d'un jugement réel.
+- **Règle R** : Adaptation déclarée d'un scrutin à jugements partiels. Elle construit un profil adapté pour le classement et les seuils de mention que le scénario déclare calculés sur ce profil, à partir des jugements réels et de mentions synthétiques « À rejeter », sans les confondre avec des jugements réels ni les compter dans un quorum de jugements réels. Sa formule et le contenu du dossier sont définis dans [[rKA Dossiers de calcul et seuils entiers]] ; son application est déclarée par le scénario.
+- **Dépouillement** : Le calcul déterministe du résultat d'un scrutin, que chacun peut refaire et doit trouver identique. Pour un Jugement Majoritaire, il applique [[rKA Jugement majoritaire : algorithme et vecteurs de test]] et les règles locales déclarées par le scénario.
 - **Scrutin scellé** : Scrutin où chaque votant ne publie d'abord que l'empreinte de son bulletin, et ne le révèle qu'après la clôture. Le scénario 05 précise que son quorum porte sur les engagements valides.
 - **Quorum** : Seuil minimal requis pour qu'un calcul produise l'effet prévu. Son assiette est explicite : participants pour une activation absolue, engagements valides pour le scrutin du scénario 05, ou jugements réels pour le scénario 31a. Il peut être un entier absolu ou une fraction entière.
 - **Jeton de Priorité** : Marque de priorité qu'un membre pose sur un Problème publié. Chaque membre en a sept ; quand ils sont tous posés, il faut en reprendre un pour le placer ailleurs.
@@ -142,7 +144,7 @@ metadata_verifiees: false
 - **Vérificateur** : Deux sens à distinguer. *Membre vérificateur* : membre tiré au sort pour vérifier l'identité d'un candidat. *Vérificateur* tout court : les scripts de contrôle, hébergés hors des dépôts, qui refusent toute écriture mal formée, mal signée ou illégale.
 - **Processus (workflow)** : Document qui déclare les états d'un contenu, les passages permis d'un état à l'autre, qui peut les déclencher et à quelle condition.
 - **Transition** : Le passage d'un contenu d'un état à un autre. Elle est légale si la définition du processus l'autorise et si ses conditions sont réunies.
-- **Tirage au sort vérifiable (tiré au sort)** : Désignation de membres vérificateurs, de modérateurs, de contrôleurs de conformité ou de jurés par un calcul que chacun peut refaire, à partir d'une valeur publique imprévisible. Dans Kunereti, tout tirage au sort est vérifiable : « tiré au sort » veut toujours dire cela.
+- **Tirage au sort vérifiable (tiré au sort)** : Désignation d'un membre, d'un candidat ou d'une option par un calcul que chacun peut refaire, à partir d'une graine publique dont le périmètre et la source sont consignés dans le dossier. Pour les tirages de membres, la graine est imprévisible selon les scénarios applicables. Dans Kunereti, tout tirage au sort est vérifiable : « tiré au sort » veut toujours dire cela. Le tirage entre amendements en égalité parfaite relève du scénario 20 et de [[rKA Jugement majoritaire : algorithme et vecteurs de test]].
 - **Jury** : Membres tirés au sort pour trancher un signalement ou la contestation d'un scrutin.
 - **Message** : Petit fichier signé qui cite l'objet dont il parle et, le cas échéant, le message auquel il répond.
 - **Fil de discussion** : L'ensemble des messages qui citent le même objet.

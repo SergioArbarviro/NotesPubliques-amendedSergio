@@ -17,12 +17,12 @@ themes:
 - cryptographie
 - democratie
 - kuneagi
-resume: 'Spécification commune des listes de calcul, des vues figées, des dossiers de décision et des seuils exprimés par une fraction entière, avec comparaisons en nombres entiers et empreintes reproductibles.'
+resume: 'Spécification commune des listes de calcul, des vues figées, des dossiers de décision, des seuils entiers, de la règle R et des profils réels ou adaptés pour le Jugement Majoritaire, avec comparaisons en nombres entiers et empreintes reproductibles.'
 schema_version: 1
 uid: 01MAZHHG00XTM2YK05SV1W95F6
 date_creation: 2026-12-29
 langue: fr
-date_modification: 2026-12-29
+date_modification: 2026-12-30
 metadata_verifiees: false
 ---
 
@@ -30,7 +30,7 @@ metadata_verifiees: false
 
 ## Objet
 
-Ce document définit la forme commune des listes et des dossiers utilisés par les scénarios rKA pour calculer un quorum, une majorité ou une activation. Les scénarios fixent leur propre assiette et leurs propres règles démocratiques. Ils renvoient à ce document pour la sérialisation, les empreintes, les comparaisons entières et le rejeu du calcul, sans les répéter.
+Ce document définit la forme commune des listes et des dossiers utilisés par les scénarios rKA pour calculer un quorum, une majorité, une activation ou un Jugement Majoritaire. Les scénarios fixent leur propre assiette et leurs propres règles démocratiques. Ils renvoient à ce document pour la sérialisation, les empreintes, les comparaisons entières, les profils adaptés par la règle R et le rejeu du calcul, sans les répéter.
 
 ## 1. Populations et vues
 
@@ -134,6 +134,14 @@ Le dossier de calcul reprend toute la vue, puis ajoute :
 - le résultat global et les identifiants des effets à produire ;
 - `empreinte_dossier`, calculée sur la sérialisation JSON canonique du dossier après ajout de ces résultats, sans le champ `empreinte_dossier` lui-même.
 
+Pour un Jugement Majoritaire, le dossier référence par UID et par empreinte la version de [[rKA Jugement majoritaire : algorithme et vecteurs de test]] utilisée, ainsi que les vecteurs de test applicables. Il contient les profils réels et adaptés, les mentions majoritaires, les valeurs majoritaires, le classement et, lorsqu'un tirage départage une égalité, la graine, son périmètre, sa source et les empreintes du tirage.
+
+### Profils réels et profils adaptés par la règle R
+
+Lorsqu'un scénario déclare appliquer la règle R, le dossier contient pour chaque candidat son profil réel, son nombre de jugements réels, son profil adapté et son nombre de mentions synthétiques ajoutées. La référence `N` est le plus grand nombre de jugements réels reçus par un candidat en concurrence dans la même vue. Pour un candidat ayant reçu `j` jugements réels, R ajoute `N - j` mentions synthétiques « À rejeter ». Son profil adapté contient ainsi `N` mentions.
+
+Ces ajouts servent au classement majoritaire et, lorsque le scénario le déclare, au calcul de la mention majoritaire utilisée pour un seuil. Ils ne deviennent jamais des jugements réels et ne comptent pas dans un quorum de jugements réels. Le dossier distingue les mentions réelles des mentions synthétiques et déclare si un seuil de mention porte sur le profil réel ou sur le profil adapté. Si `N` vaut zéro, tous les profils sont vides et aucun classement ne peut désigner un gagnant ; le scénario applicable définit l'issue de ce cas.
+
 ## 6. Actes tardifs et nouvelles vues
 
 Une vue et son dossier sont immuables. Un acte reçu après la constitution de la vue ne modifie ni `M`, ni `X`, ni le résultat. Il reste en attente pour une vue ultérieure.
@@ -151,7 +159,8 @@ Le Vérificateur et tout tiers qui rejoue un calcul doivent :
 3. recalculer la population `M` lorsqu'elle est déclarée et la mesure `X` depuis la vue ;
 4. pour un seuil proportionnel, vérifier que la fraction est réduite et que le dénominateur est strictement positif ; pour un seuil absolu, vérifier que `minimum_absolu` est un entier strictement positif ;
 5. rejouer la comparaison en nombres entiers ;
-6. refuser tout acte absent de la vue, toute référence inconnue, tout doublon courant et tout résultat divergent.
+6. pour un Jugement Majoritaire, recalculer les profils réels et adaptés par R, les mentions majoritaires, les valeurs et le classement majoritaires, les seuils de mention sur le profil réel ou adapté déclaré ainsi que l'issue de l'égalité ou du tirage selon [[rKA Jugement majoritaire : algorithme et vecteurs de test]] et le scénario applicable ;
+7. refuser tout acte absent de la vue, toute référence inconnue, tout doublon courant et tout résultat divergent.
 
 Le dossier et les vues qu'il référence sont exportés avec le résultat pour permettre cette vérification hors ligne.
 

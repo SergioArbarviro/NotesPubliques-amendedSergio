@@ -18,12 +18,12 @@ themes:
 - securite
 - workflow
 - kuneagi
-resume: 'Scénario d''erreur : une autorité tente de fusionner un amendement non adopté ; le vérificateur refuse la transition en rejouant le scrutin et son dossier de calcul.'
+resume: 'Scénario d''erreur : une autorité tente de fusionner un amendement non adopté ; le vérificateur refuse la transition en rejouant le scrutin, son dossier de calcul, le classement majoritaire, les profils R et le tirage éventuel.'
 schema_version: 1
 uid: 01MAZHHG00YV62970EE4V6TNE9
 date_creation: 2026-12-29
 langue: fr
-date_modification: 2026-12-29
+date_modification: 2026-12-30
 metadata_verifiees: false
 ---
 
@@ -33,7 +33,7 @@ metadata_verifiees: false
 
 Une autorité du groupe, pressée ou de mauvaise foi, tente de fusionner un amendement que le scrutin n'a pas retenu. Elle détient le bouton de fusion, mais pas la décision. Le vérificateur, hébergé hors du dépôt et épinglé, constate qu'aucun scrutin dépouillé ne justifie la transition et refuse. Si l'autorité passe outre, chaque application le voit.
 
-Le contrôle porte aussi sur les empreintes de la charte, des listes et des actes, ainsi que sur le recalcul entier des seuils. Règles communes : [[rKA Dossiers de calcul et seuils entiers]].
+Le contrôle porte aussi sur les empreintes de la charte, des listes et des actes, ainsi que sur le recalcul entier des seuils. Pour un Jugement Majoritaire, il recalcule les mentions majoritaires, le classement majoritaire, les profils adaptés par la règle R et le tirage vérifiable éventuel selon [[rKA Jugement majoritaire : algorithme et vecteurs de test]]. Règles communes de vue et de dossier : [[rKA Dossiers de calcul et seuils entiers]].
 
 ## Acteurs en jeu
 
@@ -53,7 +53,7 @@ Le contrôle porte aussi sur les empreintes de la charte, des listes et des acte
 1. L'autorité propose une fusion qui fait passer l'amendement à `accepted` et modifie la section.
 2. La forge appelle le vérificateur.
 3. Le vérificateur lit la définition du processus : cette transition exige un scrutin clos, dépouillé, dont le résultat désigne cet amendement.
-4. Il cherche ce scrutin, vérifie les empreintes de sa vue et rejoue son dépouillement. Il recalcule les populations, les mesures et les comparaisons entières de chaque quorum ou majorité selon [[rKA Dossiers de calcul et seuils entiers]].
+4. Il cherche ce scrutin, vérifie les empreintes de sa vue et rejoue son dépouillement. Il recalcule les populations, les mesures et les comparaisons entières de chaque quorum ou majorité selon [[rKA Dossiers de calcul et seuils entiers]]. Pour un Jugement Majoritaire, il recalcule aussi les mentions majoritaires par médiane inférieure, les valeurs et le classement majoritaires, les profils réels et adaptés par R ainsi que le tirage vérifiable éventuel selon [[rKA Jugement majoritaire : algorithme et vecteurs de test]].
 5. Il refuse la fusion si le résultat désigne une autre version, si une empreinte ne correspond pas, si un seuil échoue ou si une entrée nécessaire est absente. Il indique la cause, par exemple : « transition `accepted` non justifiée par un scrutin ».
 6. L'autorité, qui administre le dépôt, désactive le contrôle et force la fusion.
 7. À leur synchronisation, les applications des membres rejouent les mêmes contrôles : elles refusent la version forcée, restent sur la dernière version légale et alertent leurs propriétaires.
@@ -71,6 +71,7 @@ sequenceDiagram
     G->>V: Demande le contrôle
     V->>V: Vérifie les empreintes et rejoue le dépouillement
     V->>V: Recalcule les seuils entiers
+    V->>V: Recalcule mentions majoritaires, classement, profils R et tirage éventuel
     V-->>G: Refuse si la transition n'est pas justifiée
     opt L'autorité force la fusion
         U->>G: Désactive le contrôle et fusionne
@@ -80,6 +81,6 @@ sequenceDiagram
     end
 ```
 
-La légitimité vient des signatures et des calculs rejouables, pas de l'hébergement. Le vérificateur de la forge est un premier filet. Le filet de fond est que chaque membre contrôle lui-même ce qu'il reçoit.
+La légitimité vient des signatures et des calculs rejouables, pas de l'hébergement. Pour un Jugement Majoritaire, le rejeu couvre le document commun, les profils R et le tirage éventuel, pas seulement les seuils entiers. Le vérificateur de la forge est un premier filet. Le filet de fond est que chaque membre contrôle lui-même ce qu'il reçoit.
 
 Cas d'utilisation : « Garantir la confiance sans serveur ». Retour à l'analyse : [[rKA Analyse]].

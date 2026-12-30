@@ -23,7 +23,7 @@ schema_version: 1
 uid: 01M9ZZ8F5NXR2K9C7T4WQ3HBDM
 date_creation: 2026-12-11
 langue: fr
-date_modification: 2026-12-29
+date_modification: 2026-12-30
 metadata_verifiees: false
 ---
 
@@ -53,9 +53,8 @@ Chaque jugement porte un identifiant stable et, en cas de remplacement, la réf�
 3. Au Jugement Majoritaire, il lui attribue la mention « Passable », l'une des sept que la charte définit (valeurs par défaut du Glossaire métier : Excellent, Très bien, Bien, Assez bien, Passable, Insuffisant, À rejeter), la même échelle que pour les amendements (scénario 19).
 4. L'application crée le fichier du jugement, signé par Driss, avec un identifiant stable et les références du membre, de la Proposition d'Action et du processus de sélection.
 5. Le jugement de Driss est stocké sur le compte de Driss et sur le document de la Proposition d'Action ; signé, il est consultable par tous les membres de la communauté.
-6. Chaque application recalcule, à partir des fichiers signés, la répartition des mentions reçues par la Proposition d'Action et sa mention médiane.
-7. Tant que le vote n'est pas clos, Driss peut remplacer son jugement : l'application crée un nouveau fichier, que Driss signe, stocké sur son compte et sur le document de la Proposition d'Action en remplacement du précédent.
-8. Le jugement des membres de la communauté guidera la sélection de la Proposition d'Action (scénario 31a), où le vote, permanent, se clôt quand ses conditions sont satisfaites ; après la clôture, plus aucun jugement ne peut être modifié.
+6. Tant que le vote n'est pas clos, Driss peut remplacer son jugement : l'application crée un nouveau fichier, que Driss signe, stocké sur son compte et sur le document de la Proposition d'Action en remplacement du précédent.
+7. Le jugement des membres de la communauté guidera la sélection de la Proposition d'Action (scénario 31a), où le vote, permanent, se clôt quand ses conditions sont satisfaites ; après la clôture, plus aucun jugement ne peut être modifié.
 
 ## Diagramme de séquence Mermaid
 
