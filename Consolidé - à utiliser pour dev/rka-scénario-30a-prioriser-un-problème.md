@@ -24,7 +24,7 @@ schema_version: 1
 uid: 01M9ZZ7C4MWQ3H8T5R2XD9KNBE  
 date_creation: 2026-12-11  
 langue: fr  
-date_modification: 2026-12-30  
+date_modification: 2026-12-31  
 metadata_verifiees: false
 
 ---
@@ -37,7 +37,7 @@ Le Problème « Les vélos se rendant à la Coopérative des Tilleuls ne peuvent
 
 Les allocations et les retraits portent des identifiants stables. Ils peuvent être signés et échangés hors ligne, mais demeurent provisoires tant que leur historique n’a pas été certifié selon [[rKA Coordination des vues et certificats de quorum]]. Une transition effective exige un certificat strict `3X > 2C` sur la vue de l’historique du jeton, sous l’hypothèse de sécurité `3B < C`. Les vues utilisées par le scénario 31a contiennent les actes courants et les références de remplacement, sérialisés et hachés selon [[rKA Dossiers de calcul et seuils entiers]]. Ce scénario ne définit aucun seuil démocratique local.
 
-Deux allocations concurrentes incompatibles du même jeton sont marquées **en conflit et indisponibles pour le comptage**. Ni leur date locale, ni leur ordre d’arrivée, ni un certificat ne désignent un gagnant. Une résolution signée par le propriétaire, référencant les actes concurrents, doit être incluse dans une nouvelle vue certifiée avant toute nouvelle allocation effective. Le certificat du scénario 31a ne résout pas à lui seul ce conflit.
+Deux allocations concurrentes incompatibles du même jeton sont marquées **en conflit et indisponibles pour le comptage**. Ni leur date locale, ni leur ordre d’arrivée, ni un certificat ne désignent un gagnant. Les formats canoniques de l’historique et de la résolution signée, ainsi que le calcul de l’empreinte de conflit, sont définis dans [[rKA Dossiers de calcul et seuils entiers]]. Tant qu’aucune résolution n’a été certifiée, des résolutions distinctes signées par le même propriétaire pour le même conflit sont toutes invalides. Une résolution certifiée clôt la transition depuis son parent : une copie, un acte ou une résolution reçue ensuite ne la renverse pas. Le certificat du scénario 31a ne résout pas à lui seul ce conflit.
 
 ## Acteurs en jeu
 
@@ -45,7 +45,7 @@ Deux allocations concurrentes incompatibles du même jeton sont marquées **en c
 - **Application reteKuneAgi** : affiche les Problèmes publiés et leurs Jetons de Priorité, prépare les fichiers signés et distingue les compteurs provisoires des compteurs certifiés.
 - **Copies éligibles** : recalculent l’historique des jetons et attestent une vue au plus une fois par domaine et époque selon [[rKA Coordination des vues et certificats de quorum]].
 - **Dépôt de communauté** : porte les Problèmes publiés, les actes de jetons, les certificats de leur historique et le registre des copies.
-- **Vérificateur** : contrôle, au moyen de scripts hors dépôts, les signatures, les règles d'allocation et de retrait, les conflits et les certificats avant tout compteur effectif.
+- **Vérificateur** : contrôle, au moyen de scripts hors dépôts, les signatures, le chaînage et les empreintes de l'historique, les règles d'allocation et de retrait, les conflits, les résolutions et les certificats avant tout compteur effectif.
 
 ## Prérequis
 
@@ -60,9 +60,9 @@ Deux allocations concurrentes incompatibles du même jeton sont marquées **en c
 2. L'application constate que ses sept Jetons de Priorité sont tous alloués et affiche les sept Problèmes qui les portent.
 3. Chloé choisit de reprendre le jeton alloué à un Problème qui l'intéresse moins.
 4. L'application crée deux fichiers signés par Chloé, un par opération : le retrait du premier jeton et l'allocation du nouveau au Problème des vélos. Chaque fichier porte un identifiant stable et, s'il remplace un acte, la référence de cet acte. Les deux opérations sont indépendantes : Chloé peut s'arrêter au retrait, le jeton retiré redevient alors disponible pour une allocation ultérieure après certification, et, si l'un de ses jetons était disponible, elle aurait pu faire l'allocation seule. À ce stade, les deux actes sont provisoires, même s’ils peuvent être échangés hors ligne.
-5. Elle les propose au dépôt de communauté et aux copies éligibles avec les références de l’historique qu’ils prétendent faire évoluer.
+5. Elle les propose au dépôt de communauté et aux copies éligibles avec l’empreinte de l’événement précédent, le nouvel état et les références de remplacement selon le format canonique de [[rKA Dossiers de calcul et seuils entiers]].
 6. Le Vérificateur contrôle que chaque fichier est bien signé par Chloé, que le jeton concerné lui appartient et se trouve dans l'état que l'opération suppose dans la vue examinée, alloué au Problème d'où on le retire ou disponible avant l'allocation ; il contrôle aussi que Chloé n'a jamais plus de sept jetons alloués et qu'elle n'en a qu'un sur ce Problème. Une dépendance absente ou un état local non certifié laisse l’acte en attente provisoire.
-7. Les copies éligibles recalculent l’historique et attestent la même vue selon [[rKA Coordination des vues et certificats de quorum]]. Après vérification d’un certificat strict `3X > 2C`, les compteurs de Jetons de Priorité des deux Problèmes sont recalculés comme effectifs par chaque application. Sans certificat, ils restent provisoires. Deux allocations concurrentes incompatibles sont marquées en conflit et le jeton est indisponible pour le comptage jusqu’à une résolution signée par son propriétaire dans une nouvelle vue certifiée.
+7. Les copies éligibles recalculent l’historique et attestent la même vue selon [[rKA Coordination des vues et certificats de quorum]]. Après vérification d’un certificat strict `3X > 2C`, les compteurs de Jetons de Priorité des deux Problèmes sont recalculés comme effectifs par chaque application. Sans certificat, ils restent provisoires. Deux allocations concurrentes incompatibles sont marquées en conflit et le jeton est indisponible pour le comptage jusqu’à une résolution signée par son propriétaire dans une nouvelle vue certifiée. Avant cette certification, des résolutions concurrentes du même propriétaire sont toutes invalides ; après cette certification, la résolution demeure et les actes tardifs sont sans effet, selon [[rKA Dossiers de calcul et seuils entiers]].
 8. Le jeton porte le pseudonyme de Chloé et le numéro d'ordre du Jeton de Priorité qu'elle a alloué au Problème : ces informations sont visibles de tous les autres membres, ainsi que, pour chaque membre, la liste des Problèmes auxquels il a alloué ses Jetons de Priorité, avec le numéro du Jeton alloué à chacun. L’affichage distingue explicitement l’état provisoire, l’état certifié et l’état en conflit.
 9. Les déplacements sont conservés, ce qui montre l'évolution des priorités dans le temps. Les Jetons de Priorité alloués au Problème seront restitués à leurs propriétaires si une Proposition d'Action qui y répond est sélectionnée par un certificat du scénario 31a. La restitution référence ce certificat et l’allocation précise qu’elle termine, et son rejeu est sans effet.
 
