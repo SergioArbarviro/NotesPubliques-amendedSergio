@@ -18,12 +18,12 @@ themes:
 - cryptographie
 - securite
 - kuneagi
-resume: 'Scénario de perte de clés en mode d''admission robuste : génération de la nouvelle paire de clefs dès l''étape 1 pour permettre les messages privés avec les vérificateurs, procédure de réinscription protégée par la vérification du pseudonyme, par le hashcode du triplet identifiant et par des vérificateurs tirés au sort, révocation des anciennes clés après le succès de la vérification, compte et historique retrouvés. Le remplacement des clés versionne la liste des membres et préserve les références antérieures.'
+resume: 'Scénario de perte de clés en mode d''admission robuste : génération de la nouvelle paire de clefs dès l''étape 1 pour permettre les messages privés avec les vérificateurs, procédure de réinscription protégée par la vérification du pseudonyme, par le hashcode du triplet identifiant et par des vérificateurs tirés au sort, révocation des anciennes clés après le succès de la vérification, compte et historique retrouvés. Le remplacement des clés versionne la liste des membres et préserve les références antérieures. La récupération sur le même compte conserve sa copie unique sans changer C.'
 schema_version: 1
 uid: 01M7AK88VNX34CFE1CPNCSNZQA
 date_creation: 2026-12-04
 langue: fr
-date_modification: 2026-12-29
+date_modification: 2026-12-31
 metadata_verifiees: false
 ---
 
@@ -34,6 +34,8 @@ metadata_verifiees: false
 Bob a perdu son téléphone et n'a pas conservé sa phrase de secours. Il n'existe pas de guichet « mot de passe oublié ». Dans le mode d'admission robuste, il déclare qu'il a perdu ses identifiants et entame une procédure de réinscription, en fournissant son pseudonyme et son triplet identifiant. L'application génère dès cette étape sa nouvelle paire de clefs, qui lui permet d'échanger des messages privés avec les vérificateurs à l'étape 5. L'application vérifie d'abord que le pseudonyme fourni par Bob figure dans la liste des pseudonymes des membres de la communauté, puis que le hashcode du triplet identifiant fourni correspond à celui enregistré pour ce pseudonyme dans le dépôt de la communauté ; si les deux correspondent, la procédure du scénario 3b est reprise avec des vérificateurs tirés au sort. En cas de succès, les anciennes clés de Bob sont révoquées, sa fiche de membre est mise à jour avec sa nouvelle clef publique, et Bob retrouve l'intégralité de son compte et de son historique. En cas d'échec de la vérification d'identité, il ne peut pas engager de nouvelle procédure de réinscription avant la durée fixée par la charte (60 jours par défaut).
 
 Après la révocation des anciennes clés et la mise à jour de la fiche de Bob, l'application produit une nouvelle version canonique de la liste des membres et son empreinte selon [[rKA Dossiers de calcul et seuils entiers]]. Les dossiers antérieurs conservent les références des versions précédentes pour leur rejeu.
+
+La révocation décrite ici concerne les clefs personnelles de Bob, pas les clefs de sa copie éligible. La récupération sur son compte existant ne crée pas de seconde copie et ne modifie ni le registre des copies ni `C`. Si une clef de copie doit également être remplacée ou révoquée, cette transition utilise le registre source courant, une époque supérieure et un certificat selon [[rKA Coordination des vues et certificats de quorum]].
 
 ## Acteurs en jeu
 
@@ -62,7 +64,7 @@ Après la révocation des anciennes clés et la mise à jour de la fiche de Bob,
 4. Si les deux hashcodes ne correspondent pas, la procédure s'arrête et Bob peut réessayer après 10 secondes : il peut avoir fait une faute de frappe. Le triplet fourni est alors effacé.
 5. Si les deux hashcodes correspondent, l'application poursuit la procédure : elle sélectionne aléatoirement des vérificateurs (tirage au sort vérifiable, comme au scénario 3b), et la procédure du scénario 3b est reprise : échange de messages privés entre Bob et ses vérificateurs (scénario 27b), envoi par courriel de la copie partielle de sa pièce d'identité, confrontation du triplet déclaré aux documents officiels, vérification des conditions pour être membre, attestations signées. La vérification se clôt quand tous les vérificateurs ont répondu ou à l'échéance [fixée par la charte et repérée grâce à la référence temporelle commune / *pas de solution identifiée sans horloge*].
 6. Si la vérification d'identité de Bob échoue (majorité des avis exprimés défavorable, ou personne ne s'est prononcé), il ne peut pas engager de nouvelle procédure de réinscription avant la durée définie par la charte (60 jours par défaut) [délai mesuré grâce à la référence temporelle commune / *pas de solution identifiée sans horloge*] : ce délai évite les attaques par multiplication de fausses déclarations de perte de clés, qui monopoliseraient des vérificateurs et inviteraient à l'usurpation. Les anciennes clés de Bob ne sont pas révoquées : son compte demeure inchangé, et il peut, par exemple, retrouver son appareil.
-7. Les anciennes clés de Bob ne sont révoquées qu'après le succès de la procédure de réinscription complète, après la déclaration positive des vérificateurs. L'application prépare alors les écritures de la transition : enregistrement de la révocation des anciennes clés et de sa date, mise à jour de sa fiche de membre existante avec sa nouvelle clef publique. Le Vérificateur contrôle la légalité de ces écritures et refuse toute écriture mal formée, mal signée ou illégale. Une autorité de la communauté, représentée par son instance de l'application reteKuneAgi, les fusionne ensuite dans le dépôt de communauté : elle détient le bouton de fusion, sans détenir la décision. Pendant toute la procédure, les anciennes clés sont donc restées valides.
+7. Les anciennes clés de Bob ne sont révoquées qu'après le succès de la procédure de réinscription complète, après la déclaration positive des vérificateurs. L'application prépare alors les écritures de la transition : enregistrement de la révocation des anciennes clés et de sa date, mise à jour de sa fiche de membre existante avec sa nouvelle clef publique. Le Vérificateur contrôle la légalité de ces écritures et refuse toute écriture mal formée, mal signée ou illégale. Une autorité de la communauté, représentée par son instance de l'application reteKuneAgi, les fusionne ensuite dans le dépôt de communauté : elle détient le bouton de fusion, sans détenir la décision. Pendant toute la procédure, les anciennes clés sont donc restées valides. Cette récupération sur le même compte conserve son unique copie inscrite, sans seconde copie ni changement de `C`.
 8. Tout fichier signé par l'ancienne clé après la date de révocation est refusé. Bob retrouve l'intégralité de son compte et de son historique : son pseudonyme, ses groupes de travail, ses Jetons de Priorité posés, ses écrits restés attribués à son pseudonyme. Il ne peut plus lire les anciens messages qui lui étaient destinés et qui avaient été chiffrés par l'ancienne clé.
 9. Lorsque l'Annuaire Distribué est actif, les membres « aval » de Bob reçoivent, une fois la procédure achevée avec succès, un message privé de l'infrastructure leur demandant de mettre à jour la clef publique de Bob dans leur part d'Annuaire Distribué. Les relations « amont » et « aval » de Bob restent inchangées : il ne s'agit pas de l'admission d'un nouveau membre, mais de la mise à jour des informations d'un membre existant.
 10. Le triplet identifiant fourni est effacé de son appareil dès que la procédure est conclue, avec succès ou échec, comme dans l'admission en mode robuste (scénario 3b).
@@ -97,6 +99,7 @@ sequenceDiagram
         S->>S: Contrôle la légalité, la forme et les signatures
         S-->>U: Transition légale
         U->>C: Fusionne la révocation et la mise à jour de la fiche
+        C->>C: Même compte, copie unique conservée, aucun changement de C
         C-->>B: Bob retrouve son compte et son historique
       else Vérification échouée
         C-->>B: Nouvelle procédure bloquée pendant 60 jours (défaut)

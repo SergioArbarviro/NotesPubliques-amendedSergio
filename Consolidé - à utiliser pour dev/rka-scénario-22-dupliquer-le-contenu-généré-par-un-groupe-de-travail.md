@@ -23,7 +23,7 @@ schema_version: 1
 uid: 01M9ZV6X9KYR8WC4Z3E5T7D9PN
 date_creation: 2026-12-09
 langue: fr
-date_modification: 2026-12-29
+date_modification: 2026-12-30
 metadata_verifiees: false
 ---
 
@@ -32,6 +32,8 @@ metadata_verifiees: false
 ## Résumé
 
 Fatou ne partage pas l'orientation prise par le groupe autour du Problème « Les vélos se rendant à la Coopérative des Tilleuls ne peuvent pas être stockés au sec et en sécurité », qui a écarté les vélos-cargos et les tricycles couchés. Tout membre de la communauté (et tout membre d’une communauté ayant accès en lecture et duplication - scénario 07) peut dupliquer un contenu, Problème ou Proposition d'Action, qu'il participe ou non au groupe qui le travaille, et que ce groupe soit actif ou clos. Fatou, plutôt que de perdre son temps avec ce groupe à y défendre une cause perdue, copie le dépôt du groupe, avec tout son historique, et ouvre un groupe concurrent, sans bloquer ou perturber le groupe précédent. Les publications des deux groupes sont indépendantes : chacun des deux contenus sera soumis à la priorisation (Problème) ou au Jugement Majoritaire (Proposition d'Action) de la communauté lorsque son groupe de travail respectif en aura décidé ainsi (scénarios 21 puis 47).
+
+La duplication ne transporte ni le domaine de coordination ni les certificats du groupe ou de la communauté d'origine. Si les deux contenus sont publiés dans des communautés différentes, leurs allocations, jugements et sélections utilisent le domaine et le registre de leur communauté respective selon [[rKA Coordination des vues et certificats de quorum]]. Un groupe ne devient un domaine de quorum distinct que s'il possède explicitement son propre registre de copies.
 
 ## Acteurs en jeu
 

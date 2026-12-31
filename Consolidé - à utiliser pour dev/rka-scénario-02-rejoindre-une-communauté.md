@@ -17,12 +17,12 @@ themes:
 - scenarios
 - cryptographie
 - kuneagi
-resume: 'Scénario d''entrée dans une communauté reteKuneAgi : scan du QR code, vérification de la clé racine, lecture et acceptation de la charte, création des clés et dépôt de la candidature, selon le mode d''admission (léger ou robuste) fixé par la charte.'
+resume: 'Scénario d''entrée dans une communauté reteKuneAgi : scan du QR code, vérification de la clé racine, lecture et acceptation de la charte, création des clés et dépôt de la candidature, selon le mode d''admission (léger ou robuste) fixé par la charte. Le clone reste hors registre avant admission, puis son ajout est automatique et certifié.'
 schema_version: 1
 uid: 01M7AK88VB6361YB6VX9252C7
 date_creation: 2026-12-03
 langue: fr
-date_modification: 2026-12-16
+date_modification: 2026-12-31
 metadata_verifiees: false
 ---
 
@@ -31,6 +31,8 @@ metadata_verifiees: false
 ## Résumé
 
 Chloé a reçu le QR code de la Coopérative des Tilleuls. Elle le scanne avec l'application mobile, qui clone le dépôt de communauté, vérifie l'empreinte de la clé racine, crée ses clés et dépose sa candidature. Dans le cas d'une admission légère, elle ne fournit que son pseudonyme et ses langues de communication ; dans le cas d'une admission robuste, elle fournit en outre son triplet identifiant, conservé temporairement sur son téléphone jusqu'à son utilisation dans le scénario 3b, dont seul le hashcode figure dans le dépôt. Chloé ne peut ni lire quoi que ce soit de non public, ni écrire avant d'être admise.
+
+Le clone réalisé sur son téléphone est une copie technique, pas une copie éligible au quorum. Cette étape ne crée aucune clef de copie et ne modifie ni le registre des copies ni `C`. Si son admission est ensuite validée selon le scénario 03a ou 03b, l'ajout de son unique copie est déclenché automatiquement, sans enrôlement discrétionnaire séparé ; il devient effectif après certification de la transition selon [[rKA Coordination des vues et certificats de quorum]].
 
 ## Acteurs en jeu
 
@@ -54,8 +56,8 @@ Chloé a reçu le QR code de la Coopérative des Tilleuls. Elle le scanne avec l
 4. L'application présente à Chloé la charte et les informations publiques nécessaires pour comprendre le fonctionnement de la communauté : principes et objectifs, conditions d'admission, mode d'admission applicable, principales règles de fonctionnement. Chloé lit la charte et l'accepte ; cette acceptation n'est pas une vérification de sa conformité aux conditions d'admission, qui relève des vérificateurs du scénario 3b en mode robuste. La charte lui indique le mode d'admission en vigueur.
 5. Elle choisit un pseudonyme et renseigne ses langues de communication, afin que les autres membres puissent tenir compte de ses préférences linguistiques dans leurs échanges avec elle. Dans le cas d'une admission robuste, elle fournit en outre son triplet identifiant (prénoms, noms, date de naissance) : l'application le transforme immédiatement en hashcode et conserve le triplet temporairement sur l'appareil, jusqu'à son utilisation dans le processus d'admission robuste (scénario 3b) ; le triplet n'est publié nulle part et n'est pas transmis au dépôt, seul son hashcode figure dans la fiche de candidature. L'application génère la paire de clefs de Chloé, qui sert à signer et à chiffrer, et la range dans le coffre du téléphone ; elle lui fait noter une phrase de secours, qui lui permettra de retrouver ses clefs sur un autre appareil, et l'informe que la perte simultanée de l'appareil et de la phrase de secours lui ferait perdre l'accès à ses clefs et nécessiterait une nouvelle admission (scénarios 4a et 4b selon le mode d'admission).
 6. L'application crée la fiche de membre de Chloé (pseudonyme, clef publique, langues de communication ; aucune donnée d'identité en clair, seulement le hashcode du triplet identifiant en mode robuste), à l'état `applied`, la signe et la propose au dépôt de communauté par une demande de fusion.
-7. Les vérifications automatiques du mode d'admission ont lieu lors du dépôt de la candidature (scénarios 3a ou 3b) : preuve d'humanité, unicité du pseudonyme et, en mode robuste, unicité du hashcode. Le vérificateur contrôle en outre le schéma, la signature et la légalité de la transition vers l'état `applied` : ces contrôles ne constituent pas une décision d'admission, ils garantissent seulement que la candidature est techniquement recevable et correctement signée. La candidature est fusionnée si tout est en ordre, rejetée sinon, et rien n'est écrit dans le dépôt en cas d'échec (pour le pseudonyme, Chloé est invitée à en choisir un autre) ; en cas d'échec, l'application informe Chloé que le dépôt n'a pas abouti.
-8. L'application affiche « Candidature déposée, en attente d'admission » et ouvre l'accueil : Chloé ne peut lire que les contenus publics de la communauté, et elle ne peut rien écrire. Toute la suite (admission, puis intégration à l'Annuaire Distribué si la charte l'active) fait l'objet des scénarios 3a, 3b et, le cas échéant, 3c.
+7. Les vérifications automatiques du mode d'admission ont lieu lors du dépôt de la candidature (scénarios 3a ou 3b) : preuve d'humanité, unicité du pseudonyme et, en mode robuste, contrôle du hashcode selon les propositions A ou B du scénario 3b. Ce contrôle local ne suffit pas à garantir l'invariant global « au plus un compte actif par hashcode » lors des réadmissions et des transitions concurrentes. Le vérificateur contrôle en outre le schéma, la signature et la légalité de la transition vers l'état `applied` : ces contrôles ne constituent pas une décision d'admission, ils garantissent seulement que la candidature est techniquement recevable et correctement signée. La candidature est fusionnée si tout est en ordre, rejetée sinon, et rien n'est écrit dans le dépôt en cas d'échec (pour le pseudonyme, Chloé est invitée à en choisir un autre) ; en cas d'échec, l'application informe Chloé que le dépôt n'a pas abouti.
+8. L'application affiche « Candidature déposée, en attente d'admission » et ouvre l'accueil : Chloé ne peut lire que les contenus publics de la communauté, et elle ne peut rien écrire. Aucune copie éligible n'est inscrite à ce stade. Toute la suite (admission, puis intégration à l'Annuaire Distribué si la charte l'active) fait l'objet des scénarios 3a, 3b et, le cas échéant, 3c. Dès que l'admission est validée, l'ajout de l'unique copie de Chloé est déclenché automatiquement et prend effet après certification de la transition de registre.
 
 ## Diagramme de séquence Mermaid
 
@@ -78,6 +80,7 @@ sequenceDiagram
     V->>V: Vérifie humanité, unicité du pseudonyme et, le cas échéant, du hashcode
     V-->>C: Schéma, signature, transition et vérifications valides
     A->>Ch: Candidature déposée, seuls les contenus publics sont lisibles
+    A->>Ch: Clone technique seulement, aucune copie éligible avant admission validée
 ```
 
 Ce diagramme illustre le remplacement de l'installation et de l'inscription de 2017 par un seul geste : scanner, cloner, vérifier. La communauté ne reçoit qu'un pseudonyme, une clef publique et des langues de communication, et, en mode robuste, le seul hashcode du triplet identifiant, calculé sur le téléphone de Chloé : son identité civile ne transite jamais par les dépôts, le triplet identifiant ne quittant son appareil que par messages privés vers ses seuls vérificateurs (scénario 3b). Deux différences avec KuneReti, plus polyvalent : la candidate de reteKuneAgi ne fournit ses langues de communication qu'à la communauté qu'elle rejoint, et elle n'a pas accès, avant son admission, aux contenus non publics de la communauté, l'écriture lui étant également fermée. La suite, l'admission par le mode léger (scénario 3a) ou robuste (scénario 3b), puis l'intégration à l'Annuaire Distribué lorsque la charte l'active (scénario 3c), fait l'objet des scénarios suivants. Un point reste à trancher : la forme exacte de la preuve d'humanité produite lors du dépôt, qui doit être vérifiable par chaque application sans serveur (scénarios 3a et 3b).

@@ -17,7 +17,7 @@ themes:
   - "jugement-majoritaire"
   - "democratie"
   - "kuneagi"
-resume: "Projet de spécification commune du calcul de la mention majoritaire par médiane inférieure, du classement majoritaire, des égalités parfaites, de l’absence de voix sur les durées, de la règle R du scénario 31a et des vecteurs de test, avec les arbitrages rKA du 30 décembre 2026."
+resume: "Projet de spécification commune du calcul de la mention majoritaire par médiane inférieure, du classement majoritaire, des égalités parfaites, de l’absence de voix sur les durées, de la règle R du scénario 31a et des vecteurs de test, avec les arbitrages rKA du 30 décembre 2026 et une précondition externe de certification qui ne modifie pas ces calculs."
 schema_version: 1
 uid: "01MAZHHG006DVDRW5Y2QYKP58B"
 date_creation: "2026-12-30"
@@ -33,6 +33,8 @@ metadata_verifiees: false
 Ce projet de document définit le calcul commun du Jugement Majoritaire proposé pour reteKuneAgi. Il distingue la règle publiée par Balinski et Laraki, ses adaptations rKA et les règles propres à chaque scénario lorsqu'une égalité parfaite subsiste.
 
 Les scénarios qui votent, dépouillent, sélectionnent ou vérifient un résultat renvoient à ce document. Ils n'ont pas à en reproduire la théorie. Le dossier de calcul référence la version de ce document et les vecteurs de test applicables.
+
+Lorsque le scénario appartient au périmètre de l’unicité forte, le résultat du présent algorithme demeure un résultat provisoire jusqu’à la certification externe de la vue selon [[rKA Coordination des vues et certificats de quorum]]. Cette précondition ne change ni la médiane inférieure, ni le classement, ni la règle R, ni les vecteurs de test du présent document.
 
 ## 1. Référence bibliographique primaire
 
@@ -186,7 +188,9 @@ Pour T5, le tirage proposé entre amendements utilise la graine `graine-de-test-
 
 Le Vérificateur et tout tiers qui rejoue un scrutin doivent recalculer les mentions majoritaires, les valeurs majoritaires, le classement et le sort de l'égalité éventuelle. Pour un tirage, ils recalculent aussi chaque empreinte à partir de la graine exportée. Dans le scénario 31a, ils vérifient aussi que le seuil de mention utilise le profil adapté par R et que le quorum réel et les autres conditions sont contrôlés sur la proposition en tête après le classement de toutes les concurrentes.
 
-La propagation au Glossaire métier, à « rKA Dossiers de calcul et seuils entiers », à `rKA Analyse.md` et aux scénarios 19, 20, 21, 30b, 31a, 33 et 51 a été effectuée localement le 30 décembre 2026. Les scénarios qui se contentent d'annoncer un vote ultérieur n'ont pas à reproduire cet algorithme.
+Lorsque le scénario exige l’unicité forte, ils vérifient en outre le registre source, les attestations, le certificat strict `3X > 2C`, la liaison avec le dossier et la précédence de l’époque selon [[rKA Dossiers de calcul et seuils entiers]] et [[rKA Coordination des vues et certificats de quorum]]. L’hypothèse `3B < C` reste une condition de garantie et non un fait que le recalcul du Jugement Majoritaire pourrait établir.
+
+La propagation au Glossaire métier, à « rKA Dossiers de calcul et seuils entiers », à `rKA Analyse.md` et aux scénarios 19, 20, 21, 30b, 31a, 33 et 51 a été effectuée localement le 30 décembre 2026. La précondition de coordination a été ajoutée le même jour dans [[rKA Coordination des vues et certificats de quorum]] et propagée aux scénarios 30a, 30b, 31a et 31b, sans extension implicite aux autres scrutins. Les scénarios qui se contentent d'annoncer un vote ultérieur n'ont pas à reproduire cet algorithme.
 
 Les questions propres à la règle R dans le scénario 31a, relevant du §4.2 de l'audit, ont été arbitrées localement le 30 décembre 2026 : seuil de mention sur le profil adapté, classement de toutes les propositions avant vérification des conditions sur celle en tête, branches sans jugement explicitées et choix démocratique assumé. Restent à arbitrer séparément la formation de la graine de groupe, les autres modalités techniques du tirage et les effets détaillés d'un dépouillement vide du scénario 20 relevant du §4.14 de l'audit. Ces points ne modifient ni la médiane inférieure ni les décisions du 30 décembre 2026 sur les égalités, la paire courante et l'absence de voix sur les durées.
 

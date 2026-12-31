@@ -18,12 +18,12 @@ themes:
 - gouvernance
 - cryptographie
 - kuneagi
-resume: 'Scénario d''intégration d''un nouveau membre dans l''Annuaire Distribué : tirage au sort vérifiable de ses N membres aval et de leurs membres amont, mise à jour de l''Image de l''Annuaire Distribué, distribution des parts par messages privés et exécution des instructions par les membres concernés ; suivi des échanges par leurs seules métadonnées (existence du message, expéditeur, destinataire, date-heure d’expédition et taille, jamais le contenu), relance trois jours après l''envoi initial et remplacement sept jours après l''envoi initial des membres qui n''ont pas réagi.'
+resume: 'Scénario d''intégration d''un nouveau membre dans l''Annuaire Distribué : tirage au sort vérifiable de ses N membres aval et de leurs membres amont, mise à jour de l''Image de l''Annuaire Distribué, distribution des parts par messages privés et exécution des instructions par les membres concernés ; suivi des échanges par leurs seules métadonnées (existence du message, expéditeur, destinataire, date-heure d’expédition et taille, jamais le contenu), relance trois jours après l''envoi initial et remplacement sept jours après l''envoi initial des membres qui n''ont pas réagi. L''Annuaire ne crée aucune seconde copie.'
 schema_version: 1
 uid: 01M7AK89VGMPQ8GTD0868QZWGL
 date_creation: 2026-12-01
 langue: fr
-date_modification: 2026-12-28
+date_modification: 2026-12-31
 metadata_verifiees: false
 ---
 
@@ -32,6 +32,8 @@ metadata_verifiees: false
 ## Résumé
 
 Lorsque le candidat est admis (scénarios 3a ou 3b), le système l'intègre à l'Annuaire Distribué : il choisit aléatoirement N membres existants, qui seront ses membres "aval", puis, pour chacun de ces membres "aval", un de ses membres "amont", qui seront les membres "amont" du nouveau membre. Il met à jour l'Image de l'Annuaire Distribué dans le dépôt de communauté, puis envoie par messages privés au nouveau membre, à ses membres "aval" et à ses membres "amont" les données et instructions nécessaires. Le nouveau membre, ses membres "aval" et ses membres "amont" exécutent les instructions reçues du système. Le logiciel suit ces échanges par leurs seules métadonnées (existence du message, expéditeur, destinataire, date-heure d’expédition et taille, jamais le contenu) : il relance les membres qui n'ont pas réagi trois jours après l'envoi du message initial, puis les remplace sept jours après.
+
+L'intégration à l'Annuaire Distribué ne crée pas de seconde copie éligible et ne modifie pas `C`. L'unique copie du nouveau membre résulte de son admission validée selon 03a ou 03b ; les relations « amont » et « aval » et leurs notifications ne sont ni des copies ni des attestations de vue selon [[rKA Coordination des vues et certificats de quorum]].
 
 ## Acteurs en jeu
 
@@ -96,6 +98,7 @@ sequenceDiagram
     A->>Av: Relance, trois jours après l'envoi initial, sans réaction signalée
     A->>A: Remplace, sept jours après l'envoi initial, le membre sans réaction (nouveau tirage)
     A->>C: Met à jour l'Image et informe les membres concernés
+    A->>C: Annuaire seulement, aucune seconde copie ni changement de C
 ```
 
 Ce diagramme montre à quoi sert l'Annuaire Distribué : permettre de reconstituer la communauté en cas de disparition de ses dépôts, chaque membre pouvant alors recevoir des courriels légitimes d'activation de ses N membres "amont" et en envoyer à ses N membres "aval". Aucune adresse de courriel ne transite par les dépôts : elles circulent par messages privés et ne vivent que dans les parts individuelles, fichiers non partagés ; les dépôts ne portent que des pseudonymes et des clefs publiques. La numérotation des cases de 1 à N rend la substitution déterministe : quand un membre quitte la communauté, son membre "aval" n°k est associé à son membre "amont" n°k, qui leur sont notifiés par le système (scénario 38b). Le tirage est un tirage au sort vérifiable, recalculable par chacun, ce qui évite qu'un acteur ne choisisse ses voisins dans l'Annuaire Distribué. Le suivi des échanges repose sur leurs seules métadonnées visibles, à savoir l'existence du message, l'expéditeur, le destinataire, sa date-heure d’expédition et sa taille, jamais sur leur contenu : il garantit que les messages attendus sont partis et que les silences sont traités, par relance trois jours après l'envoi du message initial puis remplacement sept jours après, sans jamais vérifier les fichiers personnels, que le logiciel ne contrôle pas directement. Deux points restent à trancher : le comportement du système dans une communauté trop petite pour pourvoir toutes les cases avec des membres "aval" et des membres "amont" tous différents, et la durée de validité des adresses de courriel, qui se périment sans que le dépôt ne le signale.

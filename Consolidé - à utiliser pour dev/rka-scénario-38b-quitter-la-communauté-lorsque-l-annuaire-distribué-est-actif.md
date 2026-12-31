@@ -18,12 +18,12 @@ themes:
 - gouvernance
 - cryptographie
 - kuneagi
-resume: 'Scénario de départ d''un membre lorsque l''Annuaire Distribué est actif : substitution déterministe, case par case, de ses membres amont et aval, mise à jour de l''Image de l''Annuaire Distribué, notifications par messages privés et exécution des instructions par les membres concernés. Suivi des échanges par les seules métadonnées des messages privés, relance individuelle après trois jours sans réaction ; un membre "amont" ou "aval" défaillant est remplacé, sept jours après l''envoi initial, par un membre tiré au sort, jamais le membre qui part ; l''application ne contrôle pas les mises à jour des parts.'
+resume: 'Scénario de départ d''un membre lorsque l''Annuaire Distribué est actif : substitution déterministe, case par case, de ses membres amont et aval, mise à jour de l''Image de l''Annuaire Distribué, notifications par messages privés et exécution des instructions par les membres concernés. Suivi des échanges par les seules métadonnées des messages privés, relance individuelle après trois jours sans réaction ; un membre "amont" ou "aval" défaillant est remplacé, sept jours après l''envoi initial, par un membre tiré au sort, jamais le membre qui part ; l''application ne contrôle pas les mises à jour des parts. Les substitutions d''Annuaire ne créent aucun retrait supplémentaire.'
 schema_version: 1
 uid: 01M7AK89VGMPQ8GTD0868QZWGM
 date_creation: 2026-12-03
 langue: fr
-date_modification: 2026-12-18
+date_modification: 2026-12-31
 metadata_verifiees: false
 ---
 
@@ -32,6 +32,8 @@ metadata_verifiees: false
 ## Résumé
 
 Lorsque le membre quitte la communauté, le système substitue à ce membre démissionnaire, case par case, ses membres "amont" et ses membres "aval" : le membre "amont" n°k du démissionnaire devient le membre "amont" n°k de son membre "aval" n°k, et le membre "aval" n°k du démissionnaire devient le membre "aval" n°k de son membre "amont" n°k. Le système met à jour l'Image de l'Annuaire Distribué, puis envoie par messages privés aux membres "aval" et "amont" du démissionnaire les données et instructions nécessaires. Les membres "amont" et les membres "aval" du membre démissionnaire exécutent les instructions reçues du système. L'application suit les échanges par les seules métadonnées des messages privés et relance individuellement, trois jours après l'envoi initial, tout membre sans réaction signalée ; un membre "amont" ou "aval" défaillant est remplacé, sept jours après l'envoi initial, par un membre tiré au sort, jamais le membre qui part ; elle ne peut pas contrôler les mises à jour des parts, qui relèvent de chaque membre.
+
+Ces relations d'Annuaire Distribué et ces notifications ne sont ni des copies éligibles ni des attestations de vue. Leur mise à jour ne crée aucun retrait de copie supplémentaire et ne modifie pas `C` par elle-même. Le départ validé de Bob déclenche automatiquement le retrait de son unique copie selon 38a, avec certification de la transition et diminution de `C` après certificat selon [[rKA Coordination des vues et certificats de quorum]].
 
 ## Acteurs en jeu
 
@@ -52,19 +54,23 @@ Lorsque le membre quitte la communauté, le système substitue à ce membre dém
 
 ## Étapes du scénario
 
-1. Bob quitte la communauté (scénario 38a) : il confirme sa démission après le délai de réflexion ; sa clé est révoquée, il sort de ses groupes de travail et ses Jetons de Priorité sont retirés. Ce qu'il a écrit reste attribué à son pseudonyme : un historique signé et copié ne s'efface pas ; en mode d'admission robuste, la quarantaine (180 jours par défaut, valeur du Glossaire métier) l'empêche de revenir aussitôt sous une identité vierge et un nouveau pseudonyme.
+1. Bob quitte la communauté (scénario 38a) : il confirme sa démission après le délai de réflexion ; sa clé est révoquée, il sort de ses groupes de travail et ses Jetons de Priorité sont retirés. Ce qu'il a écrit reste attribué à son pseudonyme : un historique signé et copié ne s'efface pas ; en mode d'admission robuste, la quarantaine (180 jours par défaut, valeur du Glossaire métier) l'empêche de revenir aussitôt sous une identité vierge et un nouveau pseudonyme. Ce départ validé déclenche automatiquement le retrait certifié de son unique copie selon 38a ; les substitutions d'Annuaire Distribué ci-dessous n'en crée aucun autre et ne modifient pas `C` par elles-mêmes.
 2. Le système lit, sur la fiche de Bob, les listes numérotées de ses N membres "amont" et de ses N membres "aval". La substitution est déterministe, et ne nécessite aucun tirage au sort : pour chaque numéro de case k, le membre "amont" n°k de Bob est substitué à Bob auprès du membre "aval" n°k de Bob, et devient son nouveau membre "amont" ; symétriquement, le membre "aval" n°k de Bob est substitué à Bob auprès du membre "amont" n°k de Bob, et devient son nouveau membre "aval". C'est la même numérotation de 1 à N qui a servi à constituer les parts lors de l'admission (scénario 3c).
 3. Le système met à jour l'Image de l'Annuaire Distribué : dans les fiches de membres des membres concernés, la case numérotée correspondant à Bob reçoit le pseudonyme du membre substitué ; les numéros de case sont conservés et les autres relations de l'Annuaire Distribué ne sont pas modifiées. Chaque mise à jour est signée ; le vérificateur (les scripts de contrôle) contrôle la légalité des mises à jour et les signatures avant qu'une autorité fusionne les écritures dans le dépôt de communauté.
 4. Le système envoie un message privé (défini au scénario 27a) à chacun des N membres "aval" de Bob. Ce message contient :
    - le pseudonyme et la clef publique du membre "amont" de Bob portant le même numéro de case, substitué à Bob, et qui devient son nouveau membre "amont" ;
    - l'instruction de mettre à jour dans sa part d'Annuaire Distribué, avec le pseudonyme et la clef publique de son nouveau membre "amont", la case numérotée, parmi ses propres membres "amont", correspondant à Bob ;
-   - l'instruction d'envoyer par message privé à ce nouveau membre "amont" sa propre adresse de courriel (à savoir celle du membre "aval" concerné de Bob). L'application enregistre la date et l'heure d'envoi de ce message initial : cet instant est le point de départ du délai de suivi applicable au membre concerné.
+   - l'instruction d'envoyer par message privé à ce nouveau membre "amont" sa propre adresse de courriel (à savoir celle du membre "aval" concerné de Bob).
+   L'application enregistre la date et l'heure d'envoi de ce message initial : cet instant est le point de départ du délai de suivi applicable au membre concerné.
 5. Le système envoie un message privé à chacun des N membres "amont" de Bob. Ce message contient :
    - le pseudonyme du membre "aval" de Bob portant le même numéro de case, substitué à Bob, et qui devient son nouveau membre "aval" ;
    - l'avertissement de l'arrivée d'un message privé légitime provenant de ce nouveau membre "aval", pour mise à jour de sa part de l'Annuaire Distribué ;
-   - l'instruction, à la réception du message privé contenant l'adresse de courriel de son nouveau membre "aval", de mettre à jour, avec cette adresse de courriel, la case numérotée, parmi ses propres membres "aval", correspondant à Bob, dans sa part d'Annuaire Distribué. L'application enregistre de même la date et l'heure d'envoi de ce message initial, point de départ du délai de suivi applicable au membre concerné.
+   - l'instruction, à la réception du message privé contenant l'adresse de courriel de son nouveau membre "aval", de mettre à jour, avec cette adresse de courriel, la case numérotée, parmi ses propres membres "aval", correspondant à Bob, dans sa part d'Annuaire Distribué.
+   L'application enregistre de même la date et l'heure d'envoi de ce message initial, point de départ du délai de suivi applicable au membre concerné.
 6. Les membres "amont" et les membres "aval" de Bob exécutent les instructions reçues du système : chacun des membres "aval" met à jour sa part d'Annuaire Distribué et envoie, par message privé, son adresse de courriel à son nouveau membre "amont" ; chacun des membres "amont" inscrit, à réception de ce message privé, cette adresse de courriel dans la case indiquée de sa part d'Annuaire Distribué. Les messages privés entre membres sont chiffrés (scénario 27a) ; leur contenu n'est pas communiqué à l'application, qui ne peut donc pas savoir si les membres ont effectivement mis à jour leurs parts : elle ne suit que les métadonnées des messages privés, l'expéditeur, le destinataire et la date-heure.
+
 7. L'application suit, pour chaque membre concerné, les métadonnées du message privé attendu : l'envoi de son adresse de courriel pour un membre "aval", la réception du message la contenant pour un membre "amont". Si aucune réaction attendue n'est signalée dans les trois jours suivant l'envoi du message initial, elle adresse une relance individuelle au membre concerné ; le délai se compte à partir de la date et de l'heure de cet envoi initial, seule référence temporelle contrôlable par le logiciel, qui ne connaît ni la réception effective du message ni sa consultation. L'envoi ou la réception du message attendu n'est qu'un indice de réalisation de l'échange : il ne prouve pas que la part a été mise à jour.
+
 8. Le membre qui part ne peut pas être remplacé. En revanche, si un membre "amont" de Bob reste défaillant malgré la relance sept jours après l'envoi du message initial, il est remplacé par un membre tiré au sort au sein de la communauté, hors ceux qui figurent déjà parmi les membres "amont" du membre "aval" de Bob dont le membre défaillant devait devenir le membre "amont" ; si un membre "aval" de Bob reste défaillant dans le même délai, il est remplacé par un membre tiré au sort au sein de la communauté, hors ceux qui figurent déjà parmi les membres "aval" du membre "amont" de Bob dont le membre défaillant devait devenir le membre "aval". Le tirage au sort, vérifiable (graine publique), préserve l'unicité des membres "amont" et "aval" ; l'Image de l'Annuaire Distribué est mise à jour et les membres concernés reçoivent les données et instructions comme aux étapes précédentes, avec de nouveaux délais de suivi. Le scénario est terminé lorsque les échanges attendus ont été signalés pour les N paires de membres concernées, y compris celles reconstituées par un remplacement ; la mise à jour des parts relève de la responsabilité de chaque membre, et le départ de Bob comme la réorganisation de l'Image de l'Annuaire Distribué n'en dépendent pas.
 
 ## Diagramme de séquence Mermaid
@@ -75,6 +81,7 @@ sequenceDiagram
     participant C as Dépôt de communauté
     participant Av as N membres aval de Bob
     participant Am as N membres amont de Bob
+    A->>C: Départ 38a validé, retrait de la copie unique déclenché (certificat requis)
     A->>C: Lit les listes numérotées de la fiche de Bob
     A->>C: Met à jour l'Image de l'Annuaire Distribué (substitutions)
     A->>Av: Message privé : nouveau membre amont et instructions

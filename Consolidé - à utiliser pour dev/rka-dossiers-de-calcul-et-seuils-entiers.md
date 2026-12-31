@@ -17,12 +17,12 @@ themes:
 - cryptographie
 - democratie
 - kuneagi
-resume: 'Spécification commune des listes de calcul, des vues figées, des dossiers de décision, des seuils entiers, de la règle R et des profils réels ou adaptés pour le Jugement Majoritaire, avec comparaisons en nombres entiers et empreintes reproductibles.'
+resume: 'Spécification commune des listes de calcul, des vues figées, des dossiers de décision, des seuils entiers, des registres de copies, attestations et certificats de quorum, avec comparaisons en nombres entiers, empreintes reproductibles et unicité des `membre_id` dans les registres v2.'
 schema_version: 1
 uid: 01MAZHHG00XTM2YK05SV1W95F6
 date_creation: 2026-12-29
 langue: fr
-date_modification: 2026-12-30
+date_modification: 2026-12-31
 metadata_verifiees: false
 ---
 
@@ -31,6 +31,8 @@ metadata_verifiees: false
 ## Objet
 
 Ce document définit la forme commune des listes et des dossiers utilisés par les scénarios rKA pour calculer un quorum, une majorité, une activation ou un Jugement Majoritaire. Les scénarios fixent leur propre assiette et leurs propres règles démocratiques. Ils renvoient à ce document pour la sérialisation, les empreintes, les comparaisons entières, les profils adaptés par la règle R et le rejeu du calcul, sans les répéter.
+
+Lorsque la coordination des copies est requise, les définitions, l’hypothèse de sécurité `3B < C`, le cycle de vie et la précédence sont définies dans [[rKA Coordination des vues et certificats de quorum]]. Le présent document se limite à leurs formats canoniques, à leurs empreintes et à leurs vérifications entières.
 
 ## 1. Populations et vues
 
@@ -44,13 +46,15 @@ Les notions suivantes sont distinctes :
 - **Mesure `X`** : nombre d'éléments de la vue qui satisfont la condition comptée par le seuil. La mesure et l'assiette sont déclarées séparément.
 - **Vue de calcul** : ensemble exact et immuable des entrées utilisées pour un calcul. Elle comprend la charte, les listes, les actes et, lorsqu'une règle en dépend, la référence temporelle lue.
 
+Les notations sont propres à chaque calcul. `M` et `X` désignent une assiette et une mesure démocratiques dans les sections qui les définissent. Pour la coordination, `C` est le nombre de copies actives du registre source, `B` le nombre de copies byzantines dans l’hypothèse de sécurité et `X` le nombre d’attestations distinctes retenues pour le certificat. Ces assiettes ne sont jamais interchangeables.
+
 Une liste de calcul ne contient que les champs nécessaires au calcul et à la vérification des droits. Elle ne copie ni données d'identité en clair, ni clés privées, ni messages privés.
 
 ## 2. Identifiants stables et actes courants
 
 Chaque membre, participant, scrutin, action, jeton, bulletin, engagement, révélation et jugement possède un identifiant stable. Une liste canonique est triée par cet identifiant.
 
-Une vue d'actes contient au plus un acte courant par couple `(membre, objet)`. Un acte de remplacement porte l'identifiant de l'acte remplacé. Les actes concurrents incompatibles ne sont pas départagés par leur date locale ou par leur ordre d'arrivée : ils sont exclus du calcul tant qu'une règle signée ne les a pas résolus.
+Une vue d'actes contient au plus un acte courant par couple `(membre, objet)`. Un acte de remplacement porte l'identifiant de l'acte remplacé. Les actes concurrents incompatibles ne sont pas départagés par leur date locale, par leur ordre d'arrivée ou par un certificat de quorum : ils sont marqués **en conflit et indisponibles pour le comptage** tant qu'une résolution signée par le propriétaire, référencant les actes concurrents, n'a pas été incluse dans une nouvelle vue certifiée.
 
 L'empreinte d'une vue d'actes est calculée sur la liste canonique des couples `(identifiant de l'acte, empreinte de l'acte)`, triée par identifiant. Elle ne dépend pas du commit Git, du miroir ou de l'ordre de synchronisation.
 
@@ -63,6 +67,7 @@ Les règles suivantes s'appliquent à toutes les listes et à tous les dossiers 
 3. L'empreinte est le SHA-256 des octets canoniques, représenté par 64 caractères hexadécimaux minuscules.
 4. L'empreinte d'une charte, d'un acte ou d'une liste porte sur sa sérialisation canonique. Pour un objet signé, le champ de signature est exclu de l'empreinte de contenu ; une empreinte de l'objet complet, signature incluse, porte alors un nom distinct.
 5. Une application qui obtient un résultat différent refuse le dossier et signale la divergence. Elle ne corrige pas silencieusement une liste ou un résultat.
+6. Pour une attestation de vue, la signature porte sur l’objet canonique sans le champ `signature`. L’`empreinte_attestation` référencée par un certificat est calculée sur l’objet complet, signature incluse. Ces deux empreintes sont distinctes et nommées explicitement.
 
 ## 4. Fractions entières et seuils absolus
 
@@ -88,6 +93,20 @@ Ainsi, `1/5` inclusif donne `5 × X >= M`, `1/2` strict donne `2 × X > M` et `2
 Pour un seuil proportionnel, `M` et `X` sont recalculés depuis la vue. Ils sont inscrits dans le résultat pour lisibilité, mais ne sont pas des entrées déclaratives que le vérificateur pourrait accepter sans recalcul.
 
 Un quorum d'activation exprimé comme un nombre minimal absolu de participants, comme celui du scénario 14b, reste un entier strictement positif `minimum_absolu`. Il n'est pas converti en fraction. Sa comparaison est `X >= minimum_absolu`, sans dénominateur `M`.
+
+### Quorum technique des copies
+
+Pour un certificat de coordination, `C` est recalculé depuis les copies actives du registre source et `X` est le nombre d’attestations valides de copies distinctes pour le même domaine, la même époque, la même version et le même registre source, ainsi que pour la même `empreinte_vue`.
+
+Le vérificateur applique directement la comparaison entière stricte :
+
+```text
+3 × X > 2 × C
+```
+
+Le quorum minimal utilisé pour les tests est `Q = plancher(2C/3) + 1`. Aucun nombre décimal ni arrondi n’intervient dans la décision. La comparaison inclusive `3 × X >= 2 × C` est refusée pour ce quorum technique.
+
+Pour un registre non vide (`C ≥ 1`), l’hypothèse de sécurité est également entière : `3 × B < C`. Le maximum toléré pour les vecteurs de test est `B_max = plancher((C - 1) / 3)`. `B` n’est pas une entrée déclarative du certificat et sa valeur réelle ne peut pas être déduite des signatures. L’acceptation technique du certificat repose sur `3X > 2C` ; la garantie byzantine est conditionnée par l’hypothèse `3B < C` et par les règles de non-équivocation définies dans [[rKA Coordination des vues et certificats de quorum]].
 
 ## 5. Contenu minimal d'une vue et d'un dossier
 
@@ -136,6 +155,135 @@ Le dossier de calcul reprend toute la vue, puis ajoute :
 
 Pour un Jugement Majoritaire, le dossier référence par UID et par empreinte la version de [[rKA Jugement majoritaire : algorithme et vecteurs de test]] utilisée, ainsi que les vecteurs de test applicables. Il contient les profils réels et adaptés, les mentions majoritaires, les valeurs majoritaires, le classement et, lorsqu'un tirage départage une égalité, la graine, son périmètre, sa source et les empreintes du tirage.
 
+### Formats des objets de coordination
+
+Les exemples ci-dessous illustrent les champs. Les valeurs descriptives sont remplacées en production par les identifiants, clefs et empreintes canoniques. Toute empreinte SHA-256 est validée comme une chaîne de 64 caractères hexadécimaux minuscules.
+
+Une vue soumise à coordination encapsule la vue de calcul existante :
+
+```json
+{
+  "format": "rKA-vue-coordination-v1",
+  "domaine_id": "communaute:exemple",
+  "epoque": 12,
+  "version_registre_source": 3,
+  "empreinte_registre_source": "empreinte du registre source",
+  "registre_cible": null,
+  "vue_calcul": {
+    "format": "rKA-calcul-v1",
+    "empreinte_charte": "empreinte de la charte applicable",
+    "corps_electoral": {
+      "type": "membres susceptibles de voter",
+      "empreinte": "empreinte de la liste"
+    },
+    "reference": null,
+    "calculs": []
+  }
+}
+```
+
+Pour une décision ordinaire, `registre_cible` est nul et les registres source et cible du certificat sont identiques. Pour une modification de registre, `registre_cible` contient l’objet canonique complet du registre candidat. L’`empreinte_vue` est calculée sur cet objet encapsulant, pas seulement sur `vue_calcul`.
+
+Le registre source est exporté avec la vue. Sa forme canonique est :
+
+```json
+{
+  "format": "rKA-registre-copies-v2",
+  "domaine_id": "communaute:exemple",
+  "version_registre": 3,
+  "C": 4,
+  "copies": [
+    {
+      "copie_id": "copie-a",
+      "membre_id": "membre-a",
+      "cle_publique": "clef publique canonique A",
+      "statut": "active"
+    },
+    {
+      "copie_id": "copie-b",
+      "membre_id": "membre-b",
+      "cle_publique": "clef publique canonique B",
+      "statut": "active"
+    },
+    {
+      "copie_id": "copie-c",
+      "membre_id": "membre-c",
+      "cle_publique": "clef publique canonique C",
+      "statut": "active"
+    },
+    {
+      "copie_id": "copie-d",
+      "membre_id": "membre-d",
+      "cle_publique": "clef publique canonique D",
+      "statut": "active"
+    }
+  ],
+  "transition": {
+    "type": "ajout",
+    "empreinte_registre_source": "empreinte de la version 2"
+  }
+}
+```
+
+La liste `copies` est triée par `copie_id`. Les `copie_id`, les `membre_id` et les clefs publiques y sont uniques parmi toutes les copies inscrites, actives ou techniquement suspendues : un membre ne peut disposer que d’une seule copie inscrite dans ce domaine. `C` est recalculé comme le nombre de copies au statut `active` ; toute valeur divergente ou tout doublon fait refuser le registre. Pour le registre initial, `version_registre` vaut zéro et `transition` est nul. Pour toute autre version, `transition` référence le registre source sans contenir l’empreinte du certificat, afin d’éviter une référence circulaire.
+
+L’admission validée d’un nouveau membre déclenche automatiquement une transition de type `ajout` pour son unique copie ; après certification, `C` augmente de un. Le départ validé déclenche automatiquement une transition de type `retrait` ; après certification, `C` diminue de un. La suspension des droits du membre ne produit aucune transition de registre : sa copie reste active et `C` est inchangé. Une réadmission sur le même compte ne crée pas de seconde copie. En mode léger, des comptes distincts portent des `membre_id` distincts, même s’ils appartiennent à la même personne physique ; la vulnérabilité Sybil correspondante est acceptée et l’hypothèse `3B < C` n’est pas garantie.
+
+Une attestation a la forme suivante :
+
+```json
+{
+  "format": "rKA-attestation-vue-v1",
+  "domaine_id": "communaute:exemple",
+  "epoque": 12,
+  "version_registre_source": 3,
+  "empreinte_registre_source": "empreinte du registre source",
+  "empreinte_vue": "empreinte de la vue de coordination",
+  "copie_id": "copie-a",
+  "signature": "signature de la copie A"
+}
+```
+
+La clef publique utilisée pour vérifier `signature` est lue dans le registre source, pas acceptée depuis l’attestation. La signature porte sur l’objet canonique sans le champ `signature`.
+
+Le certificat référence les attestations complètes par leur empreinte signature incluse. Les attestations elles-mêmes sont exportées avec le certificat :
+
+```json
+{
+  "format": "rKA-certificat-quorum-v1",
+  "domaine_id": "communaute:exemple",
+  "epoque": 12,
+  "decision": {
+    "type": "selection-action",
+    "id": "decision:exemple"
+  },
+  "version_registre_source": 3,
+  "empreinte_registre_source": "empreinte du registre source",
+  "version_registre_cible": 3,
+  "empreinte_registre_cible": "empreinte du registre source",
+  "empreinte_vue": "empreinte de la vue de coordination",
+  "empreinte_dossier": "empreinte du dossier candidat",
+  "empreinte_resultat": "empreinte du résultat canonique",
+  "C": 4,
+  "X": 3,
+  "seuil": {
+    "numerateur": 2,
+    "denominateur": 3,
+    "comparaison": ">"
+  },
+  "attestations": [
+    "empreinte de l'attestation de la copie A",
+    "empreinte de l'attestation de la copie B",
+    "empreinte de l'attestation de la copie C"
+  ],
+  "empreinte_certificat": "empreinte du certificat sans ce champ"
+}
+```
+
+Le tableau `attestations` est trié par le `copie_id` de l’attestation référencée. `C` et `X` sont recalculés et toute divergence est refusée. `X` est le nombre d’attestations valides distinctes après exclusion des doublons et des signataires non éligibles, et non la seule longueur du tableau. L’`empreinte_certificat` est calculée sur le JSON canonique sans le champ `empreinte_certificat`.
+
+Pour une décision ordinaire, les versions et empreintes des registres source et cible sont identiques. Pour une modification de registre, la version cible est égale à `version_registre_source + 1`, le registre cible correspond exactement à celui encapsulé dans la vue et le certificat est vérifié avec les copies du registre source.
+
 ### Profils réels et profils adaptés par la règle R
 
 Lorsqu'un scénario déclare appliquer la règle R, le dossier contient pour chaque candidat son profil réel, son nombre de jugements réels, son profil adapté et son nombre de mentions synthétiques ajoutées. La référence `N` est le plus grand nombre de jugements réels reçus par un candidat en concurrence dans la même vue. Pour un candidat ayant reçu `j` jugements réels, R ajoute `N - j` mentions synthétiques « À rejeter ». Son profil adapté contient ainsi `N` mentions.
@@ -146,7 +294,9 @@ Ces ajouts servent au classement majoritaire et, lorsque le scénario le déclar
 
 Une vue et son dossier sont immuables. Un acte reçu après la constitution de la vue ne modifie ni `M`, ni `X`, ni le résultat. Il reste en attente pour une vue ultérieure.
 
-Une admission, une démission, une suspension, un rétablissement, une entrée ou une sortie de groupe produit une nouvelle version canonique de la liste concernée et une nouvelle empreinte. Les nouveaux scrutins et les calculs qui reconstruisent leur vue à chaque évaluation utilisent cette version. Les dossiers antérieurs conservent les empreintes des versions qu'ils ont effectivement utilisées. Un scrutin qui fige son corps électoral à l'ouverture conserve en revanche son dénominateur `M`.
+Pour une vue de coordination, un acte tardif ou une nouvelle tentative impose une `epoque` supérieure. Cette nouvelle époque ne change pas `version_registre` si les copies, leurs associations à un membre, leurs clefs et leurs statuts sont inchangés. Une modification du registre suit au contraire une transition certifiée et incrémente `version_registre`. Les attestations et certificats antérieurs conservent les deux identifiants qu’ils référencent.
+
+Une admission ou une démission produit une nouvelle version canonique de la liste des membres et déclenche automatiquement la transition d’ajout ou de retrait de l’unique copie du membre. Une suspension ou un rétablissement des droits produit une nouvelle liste électorale dérivée, mais ne modifie pas le registre des copies. Une entrée ou une sortie de groupe produit une nouvelle version de la liste concernée, sans créer de registre de groupe implicite. Les nouveaux scrutins et les calculs qui reconstruisent leur vue à chaque évaluation utilisent ces versions. Les dossiers antérieurs conservent les empreintes des versions qu'ils ont effectivement utilisées. Un scrutin qui fige son corps électoral à l'ouverture conserve en revanche son dénominateur `M`.
 
 Lorsqu'un scénario écarte les bulletins d'un scrutin encore ouvert à la suite d'une démission ou d'une suspension, cette exclusion est appliquée avant de figer la vue des actes de ce scrutin. Elle modifie la mesure `X`, sans changer le dénominateur `M` figé à l'ouverture ni les dossiers déjà clos.
 
@@ -162,6 +312,34 @@ Le Vérificateur et tout tiers qui rejoue un calcul doivent :
 6. pour un Jugement Majoritaire, recalculer les profils réels et adaptés par R, les mentions majoritaires, les valeurs et le classement majoritaires, les seuils de mention sur le profil réel ou adapté déclaré ainsi que l'issue de l'égalité ou du tirage selon [[rKA Jugement majoritaire : algorithme et vecteurs de test]] et le scénario applicable ;
 7. refuser tout acte absent de la vue, toute référence inconnue, tout doublon courant et tout résultat divergent.
 
-Le dossier et les vues qu'il référence sont exportés avec le résultat pour permettre cette vérification hors ligne.
+Lorsque le scénario exige un certificat de coordination, le vérificateur ajoute les contrôles suivants :
+
+8. obtenir la vue de coordination, les registres source et cible, le dossier, les attestations complètes et le certificat, puis recalculer toutes leurs empreintes ;
+9. vérifier l’égalité du domaine, de l’époque, de la décision, des versions de registre et des empreintes entre la vue, les attestations, le dossier et le certificat ;
+10. recalculer `C` depuis le registre source, refuser tout doublon de `copie_id`, de `membre_id` ou de clef publique parmi les copies inscrites, puis vérifier que chaque signataire y est actif, que sa clef est celle du registre et que sa signature est valide ;
+11. refuser les attestations dupliquées, les signataires non éligibles, les références à une autre vue et les preuves d’équivocation non traitées selon [[rKA Coordination des vues et certificats de quorum]] ;
+12. compter `X` copies distinctes et rejouer `3 × X > 2 × C`, sans utiliser la comparaison inclusive ;
+13. recalculer le résultat depuis la vue et vérifier `empreinte_dossier` et `empreinte_resultat` ;
+14. pour une modification de registre, vérifier la version cible et le lien source-cible ; pour une décision ordinaire, vérifier l’identité des registres source et cible ;
+15. vérifier la précédence de l’époque avant de retenir l’état courant et appliquer les effets une seule fois en cas de rejeu.
+
+Le dossier, les vues qu'il référence et, lorsqu’il existe, l’ensemble des objets de coordination sont exportés avec le résultat pour permettre cette vérification hors ligne.
+
+## 8. Vecteurs entiers de coordination
+
+Les vecteurs suivants contrôlent à la fois l’hypothèse de sécurité et le quorum strict. `B_max` est calculé par `plancher((C - 1) / 3)` et `Q` par `plancher(2C/3) + 1`.
+
+| `C` | `B_max` | `Q` | Valeur refusée pour `X` | Partition sans certificat |
+|---:|---:|---:|---:|---|
+| 1 | 0 | 1 | 0 | copie unique hors ligne |
+| 2 | 0 | 2 | 1 | `1 + 1` |
+| 3 | 0 | 3 | 2 | `2 + 1` |
+| 4 | 1 | 3 | 2 | `2 + 2` |
+| 5 | 1 | 4 | 3 | `3 + 2` |
+| 6 | 1 | 5 | 4 | `3 + 3` |
+| 7 | 2 | 5 | 4 | `4 + 3` |
+| 10 | 3 | 7 | 6 | `5 + 5` |
+
+Les tests fonctionnels complémentaires portent sur les clefs, copies ou membres dupliqués, les signataires hors registre, les attestations pour une autre époque ou une autre vue, les deux signatures d’une même copie, le changement de registre pendant une décision, le certificat périmé, l’acte tardif et le rejeu sans double effet. Ils couvrent aussi le cycle `C → C + 1` après admission certifiée, `C + 1 → C` après départ certifié, le refus d’une seconde copie pour le même `membre_id`, la conservation de la copie et de `C` pendant une suspension des droits, ainsi que deux comptes légers d’une même personne avec recalcul de `C` et de `B`. Leur issue normative est définie dans [[rKA Coordination des vues et certificats de quorum]].
 
 Retour à l'analyse : [[rKA Analyse]].

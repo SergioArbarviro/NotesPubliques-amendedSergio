@@ -18,12 +18,12 @@ themes:
 - gouvernance
 - workflow
 - kuneagi
-resume: 'Scénario des droits conditionnels : une communauté peut lier le droit de vote à une condition (cotisation, part sociale) ou le suspendre par sanction ; la date de fin de validité, inscrite dans la fiche du membre par l''application où s''effectue le paiement ou par le trésorier élu, est lue par chaque application et par le vérificateur, qui en tirent les conséquences. Les suspensions et rétablissements produisent une liste électorale dérivée et hachée, hors suspendus.'
+resume: 'Scénario des droits conditionnels : une communauté peut lier le droit de vote à une condition (cotisation, part sociale) ou le suspendre par sanction ; la date de fin de validité, inscrite dans la fiche du membre par l''application où s''effectue le paiement ou par le trésorier élu, est lue par chaque application et par le vérificateur, qui en tirent les conséquences. Les suspensions et rétablissements produisent une liste électorale dérivée et hachée, hors suspendus. La copie du membre suspendu reste active et C est inchangé.'
 schema_version: 1
 uid: 01M9ZEGR40811HXH41BAZEP4EC
 date_creation: 2026-12-05
 langue: fr
-date_modification: 2026-12-29
+date_modification: 2026-12-31
 metadata_verifiees: false
 ---
 
@@ -34,6 +34,8 @@ metadata_verifiees: false
 La Coopérative des Tilleuls réserve le vote aux membres à jour de leur cotisation. Celle d'Alice est échue \[Cet événement est détecté parce que le logiciel tournant sur le dépôt de la communauté compare la date courante fournie par l'horloge centrale à celle de fin de validité de la cotisation d'Alice / *pas de solution identifiée pour détecter cette fin de validité de cotisation sans horloge*\] : ses droits de vote sont suspendus, puis rétablis dès qu'elle a payé. Cela est manuel ou automatisé : la date de validité est inscrite dans la fiche d'Alice par l'application où s'effectue le paiement ou par le trésorier élu, et chaque application en tire la conséquence.
 
 Chaque suspension ou rétablissement produit, pour les calculs suivants, une liste électorale dérivée des membres susceptibles de voter, sérialisée sous forme canonique et identifiée par empreinte selon [[rKA Dossiers de calcul et seuils entiers]]. Les membres suspendus en sont exclus. Lorsque la suspension résulte automatiquement d'une date, la vue de calcul contient la référence temporelle exacte et sa source signée, sans écriture rétroactive. Les dossiers clos conservent leurs anciennes références.
+
+La suspension des droits de vote d'Alice conserve son unique copie inscrite et active dans le registre des copies. Elle ne change ni la version du registre ni `C`, et la copie peut continuer à attester techniquement une vue. Alice reste en revanche exclue du corps électoral démocratique. Une suspension technique de la copie pour faute serait un cas distinct, certifié séparément selon [[rKA Coordination des vues et certificats de quorum]] ; une copie simplement hors ligne demeure en outre comptée dans `C`.
 
 ## Acteurs en jeu
 
@@ -54,7 +56,7 @@ Chaque suspension ou rétablissement produit, pour les calculs suivants, une lis
 
 1. À l'encaissement de la cotisation d'Alice, la date de fin de validité est inscrite dans sa fiche de membre : par l'application où s'effectue le paiement (inscription automatisée) ou par le trésorier élu (inscription manuelle, sous sa signature) ; dans les deux cas, l'inscription est signée par son auteur.
 2. Quelques semaines avant cette date (le délai d'avertissement fixé par la charte), l'application d'Alice l'en avertit, en comparant sur son appareil la date courante, fournie par l'horloge centrale, à celle de fin de validité portée par sa fiche.
-3. La date passe sans renouvellement. Aucun acte n'est nécessaire : le logiciel tournant sur le dépôt de la communauté compare la date courante fournie par l'horloge centrale à celle de fin de validité de la cotisation d'Alice \[*pas de solution identifiée pour détecter cette fin de validité de cotisation sans horloge*\] ; toutes les applications et le vérificateur lisent la date et cessent d'accepter les bulletins d'Alice. Elle n'est plus inscrite dans le corps électoral des scrutins qui s'ouvrent.
+3. La date passe sans renouvellement. Aucun acte n'est nécessaire : le logiciel tournant sur le dépôt de la communauté compare la date courante fournie par l'horloge centrale à celle de fin de validité de la cotisation d'Alice \[*pas de solution identifiée pour détecter cette fin de validité de cotisation sans horloge*\] ; toutes les applications et le vérificateur lisent la date et cessent d'accepter les bulletins d'Alice. Elle n'est plus inscrite dans le corps électoral des scrutins qui s'ouvrent. Son unique copie reste néanmoins inscrite et active dans le registre technique, qui conserve la même version et le même `C` ; elle peut continuer à attester une vue, sans rétablir les droits démocratiques d'Alice.
 4. Alice continue de lire, de contribuer et de discuter. Si elle exerce un mandat, il est suspendu, pas perdu.
 5. Elle paie sa cotisation, hors des dépôts. La nouvelle date de fin de validité est inscrite dans sa fiche, par l'application où s'effectue le paiement ou, si l'inscription n'est pas automatisée, sous la signature du trésorier élu, à qui Alice transmet la preuve de son paiement.
 6. À la synchronisation suivante, Alice vote de nouveau : elle participe aux scrutins qui s'ouvrent après cette mise à jour, et son mandat est rétabli.
@@ -75,6 +77,7 @@ sequenceDiagram
     Al->>C: Dépose un bulletin
     C->>V: Demande le contrôle
     V-->>C: Refus, droits de vote suspendus (date dépassée)
+    C->>C: Copie d'Alice conservée active, registre et C inchangés
     Al->>P: Paie sa cotisation, hors des dépôts
     P->>C: Inscrit la nouvelle date, signée
     C-->>Al: Droits rétablis à la synchronisation suivante

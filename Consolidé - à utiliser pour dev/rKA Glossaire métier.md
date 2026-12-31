@@ -1,4 +1,3 @@
----
 statut: "brouillon"
 para: "projet"
 domaines:
@@ -18,12 +17,12 @@ themes:
   - "democratie"
   - "decentralisation"
   - "kuneagi"
-resume: "Glossaire métier de reteKuneAgi : communauté, membre, problème, proposition d'action, amendement, scrutin, bulletin, mention, jeton, agent et les autres termes du domaine. Les définitions incluent les fractions entières, les assiettes, les vues, les dossiers de calcul, la mention majoritaire, le classement majoritaire et la règle R."
+resume: "Glossaire métier de reteKuneAgi : communauté, membre, problème, proposition d'action, amendement, scrutin, bulletin, mention, jeton, agent et les autres termes du domaine. Les définitions incluent les fractions entières, les assiettes, les vues, les dossiers de calcul, la coordination des copies, les certificats de quorum, la mention majoritaire, le classement majoritaire, la règle R, le cycle des copies et les limites Sybil."
 schema_version: 1
 uid: "01M7AK890X92K64Q31SK54M489"
 date_creation: "2026-11-13"
 langue: "fr"
-date_modification: "2026-12-30"
+date_modification: "2026-12-31"
 metadata_verifiees: false
 ---
 
@@ -33,16 +32,17 @@ metadata_verifiees: false
 - **Communauté** : L'ensemble des membres qui décident ensemble, démocratiquement, de leurs actions collectives en étant régulés par une même charte. Techniquement, un dépôt de communauté et son QR code. Le dépôt contient :
   1. la charte,
   2. les clefs racines,
-  3. la liste des membres, identifiés chacun par leur pseudonyme, leur clef publique, leur note de comportement coopératif, la date de dernière mise à jour de leur note de comportement coopératif, et :
+  3. le registre des copies éligibles à la coordination, avec leurs identifiants, les `membre_id` associés, leurs clefs publiques, leurs statuts et sa version, au plus une copie inscrite par membre et par domaine,
+  4. la liste des membres, identifiés chacun par leur pseudonyme, leur clef publique, leur note de comportement coopératif, la date de dernière mise à jour de leur note de comportement coopératif, et :
      - dans le cas d’une admission robuste:
        - le hashcode de son triplet identifiant,
        - les attestations signées des vérificateurs de son identité,
        - et la date à laquelle il a quitté la communauté,
      - dans le cas de l’activation de l’Annuaire Distribué, la liste des pseudonymes de ses N membres “aval” et des pseudonymes de ses N membres “amont”, chacun de ces membres étant numéroté de 1 à N (avec N = le nombre de membres “amont”, et donc aussi de membres “aval”, pour chaque membre dans l’Annuaire Distribué, défini dans la charte)
-  4. la liste des groupes de travail, créés, actifs et clos,
-  5. pour chaque membre, la liste des messages privés qui lui sont destinés,
-  6. la liste des Propositions d’Action sélectionnées, avec leur Problème correspondant
-  7. la liste des liens vers les dépôts des communautés auxquelles elle ouvre ses contenus en lecture.
+  5. la liste des groupes de travail, créés, actifs et clos,
+  6. pour chaque membre, la liste des messages privés qui lui sont destinés,
+  7. la liste des Propositions d’Action sélectionnées, avec leur Problème correspondant
+  8. la liste des liens vers les dépôts des communautés auxquelles elle ouvre ses contenus en lecture.
 - **Charte** : Le texte et les règles de la communauté, décrite ci-dessous. Elle se modifie par un vote :
   - les principes de base gouvernant les contenus acceptables: périmètre fonctionnel, institutionnel, géographique, etc… orientations politiques ou philosophiques des actions que la communauté se propose d’engager,
   - les conditions pour être membre,
@@ -72,7 +72,8 @@ metadata_verifiees: false
 |                                                                                                                                         | 5. 30 jours; 7 jours                                                                                                                            |
 | Durées par défaut de la première itération                                                                                              | 10 jours; 3 jours                                                                                                                               |
 | Durée d'un vote du groupe                                                                                                               | Choisie par le groupe à chaque itération, parmi les options ci-dessus                                                                           |
-| Majorité qualifiée                                                                                                                      | Fraction inclusive `2/3` des voix exprimées, selon le scénario 44                                                                              |
+| Majorité qualifiée démocratique                                                                                                         | Fraction inclusive `2/3` des voix exprimées, selon le scénario 44                                                                              |
+| Coordination des vues et certificats de quorum                                                                                          | Requise pour les effets effectifs des scénarios 30a, 31a et 31b ; une copie inscrite au plus par membre et par domaine, ajout automatique après admission validée, retrait après départ validé et conservation pendant la suspension des droits, avec transitions certifiées selon [[rKA Coordination des vues et certificats de quorum]], sans nombre absolu `f` fixé indépendamment de `C` |
 | Valeurs possibles des mentions pour le Jugement Majoritaire, de la plus favorable à la moins favorable                                  | 1. Excellent                                                                                                                                    | \
 |                                                                                                                                         | 2. Très bien                                                                                                                                    | \
 |                                                                                                                                         | 3. Bien                                                                                                                                         | \
@@ -92,29 +93,42 @@ metadata_verifiees: false
 | Quarantaine après un départ                                                                                                             | 180 jours                                                                                                                                       |
 | Jetons de Priorité par membre                                                                                                           | 7                                                                                                                                               |
 
-- **Membre** : Personne admise dans la communauté après procédure d’admisson (légère ou robuste). Connue par un pseudonyme et des clés publiques, jamais par son identité civile.
-- **Population des membres** : Ensemble des personnes ayant un enregistrement de membre, quels que soient leurs droits du moment.
+- **Membre** : Compte admis dans la communauté après procédure d’admission (légère ou robuste), connu par un identifiant stable `membre_id`, un pseudonyme et des clés publiques, jamais par son identité civile. Dans le registre des copies, ce compte dispose au plus d’une copie inscrite par domaine. En mode léger, plusieurs comptes peuvent correspondre à une même personne physique.
+- **Population des membres** : Ensemble des comptes ayant un enregistrement de membre, quels que soient leurs droits du moment.
 - **Membres susceptibles de voter** : Membres dont la vue de calcul établit le droit de voter. Les candidats, les démissionnaires et les membres suspendus en sont exclus. Le scénario 31a utilise cette population pour `M`.
 - **Corps électoral** : Liste des identifiants autorisés à participer à un scrutin ou à un calcul déterminé. Il peut être une liste de membres, une liste de participants ou une liste dérivée pour un scrutin particulier.
 - **Assiette** : Ensemble à partir duquel le dénominateur `M` est calculé. Elle est déclarée séparément de la mesure `X` comptée au numérateur.
 - **Fraction entière** : Seuil proportionnel écrit `numerateur/denominateur`, sous forme réduite et avec une comparaison inclusive ou stricte. Les pourcentages et les arrondis ne sont pas utilisés. La forme canonique et les calculs sont définis dans [[rKA Dossiers de calcul et seuils entiers]].
 - **Vue de calcul** : Ensemble immuable et canonique de la charte, des listes, des actes et des références temporelles utilisés pour un calcul. Elle est identifiée par empreinte.
 - **Dossier de calcul** : Dossier qui référence une vue par empreinte et consigne les populations, mesures, seuils et résultats rejouables. Sa structure commune est définie dans [[rKA Dossiers de calcul et seuils entiers]].
+- **Copie éligible** : Instance inscrite comme active dans le registre d’un domaine, qui conserve le dépôt et signe avec une clef distincte. Chaque copie porte le `membre_id` de son compte associé. Un membre dispose au plus d’une copie inscrite par domaine, active ou techniquement suspendue ; cette unicité est par compte et ne prouve ni l’unicité de la personne physique ni l’indépendance opérationnelle. Une forge, un miroir, un clone de candidate ou une copie personnelle n’est pas une copie éligible par ce seul fait.
+- **Domaine de quorum** : Périmètre identifié dans lequel des copies coordonnent leurs vues. Le domaine par défaut des transitions de jetons du scénario 30a et des scénarios 31a et 31b est la communauté. L’unicité d’une copie par membre vaut dans chaque domaine séparément.
+- **Registre des copies** : Liste versionnée des copies inscrites, actives ou techniquement suspendues, avec leurs `membre_id`, clefs et statuts. Elle refuse les doublons de `copie_id`, de `membre_id` et de clef publique parmi toutes les copies inscrites. Seules les copies actives attestent et forment `C`, le dénominateur du quorum technique, sans que le registre se confonde avec la liste des membres. L’admission validée déclenche automatiquement l’ajout de l’unique copie si elle n’existe pas déjà dans ce domaine, le départ validé son retrait et la suspension des droits sa conservation active. Les ajouts et retraits deviennent effectifs après certification de la transition.
+- **Version de registre** : Entier strictement croissant qui change lorsqu’une copie, son association à un membre, une clef ou un statut du registre change. La suspension ou le rétablissement des seuls droits démocratiques d’un membre ne le change pas.
+- **Époque de coordination** : Entier strictement croissant propre à un domaine, qui change à chaque nouvelle tentative de certification et à chaque changement certifié du registre. Une copie honnête signe au plus une vue par époque.
+- **Vue de coordination** : Vue de calcul encapsulée avec le domaine, l’époque, la version et l’empreinte du registre source, ainsi que le registre cible candidat lorsqu’il y a lieu.
+- **Attestation de vue** : Signature par laquelle une copie éligible atteste une empreinte de vue pour un domaine, une époque et un registre source. Elle ne vote pas pour une proposition ou un résultat. La copie d’un membre suspendu dans ses droits démocratiques peut continuer à attester techniquement.
+- **Certificat de quorum** : Ensemble vérifiable d’attestations distinctes pour une même vue, qui lie le registre source, le registre cible éventuel, le dossier et le résultat. Il autorise les effets effectifs prévus par le scénario.
+- **Copie byzantine** : Copie qui peut signer des vues concurrentes, retenir des messages, rejouer des certificats ou collaborer avec d’autres copies, sans respecter le protocole.
+- **Hypothèse de sécurité byzantine** : Condition `3B < C`, c’est-à-dire strictement moins d’un tiers de copies byzantines dans le registre source. Elle conditionne la garantie d’unicité et ne dispense pas des contrôles de signatures et de non-équivocation. En mode léger, les comptes multiples d’une même personne peuvent augmenter `C` et `B` : cette hypothèse n’est pas garantie et cette limitation est acceptée. En mode robuste, l’invariant « au plus un compte actif par hashcode » et l’indépendance opérationnelle restent nécessaires.
+- **Équivocation** : Signature par une même copie de deux vues différentes pour le même domaine et la même époque. Les deux attestations forment une preuve conservée et signalée.
+- **Résultat provisoire** : Calcul local ou dossier candidat sans certificat valide. Il peut être échangé et rejoué, mais ne produit aucun effet effectif.
+- **Effet effectif** : Transition ou action externe autorisée par un certificat valide, appliquée une seule fois même en cas de rejeu.
 - **Fiche de membre** : Le fichier qui représente un membre dans le dépôt de communauté : son pseudonyme, ses clés publiques, son état d'admission, ses rôles. Elle ne contient aucune donnée d'identité en clair. Lorsque l’admission se fait par mode “robuste”, elle contient le hashcode du triplet identifiant du membre (prénoms, noms, date de naissance). Lorsque l’Annuaire Distribué est actif, elle contient de surcroît la liste des pseudonymes des membres “amont” et des membres “aval” du membre. Dans ce cas, le membre conserve sur son ordinateur / son téléphone, un fichier non partagé contenant : les clefs publiques de ses membres “amont” et les adresses de courriel de ses membres “aval”.
 - **Candidat** : Personne qui a déposé sa candidature et n'est pas encore admise. Elle n’a pas accès aux contenus (ni en lecture, ni en écriture).
 - **Triplet identifiant** : Le triplet identifiant d’une personne physique est constitué de (1) son ou ses prénoms, (2) son ou ses noms de famille, (3) sa date de naissance.
-- **Admission légère** : Le processus d’admission dans lequel le système se contente de vérifier que le candidat est un humain (et non un robot).
-- **Admission robuste** : Le processus d'admission hérité de KuneAgi : des membres tirés au sort vérifient qu'un candidat est une personne réelle, que le triplet identifiant qu’elle revendique est conforme à celui de ses documents d’identité officiels, et qu’il remplit les conditions fixées pour l’appartenance à la Communaute. La vérification que la personne n'a pas déjà un compte est faite par la machine, en comparant le hashcode du triplet identifiant du candidat avec la liste des hashcodes des triplets identifiants des membres existants.
+- **Admission légère** : Le processus d’admission dans lequel le système se contente de vérifier que le candidat est un humain (et non un robot) et que son pseudonyme est disponible. Il ne peut pas limiter le nombre de comptes ouverts par une même personne physique. Chaque compte validé déclenche automatiquement l’ajout de sa copie unique : plusieurs comptes donnent donc plusieurs copies, avec une vulnérabilité byzantine acceptée et sans garantie de `3B < C`.
+- **Admission robuste** : Le processus d'admission hérité de KuneAgi : des membres tirés au sort vérifient qu'un candidat est une personne réelle, que le triplet identifiant qu’elle revendique est conforme à celui de ses documents d’identité officiels, et qu’il remplit les conditions fixées pour l’appartenance à la Communaute. La comparaison des hashcodes vise à empêcher les comptes multiples, sous réserve de l’invariant « au plus un compte actif par hashcode » lors des réadmissions et des transitions concurrentes. L’admission validée d’un nouveau compte ajoute automatiquement sa copie unique ; la récupération sur le même compte n’en crée pas une seconde. Cette règle ne suffit pas à prouver l’unicité effective des comptes ni l’indépendance des copies.
 - **Annuaire Distribué** : Dispositif permettant de reconstituer la communauté en cas de disparition de ses dépôts. Chaque membre conserve les adresses de courriel de 5 membres “amont” dont il peut recevoir des courriels légitimes d’activation, et de 5 membres “aval” auxquels il peut envoyer des courriels légitimes d’activation.
-- **Attestation** : L'avis signé qu'un membre vérificateur dépose après avoir vérifié un candidat, ou un membre qui a perdu ses clés. L'admission se décide sur les attestations réunies ; le dépôt ne garde rien d'autre de la vérification.
+- **Attestation** : Dans les scénarios d’identité, avis signé qu'un membre vérificateur dépose après avoir vérifié un candidat, ou un membre qui a perdu ses clés. L'admission se décide sur les attestations réunies ; le dépôt ne garde rien d'autre de la vérification. Ce terme ne désigne pas une attestation de vue de copie.
 - **Pseudonyme** : Le nom public d'un membre. Aucune donnée d'identité (en dehors du hashcode du triplet identifiant des membres - dans le cas d’une admission “robuste”) n'est écrite dans les dépôts.
-- **Clés** : Chaque membre détient deux paires de clés, l'une pour signer, l'autre pour recevoir des messages chiffrés. La clé privée ne quitte pas son appareil. Perdre ses clés oblige à être réadmis.
+- **Clés** : Chaque membre détient deux paires de clés, l'une pour signer, l'autre pour recevoir des messages chiffrés. La clé privée ne quitte pas son appareil. Perdre ses clés oblige à être réadmis. La clef de signature d’une copie éligible est distincte de ces clefs personnelles. Leur perte ou leur remplacement ne crée pas une seconde copie ; le remplacement de la clef de copie suit une transition certifiée du registre.
 - **Phrase de secours** : Suite de mots que l'application fait noter au membre quand elle crée ses clés, et qui lui permet de les retrouver sur un autre appareil. Qui a perdu à la fois son appareil et sa phrase de secours doit être réadmis par ses pairs.
 - **Signature** : Preuve, vérifiable par tous, qu'un fichier a été écrit par le détenteur d'une clé et n'a pas été modifié depuis. Publier, voter, soutenir : c'est toujours signer.
 - **Dépôt** : Un dossier de fichiers avec tout son historique, géré par Git, que chaque membre copie intégralement. Il existe un dépôt de communauté et un dépôt par groupe de travail.
 - **Notice** : Le fichier qui présente un dépôt et en porte les règles. La notice d'un dépôt de communauté contient la charte et la liste fixe de ses étiquettes ; celle d'un dépôt de groupe de travail contient le titre et le résumé de la proposition, la liste de ses sections, la paire de durées et le mode de l'itération en cours. Elle est signée. Pour le vote du scénario 21, la paire courante est celle de l'itération qui se termine, figée par empreinte à l'ouverture des votes.
-- **Forge** : Un service qui héberge des dépôts Git. La communauté en utilise au moins deux ; aucune n'est indispensable.
-- **Copie personnelle (fork)** : La copie d'un dépôt qui n'appartient qu'à un membre. C'est là que vivent ses brouillons. C'est aussi le moyen de dupliquer une proposition ou de se séparer d'un groupe.
+- **Forge** : Un service qui héberge des dépôts Git. La communauté en utilise au moins deux ; aucune n'est indispensable. Une forge n’est pas automatiquement une copie éligible et deux miroirs d’une même entité ne comptent pas comme deux copies indépendantes dans le décompte du quorum.
+- **Copie personnelle (fork)** : La copie d'un dépôt qui n'appartient qu'à un membre. C'est là que vivent ses brouillons. C'est aussi le moyen de dupliquer une proposition ou de se séparer d'un groupe. Elle n’est pas une copie éligible par ce seul fait et ne fait l’objet d’aucun enrôlement discrétionnaire séparé. La copie éligible est l’unique instance associée au compte validé dans le registre du domaine.
 - **Synchronisation** : L'échange des nouveautés entre l'appareil d'un membre et un dépôt partagé. Rien n'arrive ni ne part en dehors d'elle.
 - **En-tête (frontmatter)** : Le bloc de propriétés placé en tête de chaque fichier. Il porte le type du contenu, son identifiant, son état, ses liens et sa signature.
 - **Problème** : Le texte qu'un groupe de travail co-écrit et décrivant une situation dans le monde jugée négativement, et qui demande donc à être transformée. Le Problème est divisé en sections.
@@ -137,7 +151,8 @@ metadata_verifiees: false
 - **Règle R** : Adaptation déclarée d'un scrutin à jugements partiels. Elle construit un profil adapté pour le classement et les seuils de mention que le scénario déclare calculés sur ce profil, à partir des jugements réels et de mentions synthétiques « À rejeter », sans les confondre avec des jugements réels ni les compter dans un quorum de jugements réels. Sa formule et le contenu du dossier sont définis dans [[rKA Dossiers de calcul et seuils entiers]] ; son application est déclarée par le scénario.
 - **Dépouillement** : Le calcul déterministe du résultat d'un scrutin, que chacun peut refaire et doit trouver identique. Pour un Jugement Majoritaire, il applique [[rKA Jugement majoritaire : algorithme et vecteurs de test]] et les règles locales déclarées par le scénario.
 - **Scrutin scellé** : Scrutin où chaque votant ne publie d'abord que l'empreinte de son bulletin, et ne le révèle qu'après la clôture. Le scénario 05 précise que son quorum porte sur les engagements valides.
-- **Quorum** : Seuil minimal requis pour qu'un calcul produise l'effet prévu. Son assiette est explicite : participants pour une activation absolue, engagements valides pour le scrutin du scénario 05, ou jugements réels pour le scénario 31a. Il peut être un entier absolu ou une fraction entière.
+- **Quorum** : Seuil minimal requis pour qu'un calcul produise l'effet prévu. Son assiette est explicite : participants pour une activation absolue, engagements valides pour le scrutin du scénario 05, ou jugements réels pour le scénario 31a. Il peut être un entier absolu ou une fraction entière. Ce quorum démocratique ou métier ne se confond pas avec le quorum technique des copies.
+- **Quorum technique de certification** : Seuil strict `3X > 2C`, où `C` est le nombre de copies actives du registre source et `X` le nombre de copies distinctes ayant signé la même vue pour le même domaine, la même époque et la même version de registre. La garantie byzantine est conditionnée par `3B < C`. Les règles complètes sont définies dans [[rKA Coordination des vues et certificats de quorum]] et le calcul entier dans [[rKA Dossiers de calcul et seuils entiers]].
 - **Jeton de Priorité** : Marque de priorité qu'un membre pose sur un Problème publié. Chaque membre en a sept ; quand ils sont tous posés, il faut en reprendre un pour le placer ailleurs.
 - **Avis** : *Avis d'un membre tiré au sort* : la réponse signée d'un membre vérificateur, d'un modérateur, d'un contrôleur de conformité ou d'un juré ; la décision se prend à la majorité des avis exprimés.
 - **Rôle** : Qualité inscrite dans la fiche d'un membre à la suite d'un vote : autorité, examinateur, membre du comité. Il n'existe pas de compte privilégié.
@@ -149,7 +164,7 @@ metadata_verifiees: false
 - **Jury** : Membres tirés au sort pour trancher un signalement ou la contestation d'un scrutin.
 - **Message** : Petit fichier signé qui cite l'objet dont il parle et, le cas échéant, le message auquel il répond.
 - **Fil de discussion** : L'ensemble des messages qui citent le même objet.
-- **Notification** : Information calculée par l'appareil du membre à partir de ce qui a changé depuis sa dernière synchronisation. Aucun serveur ne l'envoie.
+- **Notification** : Information calculée par l'appareil du membre à partir de ce qui a changé depuis sa dernière synchronisation. Aucun serveur ne l'envoie. Elle distingue un résultat provisoire d’un résultat confirmé par certificat et ne présente jamais le premier comme un effet effectif.
 - **Signalement** : Message par lequel un membre ou l'agent veilleur demande qu'un jury examine un contenu.
 - **Masquer** : Décision d'un jury : le contenu n'est plus affiché, mais il reste dans l'historique.
 - **Agent** : Modèle de langage muni d'une clé, d'une mission et d'un périmètre d'écriture limité, déclarés dans une fiche votée par la communauté. Cinq agents : curateur, assistant d'amendement, synthétiseur, traducteur, veilleur de modération.

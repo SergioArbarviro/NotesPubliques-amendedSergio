@@ -19,12 +19,12 @@ themes:
 - git
 - workflow
 - kuneagi  
-resume: 'Scénario de priorisation d''un Problème publié : Chloé, membre, veut allouer l''un de ses sept Jetons de Priorité au Problème des vélos, mais ils sont tous alloués ; elle doit en reprendre un sur un autre Problème pour l''allouer ici. Allouer ou retirer un jeton, c''est signer ; allouer un jeton et le retirer sont deux opérations signées distinctes, qui peuvent aussi être faites séparément : un membre peut retirer un jeton sans le réallouer immédiatement, ou allouer directement un jeton encore disponible. Les déplacements sont conservés, montrant l''évolution des priorités dans le temps ; les pseudonymes des membres ayant alloué leur Jeton de Priorité au Problème, le numéro d''ordre du jeton alloué, et, pour chaque membre, la liste des Problèmes qu''il a priorisés, sont visibles de tous les autres membres. Les actes stables et leurs remplacements alimentent les vues hachées du scénario 31a.'  
+resume: 'Scénario de priorisation d''un Problème publié : Chloé, membre, veut allouer l''un de ses sept Jetons de Priorité au Problème des vélos, mais ils sont tous alloués ; elle doit en reprendre un sur un autre Problème pour l''allouer ici. Allouer ou retirer un jeton, c''est signer ; allouer un jeton et le retirer sont deux opérations signées distinctes, qui peuvent aussi être faites séparément : un membre peut retirer un jeton sans le réallouer immédiatement, ou allouer directement un jeton encore disponible. Les déplacements sont conservés, montrant l''évolution des priorités dans le temps ; les pseudonymes des membres ayant alloué leur Jeton de Priorité au Problème, le numéro d''ordre du jeton alloué, et, pour chaque membre, la liste des Problèmes qu''il a priorisés, sont visibles de tous les autres membres. Les actes stables et leurs remplacements alimentent les vues hachées du scénario 31a. Les allocations et retraits restent provisoires hors ligne et ne deviennent effectifs qu''après certification de leur historique selon `3X > 2C`, sous l''hypothèse `3B < C` ; les doubles allocations sont marquées en conflit sans gagnant automatique.'  
 schema_version: 1  
 uid: 01M9ZZ7C4MWQ3H8T5R2XD9KNBE  
 date_creation: 2026-12-11  
 langue: fr  
-date_modification: 2026-12-29  
+date_modification: 2026-12-30  
 metadata_verifiees: false
 
 ---
@@ -35,32 +35,36 @@ metadata_verifiees: false
 
 Le Problème « Les vélos se rendant à la Coopérative des Tilleuls ne peuvent pas être stockés au sec et en sécurité » a été publié par son groupe de travail et est soumis à la priorisation de la communauté. Chloé veut l'inclure parmi ses priorités, mais ses sept Jetons de Priorité sont tous alloués : elle doit en reprendre un ailleurs pour l'allouer ici. Allouer ou retirer un jeton, c'est signer. Allouer un jeton et le retirer sont deux opérations distinctes, chacune signée et conservée : Chloé peut aussi retirer un jeton sans le réallouer immédiatement, ou allouer directement un jeton encore disponible. Les déplacements sont conservés, ce qui montre l'évolution des priorités dans le temps. Les pseudonymes des membres ayant alloué leur Jeton de Priorité au Problème, ainsi que le numéro d'ordre du Jeton de Priorité du membre alloué à ce Problème, sont visibles de tous les autres membres ; pour chaque membre, la liste des Problèmes auxquels il a alloué ses Jetons de Priorité, avec le numéro du Jeton alloué à chaque Problème, est visible de tous les autres membres.
 
-Les allocations et les retraits portent des identifiants stables. Les vues utilisées par le scénario 31a contiennent les actes courants et les références de remplacement, sérialisés et hachés selon [[rKA Dossiers de calcul et seuils entiers]]. Ce scénario ne définit aucun seuil local.
+Les allocations et les retraits portent des identifiants stables. Ils peuvent être signés et échangés hors ligne, mais demeurent provisoires tant que leur historique n’a pas été certifié selon [[rKA Coordination des vues et certificats de quorum]]. Une transition effective exige un certificat strict `3X > 2C` sur la vue de l’historique du jeton, sous l’hypothèse de sécurité `3B < C`. Les vues utilisées par le scénario 31a contiennent les actes courants et les références de remplacement, sérialisés et hachés selon [[rKA Dossiers de calcul et seuils entiers]]. Ce scénario ne définit aucun seuil démocratique local.
+
+Deux allocations concurrentes incompatibles du même jeton sont marquées **en conflit et indisponibles pour le comptage**. Ni leur date locale, ni leur ordre d’arrivée, ni un certificat ne désignent un gagnant. Une résolution signée par le propriétaire, référencant les actes concurrents, doit être incluse dans une nouvelle vue certifiée avant toute nouvelle allocation effective. Le certificat du scénario 31a ne résout pas à lui seul ce conflit.
 
 ## Acteurs en jeu
 
 - **Chloé** : la membre qui priorise le Problème.
-- **Application reteKuneAgi** : affiche les Problèmes publiés et leurs Jetons de Priorité, prépare les fichiers signés.
-- **Dépôt de communauté** : porte les Problèmes publiés et les jetons qui leur sont alloués.
-- **Vérificateur** : contrôle, au moyen de scripts hors dépôts, que les règles d'allocation et de retrait des jetons sont respectées.
+- **Application reteKuneAgi** : affiche les Problèmes publiés et leurs Jetons de Priorité, prépare les fichiers signés et distingue les compteurs provisoires des compteurs certifiés.
+- **Copies éligibles** : recalculent l’historique des jetons et attestent une vue au plus une fois par domaine et époque selon [[rKA Coordination des vues et certificats de quorum]].
+- **Dépôt de communauté** : porte les Problèmes publiés, les actes de jetons, les certificats de leur historique et le registre des copies.
+- **Vérificateur** : contrôle, au moyen de scripts hors dépôts, les signatures, les règles d'allocation et de retrait, les conflits et les certificats avant tout compteur effectif.
 
 ## Prérequis
 
 - Chloé est membre de la Coopérative des Tilleuls (scénarios 2, puis 3a ou 3b).
 - Le Problème a été publié par son groupe de travail (scénario 21) et validé par le contrôle de conformité (scénario 47).
 - La charte donne à chaque membre sept Jetons de Priorité (valeur par défaut du Glossaire métier).
+- Le registre courant des copies et son historique certifié sont disponibles pour établir l’état effectif des jetons selon [[rKA Coordination des vues et certificats de quorum]].
 
 ## Étapes du scénario
 
 1. Chloé ouvre le Problème publié et veut y allouer un Jeton de Priorité.
 2. L'application constate que ses sept Jetons de Priorité sont tous alloués et affiche les sept Problèmes qui les portent.
 3. Chloé choisit de reprendre le jeton alloué à un Problème qui l'intéresse moins.
-4. L'application crée deux fichiers signés par Chloé, un par opération : le retrait du premier jeton et l'allocation du nouveau au Problème des vélos. Chaque fichier porte un identifiant stable et, s'il remplace un acte, la référence de cet acte. Les deux opérations sont indépendantes : Chloé peut s'arrêter au retrait, le jeton retiré redevient alors disponible pour une allocation ultérieure, et, si l'un de ses jetons était disponible, elle aurait pu faire l'allocation seule.
-5. Elle les propose au dépôt de communauté.
-6. Le Vérificateur contrôle que chaque fichier est bien signé par Chloé, que le jeton concerné lui appartient et se trouve dans l'état que l'opération suppose, alloué au Problème d'où on le retire ou disponible avant l'allocation ; il contrôle aussi que Chloé n'a jamais plus de sept jetons alloués et qu'elle n'en a qu'un sur ce Problème.
-7. Les compteurs de Jetons de Priorité des deux Problèmes sont recalculés par chaque application.
-8. Le jeton porte le pseudonyme de Chloé et le numéro d'ordre du Jeton de Priorité qu'elle a alloué au Problème : ces informations sont visibles de tous les autres membres, ainsi que, pour chaque membre, la liste des Problèmes auxquels il a alloué ses Jetons de Priorité, avec le numéro du Jeton alloué à chacun.
-9. Les déplacements sont conservés, ce qui montre l'évolution des priorités dans le temps. Les Jetons de Priorité alloués au Problème seront restitués à leurs propriétaires si une Proposition d'Action qui y répond est sélectionnée (scénario 31a).
+4. L'application crée deux fichiers signés par Chloé, un par opération : le retrait du premier jeton et l'allocation du nouveau au Problème des vélos. Chaque fichier porte un identifiant stable et, s'il remplace un acte, la référence de cet acte. Les deux opérations sont indépendantes : Chloé peut s'arrêter au retrait, le jeton retiré redevient alors disponible pour une allocation ultérieure après certification, et, si l'un de ses jetons était disponible, elle aurait pu faire l'allocation seule. À ce stade, les deux actes sont provisoires, même s’ils peuvent être échangés hors ligne.
+5. Elle les propose au dépôt de communauté et aux copies éligibles avec les références de l’historique qu’ils prétendent faire évoluer.
+6. Le Vérificateur contrôle que chaque fichier est bien signé par Chloé, que le jeton concerné lui appartient et se trouve dans l'état que l'opération suppose dans la vue examinée, alloué au Problème d'où on le retire ou disponible avant l'allocation ; il contrôle aussi que Chloé n'a jamais plus de sept jetons alloués et qu'elle n'en a qu'un sur ce Problème. Une dépendance absente ou un état local non certifié laisse l’acte en attente provisoire.
+7. Les copies éligibles recalculent l’historique et attestent la même vue selon [[rKA Coordination des vues et certificats de quorum]]. Après vérification d’un certificat strict `3X > 2C`, les compteurs de Jetons de Priorité des deux Problèmes sont recalculés comme effectifs par chaque application. Sans certificat, ils restent provisoires. Deux allocations concurrentes incompatibles sont marquées en conflit et le jeton est indisponible pour le comptage jusqu’à une résolution signée par son propriétaire dans une nouvelle vue certifiée.
+8. Le jeton porte le pseudonyme de Chloé et le numéro d'ordre du Jeton de Priorité qu'elle a alloué au Problème : ces informations sont visibles de tous les autres membres, ainsi que, pour chaque membre, la liste des Problèmes auxquels il a alloué ses Jetons de Priorité, avec le numéro du Jeton alloué à chacun. L’affichage distingue explicitement l’état provisoire, l’état certifié et l’état en conflit.
+9. Les déplacements sont conservés, ce qui montre l'évolution des priorités dans le temps. Les Jetons de Priorité alloués au Problème seront restitués à leurs propriétaires si une Proposition d'Action qui y répond est sélectionnée par un certificat du scénario 31a. La restitution référence ce certificat et l’allocation précise qu’elle termine, et son rejeu est sans effet.
 
 ## Diagramme de séquence Mermaid
 
@@ -70,16 +74,24 @@ sequenceDiagram
     participant A as Application reteKuneAgi
     participant C as Dépôt de communauté
     participant V as Vérificateur
+    participant K as Copies éligibles
     Ch->>A: Veut allouer un Jeton de Priorité au Problème
     A->>Ch: Sept jetons alloués, lequel reprendre ?
     Ch->>A: Choisit le jeton à reprendre
-    A->>A: Signe le retrait et l'allocation
-    A->>C: Propose les deux fichiers
-    C->>V: Demande le contrôle
-    V-->>C: Plafond de sept respecté, un seul jeton sur ce Problème
-    C-->>Ch: Priorité enregistrée, jeton visible de tous
+    A->>A: Signe le retrait et l'allocation provisoires
+    A->>C: Propose les deux fichiers et leurs références
+    C->>V: Demande le contrôle local
+    V-->>C: Signatures et plafond contrôlés, actes provisoires
+    C->>K: Soumet la vue de l'historique des jetons
+    K-->>C: Attestations pour la même vue
+    alt Quorum strict atteint
+        C->>C: Vérifie le certificat 3X > 2C et actualise les compteurs effectifs
+        C-->>Ch: Priorité certifiée, jeton visible de tous
+    else Quorum absent ou conflit
+        C-->>Ch: Actes provisoires ou jeton en conflit, aucun compteur effectif
+    end
 ```
 
-Ce diagramme illustre la rupture avec KuneReti : là-bas, le jeton était un soutien (ou une opposition), dont la courbe saisonnière serait lue plus tard par le comité de pilotage, qui rendait seul un avis en feu tricolore (scénario 31 de KuneReti) ; ici, le Jeton de Priorité ne soutient pas, il priorise un Problème publié parmi tous, et personne n'arbitre à la place des membres : le seuil de la charte et le Jugement Majoritaire (scénarios 30b et 31a) font la sélection. L'astuce sociale conservée de Nova-Ideo reste la rareté : sept jetons seulement, qui obligent à arbitrer, chaque déplacement étant signé et conservé, ce qui montre l'évolution des priorités dans le temps. Le retrait et l'allocation restent toutefois deux opérations indépendantes : un membre peut reprendre un jeton sans avoir déjà choisi le Problème qui le recevra, ou allouer un jeton encore disponible sans rien retirer ; l'histoire de Chloé, où les sept jetons sont déjà alloués, enchaîne les deux en un transfert. La transparence est totale : le pseudonyme de chaque membre ayant alloué un jeton, le numéro d'ordre du jeton alloué, et la liste des Problèmes priorisés par chaque membre sont visibles de tous, là où un serveur aurait pu ne montrer que des compteurs ; chaque application recalcule les compteurs à partir des fichiers signés, sans y croire sur parole.
+Ce diagramme illustre la rupture avec KuneReti : là-bas, le jeton était un soutien (ou une opposition), dont la courbe saisonnière serait lue plus tard par le comité de pilotage, qui rendait seul un avis en feu tricolore (scénario 31 de KuneReti) ; ici, le Jeton de Priorité ne soutient pas, il priorise un Problème publié parmi tous, et personne n'arbitre à la place des membres : le seuil de la charte et le Jugement Majoritaire (scénarios 30b et 31a) font la sélection. L'astuce sociale conservée de Nova-Ideo reste la rareté : sept jetons seulement, qui obligent à arbitrer, chaque déplacement étant signé et conservé, ce qui montre l'évolution des priorités dans le temps. Le retrait et l'allocation restent toutefois deux opérations indépendantes : un membre peut reprendre un jeton sans avoir déjà choisi le Problème qui le recevra, ou allouer un jeton encore disponible sans rien retirer ; l'histoire de Chloé, où les sept jetons sont déjà alloués, enchaîne les deux en un transfert. La transparence est totale : le pseudonyme de chaque membre ayant alloué un jeton, le numéro d'ordre du jeton alloué, et la liste des Problèmes priorisés par chaque membre sont visibles de tous, là où un serveur aurait pu ne montrer que des compteurs ; chaque application recalcule les compteurs à partir des fichiers signés, sans y croire sur parole. Cette transparence locale ne suffit pas à établir l’unicité pendant une partition : les compteurs sont provisoires jusqu’au certificat de l’historique, et une double allocation est signalée comme conflit plutôt que tranchée par l’ordre d’arrivée.
 
 Cas d'utilisation : « Soutenir et sélectionner ». Retour à l'analyse : [[rKA Analyse]].

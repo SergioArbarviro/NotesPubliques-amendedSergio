@@ -18,12 +18,12 @@ themes:
 - cryptographie
 - securite
 - kuneagi
-resume: 'Scénario de perte de clés en mode d''admission léger : aucun guichet « mot de passe oublié », aucun rattachement possible car le pseudonyme est public, réinscription immédiate sous un autre pseudonyme, connexion avec l''historique perdue ; si l''Annuaire Distribué est actif, insertion comme tout nouveau membre. La réinscription versionne la liste des membres selon le scénario 03a.'
+resume: 'Scénario de perte de clés en mode d''admission léger : aucun guichet « mot de passe oublié », aucun rattachement possible car le pseudonyme est public, réinscription immédiate sous un autre pseudonyme, connexion avec l''historique perdue ; si l''Annuaire Distribué est actif, insertion comme tout nouveau membre. La réinscription versionne la liste des membres selon le scénario 03a. Le nouveau compte ajoute sa copie et l''ancienne demeure jusqu''au départ.'
 schema_version: 1
 uid: 01M7AK88VNX34CFE1CPNCSNZP9
 date_creation: 2026-12-04
 langue: fr
-date_modification: 2026-12-29
+date_modification: 2026-12-31
 metadata_verifiees: false
 ---
 
@@ -34,6 +34,8 @@ metadata_verifiees: false
 Bob a perdu son téléphone et n'a pas conservé sa phrase de secours. Il n'existe pas de guichet « mot de passe oublié ». Dans le mode d'admission léger, il peut se réinscrire immédiatement, à condition d'utiliser un autre pseudonyme, car il n'existe pas de manière d'empêcher une personne d'usurper son compte en utilisant son pseudonyme (qui est public). La connexion avec son historique est perdue. Si l'Annuaire Distribué est actif, Bob y est inséré comme tout nouveau membre (scénario 3c).
 
 La réinscription applique le scénario 03a, qui produit une nouvelle version canonique et une nouvelle empreinte de la liste des membres selon [[rKA Dossiers de calcul et seuils entiers]]. L'ancienne fiche et les références des dossiers clos sont conservées.
+
+Les clefs personnelles perdues ou recréées ici ne sont pas des clefs de copie. La réinscription validée constitue une nouvelle admission selon 03a : elle déclenche automatiquement l'ajout de la copie du nouveau compte et, après certification, augmente `C` de un. L'ancienne copie reste inscrite tant que l'ancien compte n'a pas quitté la communauté ; sa perte de clefs personnelles ne la révoque pas. Le remplacement d'une clef de copie suit une transition certifiée distincte selon [[rKA Coordination des vues et certificats de quorum]]. La coexistence des deux comptes et de leurs deux copies illustre la vulnérabilité aux comptes multiples acceptée en mode léger, sans garantie de `3B < C`.
 
 ## Acteurs en jeu
 
@@ -55,7 +57,7 @@ La réinscription applique le scénario 03a, qui produit une nouvelle version ca
 1. Bob installe l'application sur un nouvel appareil et scanne le QR code de la communauté. Il déclare « J'ai perdu mes clés » en indiquant son pseudonyme.
 2. L'application explique qu'il n'existe pas de guichet « mot de passe oublié » et pourquoi : en mode léger, la communauté ne connaît de ses membres que le pseudonyme et la clef publique. Le pseudonyme est public : il n'existe pas de manière d'empêcher une personne d'usurper son compte en se présentant sous ce pseudonyme, et rien ne permet de vérifier que la personne qui déclare la perte est bien celle qui a été admise. Toute procédure qui rattacherait une nouvelle paire de clefs à l'ancienne fiche serait donc détournable par un usurpateur.
 3. La seule voie est la réinscription : Bob reprend la procédure du scénario 2, comme une nouvelle candidate. Il choisit un autre pseudonyme : l'unicité du pseudonyme est vérifiée lors du dépôt, et son ancien pseudonyme reste pris par son ancienne fiche.
-4. L'application génère sa nouvelle paire de clefs (signature et chiffrement), la range dans le coffre du téléphone, lui fait noter une nouvelle phrase de secours, puis dépose la nouvelle candidature. Les vérifications automatiques du mode léger ont lieu lors du dépôt (preuve d'humanité, unicité du pseudonyme) ; une fois satisfaites, Bob redevient membre (scénario 3a).
+4. L'application génère sa nouvelle paire de clefs (signature et chiffrement), la range dans le coffre du téléphone, lui fait noter une nouvelle phrase de secours, puis dépose la nouvelle candidature. Les vérifications automatiques du mode léger ont lieu lors du dépôt (preuve d'humanité, unicité du pseudonyme) ; une fois satisfaites, Bob redevient membre sous un nouveau compte (scénario 3a). Cette validation déclenche automatiquement l'ajout de la copie de ce nouveau compte, active après certification avec `C` augmenté de un, tandis que la copie de l'ancien compte reste inscrite jusqu'au départ de celui-ci.
 5. Le nouveau compte de Bob repart vierge : nouveaux Jetons de Priorité, aucune participation héritée. La connexion avec son historique est perdue : ce qu'il a écrit sous son ancien pseudonyme reste attribué à ce pseudonyme, et ses messages privés anciens, chiffrés pour la clé perdue, ne sont plus lisibles.
 6. Si l'Annuaire Distribué est actif, Bob y est inséré comme tout nouveau membre (scénario 3c) : il reçoit de nouvelles relations amont et aval, celles de son ancienne identité ne sont pas reprises.
 
@@ -71,10 +73,12 @@ sequenceDiagram
     B->>A: Se réinscrit, en choisissant un autre pseudonyme
     A->>A: Génère la nouvelle paire de clefs, fait noter la phrase de secours
     A->>C: Dépose la nouvelle candidature (preuve d'humanité, unicité du pseudonyme)
-    C-->>B: Bob redevient membre, sans lien avec son historique
+    C-->>B: Bob redevient membre sous un nouveau compte, sans lien avec son historique
+    C->>C: Ajoute la copie du nouveau compte après certificat, C + 1
+    C->>C: Conserve l'ancienne copie jusqu'au départ de l'ancien compte
     A->>C: Insère Bob dans l'Annuaire Distribué, s'il est actif (scénario 3c)
 ```
 
-Ce diagramme illustre le prix du mode léger : la réinscription y est immédiate, sans vérificateurs ni quarantaine, mais aucune garantie d'identité ne l'accompagne. C'est la contrepartie exacte de sa fluidité : puisque l'admission n'a vérifié qu'une présomption d'humanité et l'unicité du pseudonyme, la communauté ne détient aucun élément permettant de relier une personne physique à un compte ; le pseudonyme, public, ne prouve rien, et toute tentative de rattachement ouvrirait la porte à l'usurpation. La perte des clés entraîne donc la perte de l'identité de compte, là où le mode robuste offre une procédure de réinscription protégée par le triplet identifiant et ses vérificateurs (scénario 04b). Deux points restent à trancher : le sort de l'ancienne fiche de Bob, qui reste dans la liste des membres, avec ses jetons posés et ses groupes, jusqu'à un éventuel constat d'inactivité (scénario 46) ou départ (scénario 38a), et quiconque retrouvant l'appareil perdu pouvant signer à sa place ; et la coexistence temporaire des deux comptes de la même personne, illustration de la vulnérabilité aux comptes multiples assumée par le mode léger, dont le remède n'est pas une bascule du mode léger au mode robuste, impossible : la seule solution envisagée à ce stade est de recréer une autre communauté en mode robuste à partir de la première (scénario 1b), et d'en informer les membres de l'ancienne.
+Ce diagramme illustre le prix du mode léger : la réinscription y est immédiate, sans vérificateurs ni quarantaine, mais aucune garantie d'identité ne l'accompagne. C'est la contrepartie exacte de sa fluidité : puisque l'admission n'a vérifié qu'une présomption d'humanité et l'unicité du pseudonyme, la communauté ne détient aucun élément permettant de relier une personne physique à un compte ; le pseudonyme, public, ne prouve rien, et toute tentative de rattachement ouvrirait la porte à l'usurpation. La perte des clés entraîne donc la perte de l'identité de compte, là où le mode robuste offre une procédure de réinscription protégée par le triplet identifiant et ses vérificateurs (scénario 04b). Deux points restent à trancher : le sort de l'ancienne fiche de Bob, qui reste dans la liste des membres, avec ses jetons posés et ses groupes, jusqu'à un éventuel constat d'inactivité (scénario 46) ou départ (scénario 38a), et quiconque retrouvant l'appareil perdu pouvant signer à sa place ; et la coexistence temporaire des deux comptes de la même personne et de leurs deux copies inscrites, illustration de la vulnérabilité aux comptes multiples assumée par le mode léger et de l'absence de garantie de `3B < C`, dont le remède n'est pas une bascule du mode léger au mode robuste, impossible : la seule solution envisagée à ce stade est de recréer une autre communauté en mode robuste à partir de la première (scénario 1b), et d'en informer les membres de l'ancienne.
 
 Cas d'utilisation : « Faire vivre la communauté ». Retour à l'analyse : [[rKA Analyse]].

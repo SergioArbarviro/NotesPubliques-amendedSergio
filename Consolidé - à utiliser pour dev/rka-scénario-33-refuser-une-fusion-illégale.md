@@ -18,12 +18,12 @@ themes:
 - securite
 - workflow
 - kuneagi
-resume: 'Scénario d''erreur : une autorité tente de fusionner un amendement non adopté ; le vérificateur refuse la transition en rejouant le scrutin, son dossier de calcul, le classement majoritaire, les profils R et le tirage éventuel.'
+resume: 'Scénario d''erreur : une autorité tente de fusionner un amendement non adopté ; le vérificateur refuse la transition en rejouant le scrutin, son dossier de calcul, le classement majoritaire, les profils R et le tirage éventuel. Lorsque la transition appartient au périmètre de coordination, il refuse aussi tout certificat absent, invalide, périmé ou ne satisfaisant pas `3X > 2C` sous l''hypothèse `3B < C`. Le contrôle refuse aussi les doublons de membres et de copies.'
 schema_version: 1
 uid: 01MAZHHG00YV62970EE4V6TNE9
 date_creation: 2026-12-29
 langue: fr
-date_modification: 2026-12-30
+date_modification: 2026-12-31
 metadata_verifiees: false
 ---
 
@@ -35,9 +35,12 @@ Une autorité du groupe, pressée ou de mauvaise foi, tente de fusionner un amen
 
 Le contrôle porte aussi sur les empreintes de la charte, des listes et des actes, ainsi que sur le recalcul entier des seuils. Pour un Jugement Majoritaire, il recalcule les mentions majoritaires, le classement majoritaire, les profils adaptés par la règle R et le tirage vérifiable éventuel selon [[rKA Jugement majoritaire : algorithme et vecteurs de test]]. Règles communes de vue et de dossier : [[rKA Dossiers de calcul et seuils entiers]].
 
+Lorsque la transition appartient au périmètre de [[rKA Coordination des vues et certificats de quorum]], le contrôle porte aussi sur le registre source, les attestations, le certificat strict `3X > 2C`, la liaison avec le dossier et la précédence de l’époque. L’hypothèse de garantie reste `3B < C`. Cette exigence conditionnelle ne l’étend pas automatiquement à l’amendement de charte qui illustre ce scénario.
+
 ## Acteurs en jeu
 
-- **Vérificateur** : les scripts de contrôle, hébergés hors du dépôt qu'ils contrôlent.
+- **Vérificateur** : les scripts de contrôle, hébergés hors du dépôt qu'ils contrôlent, qui rejouent aussi les certificats lorsque la transition les exige.
+- **Copies éligibles** : produisent les attestations de vue lorsque la transition appartient au périmètre de coordination.
 - **Autorité du groupe** : tente la fusion.
 - **Dépôt du groupe**.
 - **Applications des membres**.
@@ -47,14 +50,15 @@ Le contrôle porte aussi sur les empreintes de la charte, des listes et des acte
 - Un amendement est à l'état `rejected`, ou `to_vote` sans scrutin dépouillé.
 - Le vérificateur est actif sur la forge, dans la version désignée par le manifeste de la communauté.
 - Le scrutin et son dossier de calcul sont disponibles lorsque la transition invoque un vote.
+- Lorsque la transition exige une coordination, le registre source, le registre cible éventuel, les attestations et le certificat sont également exportés avec le dossier.
 
 ## Étapes du scénario
 
 1. L'autorité propose une fusion qui fait passer l'amendement à `accepted` et modifie la section.
 2. La forge appelle le vérificateur.
 3. Le vérificateur lit la définition du processus : cette transition exige un scrutin clos, dépouillé, dont le résultat désigne cet amendement.
-4. Il cherche ce scrutin, vérifie les empreintes de sa vue et rejoue son dépouillement. Il recalcule les populations, les mesures et les comparaisons entières de chaque quorum ou majorité selon [[rKA Dossiers de calcul et seuils entiers]]. Pour un Jugement Majoritaire, il recalcule aussi les mentions majoritaires par médiane inférieure, les valeurs et le classement majoritaires, les profils réels et adaptés par R ainsi que le tirage vérifiable éventuel selon [[rKA Jugement majoritaire : algorithme et vecteurs de test]].
-5. Il refuse la fusion si le résultat désigne une autre version, si une empreinte ne correspond pas, si un seuil échoue ou si une entrée nécessaire est absente. Il indique la cause, par exemple : « transition `accepted` non justifiée par un scrutin ».
+4. Il cherche ce scrutin, vérifie les empreintes de sa vue et rejoue son dépouillement. Il recalcule les populations, les mesures et les comparaisons entières de chaque quorum ou majorité selon [[rKA Dossiers de calcul et seuils entiers]]. Pour un Jugement Majoritaire, il recalcule aussi les mentions majoritaires par médiane inférieure, les valeurs et le classement majoritaires, les profils réels et adaptés par R ainsi que le tirage vérifiable éventuel selon [[rKA Jugement majoritaire : algorithme et vecteurs de test]]. Si la transition est soumise à coordination, il vérifie en outre les registres source et cible, la version et l’époque, l’éligibilité et les signatures des copies, les doublons de `copie_id`, de `membre_id` ou de clef publique parmi les copies inscrites, les équivocations, le quorum strict `3X > 2C` et la liaison du certificat avec le dossier et le résultat selon [[rKA Dossiers de calcul et seuils entiers]].
+5. Il refuse la fusion si le résultat désigne une autre version, si une empreinte ne correspond pas, si un seuil échoue ou si une entrée nécessaire est absente. Lorsque la coordination est requise, il refuse également tout certificat absent, invalide, périmé, équivoque ou ne satisfaisant pas `3X > 2C`. Il indique la cause, par exemple : « transition `accepted` non justifiée par un scrutin ».
 6. L'autorité, qui administre le dépôt, désactive le contrôle et force la fusion.
 7. À leur synchronisation, les applications des membres rejouent les mêmes contrôles : elles refusent la version forcée, restent sur la dernière version légale et alertent leurs propriétaires.
 8. Les membres demandent la révocation de l'autorité ou poursuivent sur un autre miroir du dépôt.
@@ -72,6 +76,10 @@ sequenceDiagram
     V->>V: Vérifie les empreintes et rejoue le dépouillement
     V->>V: Recalcule les seuils entiers
     V->>V: Recalcule mentions majoritaires, classement, profils R et tirage éventuel
+    opt Transition soumise à coordination
+        V->>V: Vérifie registre, unicité des membres et copies, attestations et certificat 3X > 2C
+        V->>V: Contrôle époque, équivocation et liaison au dossier
+    end
     V-->>G: Refuse si la transition n'est pas justifiée
     opt L'autorité force la fusion
         U->>G: Désactive le contrôle et fusionne
@@ -81,6 +89,6 @@ sequenceDiagram
     end
 ```
 
-La légitimité vient des signatures et des calculs rejouables, pas de l'hébergement. Pour un Jugement Majoritaire, le rejeu couvre le document commun, les profils R et le tirage éventuel, pas seulement les seuils entiers. Le vérificateur de la forge est un premier filet. Le filet de fond est que chaque membre contrôle lui-même ce qu'il reçoit.
+La légitimité vient des signatures et des calculs rejouables, pas de l'hébergement. Pour un Jugement Majoritaire, le rejeu couvre le document commun, les profils R et le tirage éventuel, pas seulement les seuils entiers. Lorsque la coordination est requise, ce rejeu inclut le certificat et sa précédence, sans présumer que l’hypothèse `3B < C` est vraie du seul fait des signatures. Le vérificateur de la forge est un premier filet. Le filet de fond est que chaque membre contrôle lui-même ce qu'il reçoit.
 
 Cas d'utilisation : « Garantir la confiance sans serveur ». Retour à l'analyse : [[rKA Analyse]].

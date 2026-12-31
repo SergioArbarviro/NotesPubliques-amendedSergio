@@ -23,7 +23,7 @@ schema_version: 1
 uid: 01M9ZW7Y0KZS9XD5A2B4V6H8CQ
 date_creation: 2026-12-09
 langue: fr
-date_modification: 2026-12-18
+date_modification: 2026-12-30
 metadata_verifiees: false
 ---
 
@@ -32,6 +32,8 @@ metadata_verifiees: false
 ## Résumé
 
 Deux formulations de Problème concurrentes sur le stationnement des vélos, celle d'Alice et celle de Fatou, ont été publiées et se partagent les Jetons de Priorité. Émile propose de les réunir : il ouvre un groupe de fusion, dont il est le premier participant, à partir des deux dépôts. Les sections identiques sont reprises telles quelles ; les sections divergentes sont présentées côte à côte et deviennent des amendements concurrents, attribués à leurs groupes d'origine et tranchés par le vote au jugement majoritaire lors de la première itération. Le Problème fusionné suit ensuite le cycle ordinaire, jusqu'à la publication ; les deux Problèmes d'origine restent consultables, sans être modifiés par la fusion.
+
+La fusion ne crée pas automatiquement un domaine de quorum propre au groupe. Les Jetons de Priorité et une éventuelle sélection restent coordonnés dans le domaine de leur communauté, avec son registre de copies, selon [[rKA Coordination des vues et certificats de quorum]]. Les votes d'amendements des scénarios 19 et 20 ne basculent dans un domaine de groupe que si celui-ci est explicitement déclaré et possède son propre registre.
 
 ## Acteurs en jeu
 
