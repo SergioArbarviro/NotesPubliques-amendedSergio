@@ -18,12 +18,12 @@ themes:
 - gouvernance
 - democratie
 - kuneagi
-resume: 'Scénario de modification de la charte par un scrutin scellé, avec corps électoral figé, quorum calculé sur les engagements valides et dossier de calcul vérifiable.'
+resume: 'Scénario de modification de la charte par un scrutin scellé, avec corps électoral figé, quorum calculé sur les engagements valides et dossier de calcul vérifiable ; en cas de réduction du nombre de jetons, les allocations existantes sont maintenues jusqu''à leur retrait délibéré ou leur restitution et seules les nouvelles allocations sont plafonnées au nouveau nombre.'
 schema_version: 1
 uid: 01MAZHHG001EYQAHFE07T5CVDE
 date_creation: 2026-12-29
 langue: fr
-date_modification: 2026-12-29
+date_modification: 2027-01-01
 metadata_verifiees: false
 ---
 
@@ -35,20 +35,23 @@ Alice propose de porter de sept à neuf le nombre de jetons par membre. La chart
 
 L'ouverture fige par empreinte la version de la charte, le corps électoral et les règles du scrutin. Le quorum est calculé sur les **engagements valides** reçus avant la clôture. Le dossier de calcul permet de rejouer séparément le quorum et la majorité.
 
+Lorsque la modification réduit le nombre de jetons, par exemple de sept à cinq, les allocations existantes restent valides et conservent leur poids selon la population figée du calcul jusqu'à leur retrait délibéré par leur titulaire (scénario 30a) ou leur restitution lors de la sélection d'une Proposition d'Action (scénario 31a). Aucun retrait automatique n'est effectué. Seules les nouvelles allocations sont plafonnées au nouveau nombre : une allocation est refusée si le total résultant des allocations courantes effectives dépasse ce plafond. Les anciens dépouillements restent rejouables avec l'empreinte de l'ancienne charte et l'ancienne liste de membres.
+
 Règles communes de listes, d'empreintes et de seuils entiers : [[rKA Dossiers de calcul et seuils entiers]].
 
 ## Acteurs en jeu
 
 - **Alice** : la membre qui propose la modification.
 - **Les membres** : les personnes appartenant au corps électoral figé à l'ouverture.
-- **Autorité** : ouvre et clôt le scrutin, puis applique le résultat validé.
-- **Dépôt de communauté** : porte la charte, le scrutin, les engagements, les révélations et le dossier de calcul.
+- **Autorité** : ouvre et clôt le scrutin, puis applique le résultat validé sans provoquer de retrait automatique des allocations maintenues après une réduction du nombre de jetons.
+- **Dépôt de communauté** : porte les versions courante et antérieures de la charte, le scrutin, les engagements, les révélations et le dossier de calcul.
 
 ## Prérequis
 
 - Alice appartient au corps électoral défini par la charte en vigueur.
 - La charte prévoit sa procédure de modification : durée, quorum sous forme de fraction entière, règle de majorité et mode « scellé puis révélé ».
 - Les règles et les listes utilisées sont figées à l'ouverture. Elles ne changent pas pendant le scrutin.
+- Les versions antérieures de la charte, les listes de membres et les vues certifiées sont conservées pour permettre le rejeu des anciens calculs.
 
 ## Étapes du scénario
 
@@ -61,7 +64,7 @@ Règles communes de listes, d'empreintes et de seuils entiers : [[rKA Dossiers d
 7. La majorité est calculée sur les bulletins révélés et valides selon la règle figée à l'ouverture. Elle est distincte du quorum et possède sa propre assiette.
 8. Le dépouillement et les deux calculs sont rejoués et vérifiés selon [[rKA Scénario 20 : Dépouiller le scrutin de Jugement Majoritaire et produire la nouvelle version]] et [[rKA Scénario 51 : Faire vérifier un scrutin par un tiers]].
 9. Si le quorum et la majorité sont atteints, la transition est légale : la nouvelle charte est mise à jour et signée avec la référence du dossier. Sinon, la charte reste inchangée.
-10. À leur prochaine synchronisation, les applications appliquent la nouvelle règle. Les actes tardifs alimentent une vue ultérieure et ne modifient pas le dossier clos.
+10. À leur prochaine synchronisation, les applications appliquent la nouvelle charte. Si elle réduit le nombre de jetons, les allocations existantes restent valides et conservent leur poids selon la population figée du calcul jusqu'à leur retrait délibéré (scénario 30a) ou leur restitution lors d'une sélection (scénario 31a) ; aucun retrait automatique n'est effectué. Seule une nouvelle allocation est refusée si le total résultant des allocations courantes retenues dans la vue certifiée dépasse le nouveau plafond. Les anciens scrutins et dépouillements restent rejouables avec l'empreinte de l'ancienne charte et l'ancienne liste de membres. Les actes tardifs alimentent une vue ultérieure et ne modifient pas le dossier clos.
 
 ## Diagramme de séquence Mermaid
 
@@ -80,8 +83,15 @@ sequenceDiagram
     M->>M: Rejouent le quorum et la majorité
     U->>C: Publie le dossier de résultat vérifiable
     U->>C: Applique la charte modifiée si les seuils sont atteints
+    opt Réduction du nombre de jetons
+        C->>C: Conserve les allocations existantes sans retrait automatique
+        C->>C: Plafonne seulement les nouvelles allocations
+        C->>C: Conserve l'ancienne charte et l'ancienne liste pour le rejeu
+    end
 ```
 
 Le scellement protège du vote suiveur, pas du regard d'autrui après révélation. Le secret complet du vote reste une question ouverte du projet.
+
+Le maintien transitoire évite qu'une réduction du nombre de jetons réécrive des priorités déjà exprimées. Le nouveau plafond gouverne seulement les allocations postérieures ; les allocations antérieures restent valides jusqu'à leur retrait délibéré ou leur restitution, et les anciens calculs conservent leurs références de charte et de population.
 
 Cas d'utilisation : « Faire vivre la communauté ». Retour à l'analyse : [[rKA Analyse]].

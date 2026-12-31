@@ -17,7 +17,7 @@ themes:
 - cryptographie
 - democratie
 - kuneagi
-resume: 'Spécification commune des listes de calcul, des vues figées, des dossiers de décision, des seuils entiers, des registres de copies, attestations et certificats de quorum, avec comparaisons en nombres entiers, empreintes reproductibles, unicité des `membre_id` dans les registres v2, historiques canoniques de jetons et résolutions signées de leurs conflits.'
+resume: 'Spécification commune des listes de calcul, des vues figées, des dossiers de décision, des seuils entiers, des registres de copies, attestations et certificats de quorum, avec comparaisons en nombres entiers, empreintes reproductibles, unicité des `membre_id` dans les registres v2, historiques canoniques de jetons, résolutions signées de leurs conflits et maintien transitoire des allocations après réduction de charte.'
 schema_version: 1
 uid: 01MAZHHG00XTM2YK05SV1W95F6
 date_creation: 2026-12-29
@@ -157,7 +157,7 @@ Exemple de résolution qui remet le jeton disponible :
 }
 ```
 
-Le signataire doit être le propriétaire courant du jeton, avec `auteur_id` égal à `etat_nouveau.proprietaire_id`, et la signature doit être valide pour la clef de ce membre dans la vue examinée. L'`etat_nouveau` peut seulement reprendre l'état de l'un des actes référencés ou remettre le jeton `disponible`. La résolution ne peut pas introduire une allocation vers un autre Problème, changer de propriétaire ou violer les plafonds du scénario 30a. Une allocation nouvelle devra former un événement ultérieur.
+Le signataire doit être le propriétaire courant du jeton, avec `auteur_id` égal à `etat_nouveau.proprietaire_id`, et la signature doit être valide pour la clef de ce membre dans la vue examinée. L'`etat_nouveau` peut seulement reprendre l'état de l'un des actes référencés ou remettre le jeton `disponible`. La résolution ne peut pas introduire une allocation vers un autre Problème ou changer de propriétaire. Reprendre l'état de l'un des actes référencés ne constitue pas une nouvelle allocation et n'applique pas rétroactivement le plafond courant selon le §2.5. Une allocation nouvelle devra former un événement ultérieur, contrôlé avec le plafond de sa propre vue certifiée.
 
 La résolution reste provisoire jusqu'à son inclusion, avec l'historique et le résultat recalculé, dans une vue certifiée selon `3X > 2C`. Le certificat atteste cette résolution et sa vue ; il ne choisit pas lui-même un gagnant.
 
@@ -170,6 +170,12 @@ Tant qu'aucune résolution n'a été certifiée pour un même `empreinte_conflit
 Une résolution certifiée clôt en revanche la transition à partir de son `empreinte_precedente` pour ce jeton. Une copie, un acte, une attestation ou une résolution reçue ensuite ne modifie ni la vue certifiée, ni le certificat, ni l'état retenu : le conflit n'est pas rouvert et la résolution certifiée demeure. Tout autre enfant tardif de ce parent est conservé pour audit mais reste sans effet. Les opérations ultérieures doivent descendre de l'événement de résolution certifié et utiliser une nouvelle vue et une époque supérieure lorsqu'une certification est requise.
 
 Cette finalité est propre au conflit résolu et déroge à la précédence générale par époque pour ce même parent. Si deux certificats concurrents sont néanmoins présentés, les applications appliquent la règle d'alerte de [[rKA Coordination des vues et certificats de quorum]] sans choisir arbitrairement l'un des deux.
+
+### 2.5 Réduction du nombre de jetons par une nouvelle charte
+
+La vue certifiée qui rend une nouvelle allocation effective référence par `empreinte_charte` la version dont le plafond s'applique à cette allocation. Après une réduction de ce plafond, les allocations antérieures restent valides et visibles dans les vues, et conservent leur poids dans les seuils selon la population figée du calcul : aucun événement de retrait n'est créé automatiquement et aucun historique n'est réécrit. Elles le restent jusqu'à un `retrait` délibéré du titulaire selon le scénario 30a ou une `restitution` liée à une sélection certifiée selon le scénario 31a. Après l'un de ces événements, le jeton redevient disponible, mais toute nouvelle allocation est contrôlée avec le plafond de la charte référencée par sa propre vue certifiée : elle est refusée si le total résultant des allocations courantes effectives retenues dans cette vue dépasse ce plafond.
+
+La résolution d'un conflit ne constitue pas une nouvelle allocation et n'applique pas rétroactivement le nouveau plafond. Un ancien dépouillement est rejoué avec l'`empreinte_charte` et le corps électoral ou la liste de membres figés dans son dossier, sans substitution par les versions courantes. Les vues et les certificats antérieurs sont conservés.
 
 ## 3. Sérialisation canonique et empreintes
 
@@ -438,7 +444,7 @@ Lorsque le scénario exige un certificat de coordination, le vérificateur ajout
 14. pour une modification de registre, vérifier la version cible et le lien source-cible ; pour une décision ordinaire, vérifier l’identité des registres source et cible ;
 15. vérifier la précédence de l’époque avant de retenir l’état courant et appliquer les effets une seule fois en cas de rejeu.
 
-Pour un historique de jeton, le vérificateur recalcule aussi chaque `empreinte_evenement`, chaque lien parent, les numéros, l'`empreinte_historique` et l'`empreinte_conflit`. Il contrôle les références exactes, la signature du propriétaire, l'état nouveau autorisé, la déduplication des rejeux, la détection des branches et l'invalidation des résolutions concurrentes avant certification. Il vérifie enfin qu'une résolution certifiée demeure face aux actes tardifs et que toute opération ultérieure descend de cette résolution.
+Pour un historique de jeton, le vérificateur recalcule aussi chaque `empreinte_evenement`, chaque lien parent, les numéros, l'`empreinte_historique` et l'`empreinte_conflit`. Il contrôle les références exactes, la signature du propriétaire, l'état nouveau autorisé, la déduplication des rejeux, la détection des branches et l'invalidation des résolutions concurrentes avant certification. Pour chaque nouvelle allocation, il applique le plafond de la charte référencée par sa vue certifiée, sans soumettre les allocations antérieures à un plafond postérieur selon le §2.5. Il vérifie enfin qu'une résolution certifiée demeure face aux actes tardifs et que toute opération ultérieure descend de cette résolution.
 
 Le dossier, les vues qu'il référence et, lorsqu’il existe, l’ensemble des objets de coordination sont exportés avec le résultat pour permettre cette vérification hors ligne.
 

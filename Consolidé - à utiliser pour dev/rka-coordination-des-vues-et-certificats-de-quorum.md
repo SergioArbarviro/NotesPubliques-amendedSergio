@@ -18,7 +18,7 @@ themes:
 - democratie
 - decentralisation
 - kuneagi
-resume: 'Spécification commune de la coordination des copies rKA : registres, époques, vues empreintées, attestations signées, certificats de quorum strict 3X > 2C, hypothèse de sécurité 3B < C, vérification indépendante et effets idempotents, avec au plus une copie inscrite par membre, ajout après admission, retrait après départ et conservation pendant la suspension.'
+resume: 'Spécification commune de la coordination des copies rKA : registres, époques, vues empreintées, attestations signées, certificats de quorum strict 3X > 2C, hypothèse de sécurité 3B < C, vérification indépendante et effets idempotents, avec au plus une copie inscrite par membre, ajout après admission, retrait après départ, conservation pendant la suspension et maintien transitoire des allocations de jetons après réduction de charte.'
 schema_version: 1
 uid: 01MB4JT9EESHA9TEGWYM3BHYDS
 date_creation: 2026-12-30
@@ -236,6 +236,8 @@ La coordination certifie des décisions propres à chaque couple `(Problème, Pr
 
 Les jugements du scénario 30b et les actes signés du scénario 30a peuvent continuer à être produits hors ligne. Leur intégration à une décision effective utilise une vue certifiée. Les jugements n’exigent pas de certificat individuel : ils sont inclus dans la vue de sélection du couple `(Problème, Proposition d'Action)` auquel ils se rapportent, sans être réutilisés pour un autre Problème. Les allocations et retraits de jetons exigent en revanche la certification de leur historique avant de modifier les compteurs effectifs.
 
+Pour une nouvelle allocation, la vue certifiée conserve l'empreinte de la charte dont le plafond s'applique. Une réduction ultérieure n'invalide pas les allocations antérieures et ne crée aucun retrait automatique : elles restent effectives et conservent leur poids selon la population du calcul jusqu'à leur retrait délibéré selon le scénario 30a ou leur restitution selon le scénario 31a. Toute allocation postérieure utilise le plafond de sa propre vue certifiée. Les anciens dossiers restent rejouables avec l'ancienne charte et l'ancienne liste de membres selon le §2.5 de [[rKA Dossiers de calcul et seuils entiers]].
+
 **Règle des allocations concurrentes :** certifier la sélection du scénario 31a ne résout pas, à lui seul, deux allocations concurrentes du même jeton décrites au §4.9 de l’audit 01. Les actes incompatibles présents dans une même vue sont marqués **en conflit et indisponibles pour le comptage**, sans que le certificat choisisse un gagnant. Une résolution signée par le propriétaire, référencant les actes concurrents, doit être incluse dans une nouvelle vue certifiée avant toute nouvelle allocation effective du jeton. Les formats canoniques, l’invalidation des résolutions concurrentes avant certification et le maintien d’une résolution certifiée face aux actes tardifs sont définis dans [[rKA Dossiers de calcul et seuils entiers]].
 
 L’extension aux scrutins de charte, aux votes de groupe, aux admissions, exclusions, publications et clôtures n’est pas implicite. Chaque scénario concerné doit déclarer si son résultat est seulement provisoire ou s’il exige un certificat avant effet.
@@ -273,6 +275,7 @@ Le document [[rKA Dossiers de calcul et seuils entiers]] porte les valeurs séri
 - **Époques** : certificat périmé, deux certificats pour une époque, changement de registre pendant une décision et tentative d’écraser une époque supérieure par une ancienne sont refusés pour les nouveaux effets.
 - **Équivocation** : deux signatures de la même copie pour deux vues d’une même époque produisent une preuve conservée et une alerte.
 - **Actes tardifs et rejeu** : un acte tardif alimente la vue suivante ; le rejeu d’un certificat ne produit ni double restitution, ni double inscription, ni double notification effective.
+- **Réduction du plafond de jetons** : après un passage de sept à cinq, les sept allocations antérieures restent valides sans retrait automatique et, pour les titulaires compris dans la population du calcul, comptées ; une nouvelle allocation est refusée tant que le total du titulaire est supérieur ou égal à cinq, puis acceptée si le total résultant ne dépasse pas cinq après retraits ou restitutions. L'ancien dossier reste rejoué avec son ancienne charte et son ancienne liste de membres.
 - **Absence de certificat** : un dossier local bien formé et correctement calculé ne suffit à aucun effet effectif.
 
 ## 9. Documents et scénarios liés
@@ -281,7 +284,7 @@ Le document [[rKA Dossiers de calcul et seuils entiers]] porte les valeurs séri
 - [[rKA Glossaire métier]] : définitions partagées et distinction entre quorum technique et majorités démocratiques.
 - [[rKA Jugement majoritaire : algorithme et vecteurs de test]] : calculs majoritaires inchangés, avec certificat externe lorsque le scénario l’exige.
 - Scénarios 31a et 31b : application initiale à la sélection, à la mise en œuvre et à la désélection.
-- Scénario 30a : certification des historiques de jetons, actes tardifs et limite des allocations concurrentes ; scénario 30b : jugements provisoires sans certificat individuel, rattachés à leur couple `(Problème, Proposition d'Action)` et intégrés à une vue de sélection certifiée de ce couple.
+- Scénario 30a : certification des historiques de jetons, actes tardifs, limite des allocations concurrentes et maintien transitoire après réduction de charte ; scénario 30b : jugements provisoires sans certificat individuel, rattachés à leur couple `(Problème, Proposition d'Action)` et intégrés à une vue de sélection certifiée de ce couple.
 - Scénarios 01a, 01b, 02, 03a, 03b, 03c, 04a, 04b, 38a, 38b, 40 et 52 : initialisation et cycle de vie des domaines, registres et copies.
 - Scénarios 32, 33, 51 et 25 : échange hors ligne, refus des transitions illégales, vérification par un tiers et notifications.
 
