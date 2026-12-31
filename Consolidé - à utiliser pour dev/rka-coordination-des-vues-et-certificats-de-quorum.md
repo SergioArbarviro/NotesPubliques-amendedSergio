@@ -23,7 +23,7 @@ schema_version: 1
 uid: 01MB4JT9EESHA9TEGWYM3BHYDS
 date_creation: 2026-12-30
 langue: fr
-date_modification: 2026-12-31
+date_modification: 2027-01-01
 metadata_verifiees: false
 ---
 
@@ -83,7 +83,7 @@ Une attestation référence donc à la fois `version_registre`, qui détermine l
 
 ### Vue, attestation et certificat
 
-Une **vue de coordination** est l’ensemble exact et immuable des entrées d’une décision : version du registre, époque, charte, listes, actes, jugements, jetons, références temporelles éventuelles et identifiant de l’objet de décision. Pour une modification du registre, elle contient aussi le registre cible candidat. Elle est sérialisée canoniquement et identifiée par `empreinte_vue` selon [[rKA Dossiers de calcul et seuils entiers]].
+Une **vue de coordination** est l’ensemble exact et immuable des entrées d’une décision : version du registre, époque, charte, listes, actes, jugements, jetons, références temporelles éventuelles et identifiant de l’objet de décision. Pour une modification du registre, elle contient aussi le registre cible candidat. Elle est sérialisée canoniquement et identifiée par `empreinte_vue` selon [[rKA Dossiers de calcul et seuils entiers]]. Lorsque la décision concerne une sélection ou une Équipe, l’identifiant de l’objet de décision contient ceux du Problème et de la Proposition d'Action : les vues, attestations et certificats de couples `(Problème, Proposition d'Action)` différents ne sont pas interchangeables.
 
 Une **attestation de vue** est signée par une copie éligible. Elle lie au minimum l’identifiant du domaine, l’époque, la version et l’empreinte du registre source, l’empreinte de la vue et l’identifiant de la copie. Elle atteste les entrées communes, pas un vote pour une proposition A ou B.
 
@@ -93,7 +93,7 @@ Un **certificat de quorum** réunit des attestations valides et distinctes pour 
 
 Un **résultat provisoire** est un calcul local ou un dossier candidat qui ne possède pas encore de certificat valide. Il peut être échangé, rejoué et affiché avec cette qualification.
 
-Un **effet effectif** est une transition qui modifie l’état retenu par le domaine ou engage ses acteurs : sélection courante, désélection, restitution, constitution d’une équipe ou notification présentée comme confirmée. Il exige un certificat valide et reste idempotent.
+Un **effet effectif** est une transition qui modifie l’état retenu par le domaine ou engage ses acteurs : sélection courante ou désélection du couple `(Problème, Proposition d'Action)`, restitution des jetons de ce Problème, constitution de l’Équipe de ce couple ou notification présentée comme confirmée. Il exige un certificat valide et reste idempotent, sans modifier le statut d’un autre couple.
 
 ## 2. Hypothèse de sécurité byzantine
 
@@ -210,7 +210,7 @@ Si deux certificats concurrents pour une même époque sont néanmoins présent�
 
 ### Remplacement d’une décision
 
-Une sélection reste révisable si le scénario applicable le permet. Tout remplacement utilise une vue nouvelle, une époque strictement supérieure et un nouveau certificat. Pour un même objet de décision, l’état courant retenu est celui du certificat valide d’époque la plus élevée.
+Une sélection reste révisable si le scénario applicable le permet. Tout remplacement utilise une vue nouvelle, une époque strictement supérieure et un nouveau certificat. Pour un même objet de décision, l’état courant retenu est celui du certificat valide d’époque la plus élevée. Cette précédence générale ne rouvre pas un conflit de jeton déjà clos par une résolution certifiée, selon la règle spécifique de [[rKA Dossiers de calcul et seuils entiers]].
 
 Un ancien certificat reste vérifiable comme preuve historique, mais ne peut pas écraser un état plus récent ni déclencher à nouveau des effets déjà produits.
 
@@ -218,7 +218,7 @@ Un ancien certificat reste vérifiable comme preuve historique, mais ne peut pas
 
 Le rejeu du même certificat est une opération sans effet. Les restitutions, notifications et inscriptions référencent les identifiants des effets déjà appliqués.
 
-Un acte reçu après la construction d’une vue ne modifie ni son empreinte ni son dossier. Il reste en attente pour une vue ultérieure. Un certificat ne peut pas être réutilisé pour un autre domaine, une autre époque, une autre décision ou un autre résultat.
+Un acte reçu après la construction d’une vue ne modifie ni son empreinte ni son dossier. Il reste en attente pour une vue ultérieure. Un certificat ne peut pas être réutilisé pour un autre domaine, une autre époque, une autre décision ou un autre résultat. Pour un conflit de jeton déjà clos par une résolution certifiée, le §2.4 de [[rKA Dossiers de calcul et seuils entiers]] fait exception : un acte concurrent tardif du parent résolu est conservé pour audit mais reste sans effet.
 
 ## 6. Périmètre initial et limites
 
@@ -227,14 +227,16 @@ Le périmètre initial couvre les scénarios 31a et 31b, ainsi que les transitio
 - constitution du dossier candidat de sélection ;
 - certification avant enregistrement de la sélection effective ;
 - restitution des jetons et information confirmée des membres ;
-- certification de la constitution effective de l’Équipe de mise en œuvre après acceptations signées ;
+- certification de la constitution effective de l’Équipe de mise en œuvre du couple `(Problème, Proposition d'Action)` après acceptations signées pour ce couple ;
 - certification de la désélection et de ses notifications ;
 - remplacement d’une sélection par une époque supérieure ;
 - certification des allocations et retraits de jetons sur leur historique, avant qu’ils ne deviennent effectifs.
 
-Les jugements du scénario 30b et les actes signés du scénario 30a peuvent continuer à être produits hors ligne. Leur intégration à une décision effective utilise une vue certifiée. Les jugements n’exigent pas de certificat individuel : ils sont inclus dans la vue de sélection. Les allocations et retraits de jetons exigent en revanche la certification de leur historique avant de modifier les compteurs effectifs.
+La coordination certifie des décisions propres à chaque couple `(Problème, Proposition d'Action)`. Elle ne contrôle ni la mise en œuvre, qui est hors du périmètre de reteKuneAgi, ni les intersections entre les Équipes de couples différents : intersection vide, partielle, inclusion dans un sens ou l'autre et identité sont toutes possibles.
 
-**Règle des allocations concurrentes :** certifier la sélection du scénario 31a ne résout pas, à lui seul, deux allocations concurrentes du même jeton décrites au §4.9 de l’audit 01. Les actes incompatibles présents dans une même vue sont marqués **en conflit et indisponibles pour le comptage**, sans que le certificat choisisse un gagnant. Une résolution signée par le propriétaire, référencant les actes concurrents, doit être incluse dans une nouvelle vue certifiée avant toute nouvelle allocation effective du jeton.
+Les jugements du scénario 30b et les actes signés du scénario 30a peuvent continuer à être produits hors ligne. Leur intégration à une décision effective utilise une vue certifiée. Les jugements n’exigent pas de certificat individuel : ils sont inclus dans la vue de sélection du couple `(Problème, Proposition d'Action)` auquel ils se rapportent, sans être réutilisés pour un autre Problème. Les allocations et retraits de jetons exigent en revanche la certification de leur historique avant de modifier les compteurs effectifs.
+
+**Règle des allocations concurrentes :** certifier la sélection du scénario 31a ne résout pas, à lui seul, deux allocations concurrentes du même jeton décrites au §4.9 de l’audit 01. Les actes incompatibles présents dans une même vue sont marqués **en conflit et indisponibles pour le comptage**, sans que le certificat choisisse un gagnant. Une résolution signée par le propriétaire, référencant les actes concurrents, doit être incluse dans une nouvelle vue certifiée avant toute nouvelle allocation effective du jeton. Les formats canoniques, l’invalidation des résolutions concurrentes avant certification et le maintien d’une résolution certifiée face aux actes tardifs sont définis dans [[rKA Dossiers de calcul et seuils entiers]].
 
 L’extension aux scrutins de charte, aux votes de groupe, aux admissions, exclusions, publications et clôtures n’est pas implicite. Chaque scénario concerné doit déclarer si son résultat est seulement provisoire ou s’il exige un certificat avant effet.
 
@@ -279,7 +281,7 @@ Le document [[rKA Dossiers de calcul et seuils entiers]] porte les valeurs séri
 - [[rKA Glossaire métier]] : définitions partagées et distinction entre quorum technique et majorités démocratiques.
 - [[rKA Jugement majoritaire : algorithme et vecteurs de test]] : calculs majoritaires inchangés, avec certificat externe lorsque le scénario l’exige.
 - Scénarios 31a et 31b : application initiale à la sélection, à la mise en œuvre et à la désélection.
-- Scénario 30a : certification des historiques de jetons, actes tardifs et limite des allocations concurrentes ; scénario 30b : jugements provisoires sans certificat individuel, intégrés à une vue de sélection certifiée.
+- Scénario 30a : certification des historiques de jetons, actes tardifs et limite des allocations concurrentes ; scénario 30b : jugements provisoires sans certificat individuel, rattachés à leur couple `(Problème, Proposition d'Action)` et intégrés à une vue de sélection certifiée de ce couple.
 - Scénarios 01a, 01b, 02, 03a, 03b, 03c, 04a, 04b, 38a, 38b, 40 et 52 : initialisation et cycle de vie des domaines, registres et copies.
 - Scénarios 32, 33, 51 et 25 : échange hors ligne, refus des transitions illégales, vérification par un tiers et notifications.
 

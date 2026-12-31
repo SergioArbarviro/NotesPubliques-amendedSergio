@@ -23,7 +23,7 @@ schema_version: 1
 uid: "01M7AK890X92K64Q31SK54M489"
 date_creation: "2026-11-13"
 langue: "fr"
-date_modification: "2026-12-31"
+date_modification: "2027-01-01"
 metadata_verifiees: false
 ---
 
@@ -42,7 +42,7 @@ metadata_verifiees: false
      - dans le cas de l’activation de l’Annuaire Distribué, la liste des pseudonymes de ses N membres “aval” et des pseudonymes de ses N membres “amont”, chacun de ces membres étant numéroté de 1 à N (avec N = le nombre de membres “amont”, et donc aussi de membres “aval”, pour chaque membre dans l’Annuaire Distribué, défini dans la charte)
   5. la liste des groupes de travail, créés, actifs et clos,
   6. pour chaque membre, la liste des messages privés qui lui sont destinés,
-  7. la liste des Propositions d’Action sélectionnées, avec leur Problème correspondant
+  7. la liste des couples `(Problème, Proposition d’Action)` sélectionnés, chaque couple ayant son propre statut
   8. la liste des liens vers les dépôts des communautés auxquelles elle ouvre ses contenus en lecture.
 - **Charte** : Le texte et les règles de la communauté, décrite ci-dessous. Elle se modifie par un vote :
   - les principes de base gouvernant les contenus acceptables: périmètre fonctionnel, institutionnel, géographique, etc… orientations politiques ou philosophiques des actions que la communauté se propose d’engager,
@@ -82,13 +82,13 @@ metadata_verifiees: false
 |                                                                                                                                         | 5. Passable                                                                                                                                     | \
 |                                                                                                                                         | 6. Insuffisant                                                                                                                                  | \
 |                                                                                                                                         | 7. À rejeter                                                                                                                                    |
-| Valeurs numériques de trois conditions cumulatives pour qu’une Proposition d’Action soit sélectionnée                                   | 1. Nombre de Jetons de Priorité reçus par le Problème, supérieur ou égal à la fraction inclusive `1/5` de `M`                                  | \
-|                                                                                                                                         | 2. Mention majoritaire de la Proposition d’Action, calculée par médiane inférieure sur le profil adapté par R, supérieure ou égale à: “Bien”                                                                 | \
-|                                                                                                                                         | 3. Nombre de jugements réels reçus par la Proposition d’Action, supérieur ou égal à la fraction inclusive `1/5` de `M`                       | \
-|                                                                                                                                         | Dans les conditions 1 et 3, `M` est le nombre de membres susceptibles de voter, hors membres suspendus. Les mentions synthétiques de R sont exclues du quorum. Voir le scénario 31a. |
+| Valeurs numériques de trois conditions cumulatives pour qu’un couple `(Problème, Proposition d’Action)` soit sélectionné             | 1. Nombre de Jetons de Priorité reçus par le Problème, supérieur ou égal à la fraction inclusive `1/5` de `M`                                  | \
+|                                                                                                                                         | 2. Mention majoritaire de la Proposition d’Action pour ce Problème, calculée par médiane inférieure sur le profil adapté par R, supérieure ou égale à: “Bien”                                               | \
+|                                                                                                                                         | 3. Nombre de jugements réels reçus pour ce couple `(Problème, Proposition d’Action)`, supérieur ou égal à la fraction inclusive `1/5` de `M`                                      | \
+|                                                                                                                                         | Dans les conditions 1 et 3, `M` est le nombre de membres susceptibles de voter, hors membres suspendus. Les mentions synthétiques de R sont exclues du quorum. Les jugements recueillis pour P ne servent pas à Q. Voir le scénario 31a. |
 | Durée maximale d’inactivité d'un participant avant éviction de son groupe de travail                                                    | 30 jours                                                                                                                                        |
 | Durée maximale d’inactivité d’un groupe de travail avant clôture                                                                        | 45 jours                                                                                                                                        |
-| Durée au terme de laquelle l’Équipe de mise en œuvre d’une Proposition d’Action doit être constituée                                    | 7 jours                                                                                                                                         |
+| Durée au terme de laquelle l’Équipe de mise en œuvre d’un couple `(Problème, Proposition d’Action)` doit être constituée               | 7 jours                                                                                                                                         |
 | Durée de demi-vie de la note de Comportement Coopératif (= durée au terme de laquelle cette  note est divisée par 2)                    | 180 jours                                                                                                                                       |
 | Avertissement avant une échéance                                                                                                        | À fixer                                                                                                                                         |
 | Quarantaine après un départ                                                                                                             | 180 jours                                                                                                                                       |
@@ -133,7 +133,8 @@ metadata_verifiees: false
 - **Synchronisation** : L'échange des nouveautés entre l'appareil d'un membre et un dépôt partagé. Rien n'arrive ni ne part en dehors d'elle.
 - **En-tête (frontmatter)** : Le bloc de propriétés placé en tête de chaque fichier. Il porte le type du contenu, son identifiant, son état, ses liens et sa signature.
 - **Problème** : Le texte qu'un groupe de travail co-écrit et décrivant une situation dans le monde jugée négativement, et qui demande donc à être transformée. Le Problème est divisé en sections.
-- **Proposition d’Action** : Le texte qu'un groupe de travail co-écrit, et décrivant des actions susceptibles de résoudre ou d'atténuer le Problème auquel la Proposition d’Action est reliée, et donc d'atteindre un état du monde jugé meilleur. La Proposition d’Action est divisée en sections.
+- **Proposition d’Action** : Le texte qu'un groupe de travail co-écrit, et décrivant des actions susceptibles de résoudre ou d'atténuer les Problèmes auxquels la Proposition d’Action est reliée, et donc d'atteindre un état du monde jugé meilleur. La Proposition d’Action est divisée en sections. Son statut de sélection et les jugements la concernant sont propres à chaque couple `(Problème, Proposition d’Action)` : elle peut être sélectionnée pour P, pour Q, pour les deux ou pour aucun, et les jugements recueillis pour P ne servent pas à Q.
+- **Équipe de mise en œuvre** : Équipe définie indépendamment pour chaque couple `(Problème, Proposition d’Action)`. Si la même Proposition est sélectionnée pour P et Q, les deux Équipes peuvent avoir une intersection vide, partielle, une inclusion dans un sens ou l'autre, ou être identiques. La mise en œuvre et ces intersections sont hors du périmètre de reteKuneAgi et ne sont pas contrôlées par lui.
 - **Section** : Un morceau du texte d'un Problème ou d’une Proposition d’Action, dans son propre fichier. Un amendement vise une ou plusieurs sections.
 - **Groupe de travail** : Les participants qui co-écrivent un Problème ou une Proposition d’Action : douze au plus par défaut. Un groupe, une proposition, un dépôt.
 - **Participant** : Membre inscrit dans un groupe de travail. Un membre participe à cinq groupes au plus par défaut.

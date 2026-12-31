@@ -17,12 +17,12 @@ themes:
 - cryptographie
 - democratie
 - kuneagi
-resume: 'Spécification commune des listes de calcul, des vues figées, des dossiers de décision, des seuils entiers, des registres de copies, attestations et certificats de quorum, avec comparaisons en nombres entiers, empreintes reproductibles et unicité des `membre_id` dans les registres v2.'
+resume: 'Spécification commune des listes de calcul, des vues figées, des dossiers de décision, des seuils entiers, des registres de copies, attestations et certificats de quorum, avec comparaisons en nombres entiers, empreintes reproductibles, unicité des `membre_id` dans les registres v2, historiques canoniques de jetons et résolutions signées de leurs conflits.'
 schema_version: 1
 uid: 01MAZHHG00XTM2YK05SV1W95F6
 date_creation: 2026-12-29
 langue: fr
-date_modification: 2026-12-31
+date_modification: 2027-01-01
 metadata_verifiees: false
 ---
 
@@ -50,13 +50,126 @@ Les notations sont propres à chaque calcul. `M` et `X` désignent une assiette 
 
 Une liste de calcul ne contient que les champs nécessaires au calcul et à la vérification des droits. Elle ne copie ni données d'identité en clair, ni clés privées, ni messages privés.
 
-## 2. Identifiants stables et actes courants
+## 2. Identifiants stables, actes courants et historiques de jetons
 
 Chaque membre, participant, scrutin, action, jeton, bulletin, engagement, révélation et jugement possède un identifiant stable. Une liste canonique est triée par cet identifiant.
 
-Une vue d'actes contient au plus un acte courant par couple `(membre, objet)`. Un acte de remplacement porte l'identifiant de l'acte remplacé. Les actes concurrents incompatibles ne sont pas départagés par leur date locale, par leur ordre d'arrivée ou par un certificat de quorum : ils sont marqués **en conflit et indisponibles pour le comptage** tant qu'une résolution signée par le propriétaire, référencant les actes concurrents, n'a pas été incluse dans une nouvelle vue certifiée.
+Une vue d'actes contient au plus un acte courant par couple `(membre, objet)`. Pour les jugements des scénarios 30b et 31a, l'objet est le couple `(Problème, Proposition d'Action)` : le triplet `(membre, Problème, Proposition d'Action)` identifie donc l'acte courant, et un jugement porté pour P n'alimente jamais le calcul pour Q. Un acte de remplacement porte l'identifiant de l'acte remplacé. Les actes concurrents incompatibles ne sont pas départagés par leur date locale, par leur ordre d'arrivée ou par un certificat de quorum : ils sont marqués **en conflit et indisponibles pour le comptage** tant qu'une résolution signée par le propriétaire, référencant les actes concurrents, n'a pas été incluse dans une nouvelle vue certifiée.
 
 L'empreinte d'une vue d'actes est calculée sur la liste canonique des couples `(identifiant de l'acte, empreinte de l'acte)`, triée par identifiant. Elle ne dépend pas du commit Git, du miroir ou de l'ordre de synchronisation.
+
+### 2.1 Format canonique de l'historique d'un jeton
+
+Chaque jeton possède, dans chaque domaine, un historique à ajout seul identifié par le couple `(domaine_id, jeton_id)`. Les événements ne sont jamais réécrits ni supprimés. Un historique canonique `rKA-historique-jeton-v1` contient exactement les champs `format`, `domaine_id`, `jeton_id`, `evenements` et `empreinte_historique`.
+
+La liste `evenements` contient les objets signés complets, triés par `evenement_id`. Cet ordre de sérialisation ne donne pas un ordre métier : les liens `empreinte_precedente` définissent le graphe de l'historique et permettent de détecter ses branches. L'`empreinte_historique` est le SHA-256 de l'objet canonique sans le champ `empreinte_historique`.
+
+Chaque événement utilise le format `rKA-evenement-jeton-v1` et contient exactement les champs suivants :
+
+- `format`, `domaine_id`, `jeton_id` et `evenement_id`, identifiant unique et durable de l'événement dans cet historique ;
+- `type`, qui vaut `initialisation`, `allocation`, `retrait`, `restitution` ou `resolution_conflit` ;
+- `numero`, entier strictement positif, et `empreinte_precedente`, qui référence l'événement parent complet ;
+- `auteur_id` et `signature`, la signature portant sur l'objet canonique sans le champ `signature` ;
+- `etat_nouveau`, objet contenant exactement `statut`, `probleme_id` et `proprietaire_id` ;
+- `actes_remplaces`, liste des références `(evenement_id, empreinte_evenement)` des actes que cette transition termine, triée par `evenement_id` ;
+- `resolution`, nul hors du type `resolution_conflit`, et contenant sinon l'objet défini au §2.3.
+
+L'événement initial porte `empreinte_precedente: null` et `numero: 1`. Un historique valide contient exactement un événement initial. Tout autre événement référence un parent présent dans le même historique et porte `numero: numero_parent + 1`. Une référence absente laisse l'événement en attente provisoire. Le statut vaut `disponible` ou `alloue` : `probleme_id` est nul si et seulement si le statut est `disponible`. Le conflit est un état dérivé par le Vérificateur, pas un statut déclaré par le propriétaire.
+
+L'`empreinte_evenement` est le SHA-256 de l'événement canonique complet, signature incluse. L'`empreinte_precedente` référence cette empreinte complète, afin que toute modification de l'événement parent, de sa signature ou de son état soit détectée. Une allocation référence ainsi l'état exact qu'elle prétend faire évoluer. Les références de certificat et les effets de restitution sont portés par le dossier ou la vue qui les contient, pas par un champ de l'événement certifié, afin d'éviter une référence circulaire.
+
+Les identifiants, empreintes et signatures des deux exemples sont fictifs et illustrent uniquement leur structure. Les exemples sont indentés pour lisibilité. Les octets signés et hachés en production sont ceux de la sérialisation canonique définie au §3.
+
+Exemple d'événement d'allocation :
+
+```json
+{
+  "actes_remplaces": [],
+  "auteur_id": "membre-a",
+  "domaine_id": "communaute:exemple",
+  "empreinte_precedente": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "etat_nouveau": {
+    "probleme_id": "probleme:velos",
+    "proprietaire_id": "membre-a",
+    "statut": "alloue"
+  },
+  "evenement_id": "evt:allocation-a",
+  "format": "rKA-evenement-jeton-v1",
+  "jeton_id": "jeton:membre-a:1",
+  "numero": 2,
+  "resolution": null,
+  "signature": "signature de membre-a",
+  "type": "allocation"
+}
+```
+
+### 2.2 Branches, dépendances et rejeu
+
+Deux événements distincts ayant le même `jeton_id` et la même `empreinte_precedente` sont des enfants concurrents de ce parent. S'ils ne peuvent pas être appliqués tous les deux sans violer les invariants du jeton, ils sont **en conflit et indisponibles pour le comptage**. Ni leur date locale, ni leur ordre d'arrivée, ni un certificat ne désignent un gagnant. Un événement `resolution_conflit` n'est pas compté comme une allocation concurrente supplémentaire : il est examiné selon les §2.3 et §2.4 par référence à l'ensemble des actes qu'il prétend résoudre.
+
+Le rejeu exact d'un événement, avec le même `evenement_id` et la même `empreinte_evenement`, est dédupliqué et sans effet. Le même `evenement_id` porté par deux empreintes différentes est refusé et signalé. Tant qu'une branche concurrente n'a pas été résolue selon les règles ci-dessous, aucun état courant effectif n'est dérivé de ces branches.
+
+### 2.3 Format et sémantique de la résolution signée
+
+Une résolution est un événement `rKA-evenement-jeton-v1` de type `resolution_conflit`. Son `empreinte_precedente` est celle du parent commun des actes concurrents et son `numero` suit immédiatement celui de ce parent. Sa liste `actes_remplaces` est vide : les actes résolus sont référencés dans l'objet `resolution`, qui contient exactement :
+
+- `format`, valant `rKA-resolution-conflit-jeton-v1` ;
+- `resolution_id`, identifiant stable de la résolution ;
+- `actes_concurrents`, liste d'au moins deux références complètes `(evenement_id, empreinte_evenement)`, triée par `evenement_id` ;
+- `empreinte_conflit`, calculée sur l'objet canonique `rKA-conflit-jeton-v1` contenant `domaine_id`, `jeton_id`, `empreinte_parent` et cette liste `actes_concurrents`.
+
+Les clés de l'objet de conflit sont `actes_concurrents`, `domaine_id`, `empreinte_parent`, `format` et `jeton_id`. Toutes les références doivent être présentes dans la vue candidate et correspondre exactement aux actes incompatibles que la résolution prétend régler.
+
+Exemple de résolution qui remet le jeton disponible :
+
+```json
+{
+  "actes_remplaces": [],
+  "auteur_id": "membre-a",
+  "domaine_id": "communaute:exemple",
+  "empreinte_precedente": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "etat_nouveau": {
+    "probleme_id": null,
+    "proprietaire_id": "membre-a",
+    "statut": "disponible"
+  },
+  "evenement_id": "evt:resolution-r",
+  "format": "rKA-evenement-jeton-v1",
+  "jeton_id": "jeton:membre-a:1",
+  "numero": 2,
+  "resolution": {
+    "actes_concurrents": [
+      {
+        "empreinte_evenement": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evenement_id": "evt:allocation-b"
+      },
+      {
+        "empreinte_evenement": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "evenement_id": "evt:allocation-c"
+      }
+    ],
+    "empreinte_conflit": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "format": "rKA-resolution-conflit-jeton-v1",
+    "resolution_id": "resolution:r"
+  },
+  "signature": "signature de membre-a",
+  "type": "resolution_conflit"
+}
+```
+
+Le signataire doit être le propriétaire courant du jeton, avec `auteur_id` égal à `etat_nouveau.proprietaire_id`, et la signature doit être valide pour la clef de ce membre dans la vue examinée. L'`etat_nouveau` peut seulement reprendre l'état de l'un des actes référencés ou remettre le jeton `disponible`. La résolution ne peut pas introduire une allocation vers un autre Problème, changer de propriétaire ou violer les plafonds du scénario 30a. Une allocation nouvelle devra former un événement ultérieur.
+
+La résolution reste provisoire jusqu'à son inclusion, avec l'historique et le résultat recalculé, dans une vue certifiée selon `3X > 2C`. Le certificat atteste cette résolution et sa vue ; il ne choisit pas lui-même un gagnant.
+
+### 2.4 Résolutions concurrentes et résolution certifiée
+
+Deux résolutions sont distinctes si leur `evenement_id` ou leur `empreinte_evenement` diffère. Le rejeu exact de la même résolution n'est pas une résolution concurrente.
+
+Tant qu'aucune résolution n'a été certifiée pour un même `empreinte_conflit`, deux résolutions distinctes signées par le même `proprietaire_id` pour ce conflit sont **concurrentes et toutes invalides**. Aucune date, aucun ordre d'arrivée et aucune époque ne permettent de déterminer laquelle exprimait l'intention du propriétaire. Une copie qui connaît plusieurs telles résolutions refuse de les attester comme valides et le jeton demeure en conflit et indisponible pour le comptage.
+
+Une résolution certifiée clôt en revanche la transition à partir de son `empreinte_precedente` pour ce jeton. Une copie, un acte, une attestation ou une résolution reçue ensuite ne modifie ni la vue certifiée, ni le certificat, ni l'état retenu : le conflit n'est pas rouvert et la résolution certifiée demeure. Tout autre enfant tardif de ce parent est conservé pour audit mais reste sans effet. Les opérations ultérieures doivent descendre de l'événement de résolution certifié et utiliser une nouvelle vue et une époque supérieure lorsqu'une certification est requise.
+
+Cette finalité est propre au conflit résolu et déroge à la précédence générale par époque pour ce même parent. Si deux certificats concurrents sont néanmoins présentés, les applications appliquent la règle d'alerte de [[rKA Coordination des vues et certificats de quorum]] sans choisir arbitrairement l'un des deux.
 
 ## 3. Sérialisation canonique et empreintes
 
@@ -153,7 +266,7 @@ Le dossier de calcul reprend toute la vue, puis ajoute :
 - le résultat global et les identifiants des effets à produire ;
 - `empreinte_dossier`, calculée sur la sérialisation JSON canonique du dossier après ajout de ces résultats, sans le champ `empreinte_dossier` lui-même.
 
-Pour un Jugement Majoritaire, le dossier référence par UID et par empreinte la version de [[rKA Jugement majoritaire : algorithme et vecteurs de test]] utilisée, ainsi que les vecteurs de test applicables. Il contient les profils réels et adaptés, les mentions majoritaires, les valeurs majoritaires, le classement et, lorsqu'un tirage départage une égalité, la graine, son périmètre, sa source et les empreintes du tirage.
+Pour un Jugement Majoritaire, le dossier référence par UID et par empreinte la version de [[rKA Jugement majoritaire : algorithme et vecteurs de test]] utilisée, ainsi que les vecteurs de test applicables. Il contient les profils réels et adaptés, les mentions majoritaires, les valeurs majoritaires, le classement et, lorsqu'un tirage départage une égalité, la graine, son périmètre, sa source et les empreintes du tirage. Pour le scénario 31a, il référence aussi l'identifiant du Problème et celui du couple `(Problème, Proposition d'Action)` examiné, afin qu'aucun profil ni résultat ne soit réutilisé pour un autre Problème.
 
 ### Formats des objets de coordination
 
@@ -286,7 +399,7 @@ Pour une décision ordinaire, les versions et empreintes des registres source et
 
 ### Profils réels et profils adaptés par la règle R
 
-Lorsqu'un scénario déclare appliquer la règle R, le dossier contient pour chaque candidat son profil réel, son nombre de jugements réels, son profil adapté et son nombre de mentions synthétiques ajoutées. La référence `N` est le plus grand nombre de jugements réels reçus par un candidat en concurrence dans la même vue. Pour un candidat ayant reçu `j` jugements réels, R ajoute `N - j` mentions synthétiques « À rejeter ». Son profil adapté contient ainsi `N` mentions.
+Lorsqu'un scénario déclare appliquer la règle R, le dossier contient pour chaque candidat son profil réel, son nombre de jugements réels, son profil adapté et son nombre de mentions synthétiques ajoutées. La référence `N` est le plus grand nombre de jugements réels reçus par un candidat en concurrence dans la même vue. Dans le scénario 31a, les candidats en concurrence sont les Propositions d'Action répondant au même Problème : les jugements réels, `j` et `N` sont calculés uniquement pour ce Problème et chaque couple `(membre, Problème, Proposition d'Action)`. Un jugement recueilli pour P est exclu du calcul pour Q, même lorsqu'il porte sur la même Proposition et le même membre. Pour un candidat ayant reçu `j` jugements réels pour le Problème examiné, R ajoute `N - j` mentions synthétiques « À rejeter ». Son profil adapté contient ainsi `N` mentions.
 
 Ces ajouts servent au classement majoritaire et, lorsque le scénario le déclare, au calcul de la mention majoritaire utilisée pour un seuil. Ils ne deviennent jamais des jugements réels et ne comptent pas dans un quorum de jugements réels. Le dossier distingue les mentions réelles des mentions synthétiques et déclare si un seuil de mention porte sur le profil réel ou sur le profil adapté. Si `N` vaut zéro, tous les profils sont vides et aucun classement ne peut désigner un gagnant ; le scénario applicable définit l'issue de ce cas.
 
@@ -295,6 +408,8 @@ Ces ajouts servent au classement majoritaire et, lorsque le scénario le déclar
 Une vue et son dossier sont immuables. Un acte reçu après la constitution de la vue ne modifie ni `M`, ni `X`, ni le résultat. Il reste en attente pour une vue ultérieure.
 
 Pour une vue de coordination, un acte tardif ou une nouvelle tentative impose une `epoque` supérieure. Cette nouvelle époque ne change pas `version_registre` si les copies, leurs associations à un membre, leurs clefs et leurs statuts sont inchangés. Une modification du registre suit au contraire une transition certifiée et incrémente `version_registre`. Les attestations et certificats antérieurs conservent les deux identifiants qu’ils référencent.
+
+Pour un historique de jeton, le §2.4 fait exception à ces règles générales : un acte concurrent tardif du parent déjà résolu par une résolution certifiée est conservé pour audit mais reste sans effet. Il ne peut pas être intégré à une vue ultérieure pour rouvrir ce conflit. Les opérations ultérieures descendent de la résolution certifiée.
 
 Une admission ou une démission produit une nouvelle version canonique de la liste des membres et déclenche automatiquement la transition d’ajout ou de retrait de l’unique copie du membre. Une suspension ou un rétablissement des droits produit une nouvelle liste électorale dérivée, mais ne modifie pas le registre des copies. Une entrée ou une sortie de groupe produit une nouvelle version de la liste concernée, sans créer de registre de groupe implicite. Les nouveaux scrutins et les calculs qui reconstruisent leur vue à chaque évaluation utilisent ces versions. Les dossiers antérieurs conservent les empreintes des versions qu'ils ont effectivement utilisées. Un scrutin qui fige son corps électoral à l'ouverture conserve en revanche son dénominateur `M`.
 
@@ -309,7 +424,7 @@ Le Vérificateur et tout tiers qui rejoue un calcul doivent :
 3. recalculer la population `M` lorsqu'elle est déclarée et la mesure `X` depuis la vue ;
 4. pour un seuil proportionnel, vérifier que la fraction est réduite et que le dénominateur est strictement positif ; pour un seuil absolu, vérifier que `minimum_absolu` est un entier strictement positif ;
 5. rejouer la comparaison en nombres entiers ;
-6. pour un Jugement Majoritaire, recalculer les profils réels et adaptés par R, les mentions majoritaires, les valeurs et le classement majoritaires, les seuils de mention sur le profil réel ou adapté déclaré ainsi que l'issue de l'égalité ou du tirage selon [[rKA Jugement majoritaire : algorithme et vecteurs de test]] et le scénario applicable ;
+6. pour un Jugement Majoritaire, vérifier que chaque jugement appartient au Problème et au couple examinés, puis recalculer les profils réels et adaptés par R, les mentions majoritaires, les valeurs et le classement majoritaires, les seuils de mention sur le profil réel ou adapté déclaré ainsi que l'issue de l'égalité ou du tirage selon [[rKA Jugement majoritaire : algorithme et vecteurs de test]] et le scénario applicable ;
 7. refuser tout acte absent de la vue, toute référence inconnue, tout doublon courant et tout résultat divergent.
 
 Lorsque le scénario exige un certificat de coordination, le vérificateur ajoute les contrôles suivants :
@@ -322,6 +437,8 @@ Lorsque le scénario exige un certificat de coordination, le vérificateur ajout
 13. recalculer le résultat depuis la vue et vérifier `empreinte_dossier` et `empreinte_resultat` ;
 14. pour une modification de registre, vérifier la version cible et le lien source-cible ; pour une décision ordinaire, vérifier l’identité des registres source et cible ;
 15. vérifier la précédence de l’époque avant de retenir l’état courant et appliquer les effets une seule fois en cas de rejeu.
+
+Pour un historique de jeton, le vérificateur recalcule aussi chaque `empreinte_evenement`, chaque lien parent, les numéros, l'`empreinte_historique` et l'`empreinte_conflit`. Il contrôle les références exactes, la signature du propriétaire, l'état nouveau autorisé, la déduplication des rejeux, la détection des branches et l'invalidation des résolutions concurrentes avant certification. Il vérifie enfin qu'une résolution certifiée demeure face aux actes tardifs et que toute opération ultérieure descend de cette résolution.
 
 Le dossier, les vues qu'il référence et, lorsqu’il existe, l’ensemble des objets de coordination sont exportés avec le résultat pour permettre cette vérification hors ligne.
 
@@ -341,5 +458,7 @@ Les vecteurs suivants contrôlent à la fois l’hypothèse de sécurité et le 
 | 10 | 3 | 7 | 6 | `5 + 5` |
 
 Les tests fonctionnels complémentaires portent sur les clefs, copies ou membres dupliqués, les signataires hors registre, les attestations pour une autre époque ou une autre vue, les deux signatures d’une même copie, le changement de registre pendant une décision, le certificat périmé, l’acte tardif et le rejeu sans double effet. Ils couvrent aussi le cycle `C → C + 1` après admission certifiée, `C + 1 → C` après départ certifié, le refus d’une seconde copie pour le même `membre_id`, la conservation de la copie et de `C` pendant une suspension des droits, ainsi que deux comptes légers d’une même personne avec recalcul de `C` et de `B`. Leur issue normative est définie dans [[rKA Coordination des vues et certificats de quorum]].
+
+Les vecteurs minimaux des historiques de jetons couvrent : un parent absent laissé en attente ; deux allocations issues du même parent marquées en conflit ; un rejeu exact dédupliqué ; un même identifiant avec deux empreintes refusé ; deux résolutions distinctes du même propriétaire pour un même conflit invalidées avant certification ; une résolution certifiée maintenue face à une copie, un acte ou une résolution tardive ; une opération ultérieure descendant de la résolution certifiée ; et deux certificats concurrents signalés sans gagnant arbitraire.
 
 Retour à l'analyse : [[rKA Analyse]].
