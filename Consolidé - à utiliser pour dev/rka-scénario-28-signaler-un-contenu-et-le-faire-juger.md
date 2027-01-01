@@ -18,12 +18,12 @@ themes:
 - git
 - workflow
 - kuneagi
-resume: 'Chloé signale un contenu insultant (message, Problème ou Proposition d''Action), si elle n''a pas épuisé le nombre maximal de signalements fixé par la charte sur une période glissante. Pas de modérateur attitré : un jury tiré au sort parmi les membres vote pour maintenir ou masquer. Masquer n''est pas effacer : le contenu reste dans l''historique. Le silence maintient le contenu publié, un masquage doit être motivé.'
+resume: 'Chloé signale un contenu insultant (message, Problème ou Proposition d''Action), si elle n''a pas épuisé le nombre maximal de signalements fixé par la charte sur une période glissante. Pas de modérateur attitré : un jury tiré au sort parmi les membres vote pour maintenir ou masquer. Masquer n''est pas effacer : le contenu reste dans l''historique. Le silence maintient le contenu publié, un masquage doit être motivé. Les avis acceptés ont des reçus signés et un journal en ajout seul, avec contrôle de complétude et correction déterministe des omissions prouvées sans convoquer automatiquement le jury.'
 schema_version: 1
 uid: 01M9ZHE7K2P4R9T6W3X8Y5B2DE
 date_creation: 2026-12-11
 langue: fr
-date_modification: 2026-12-21
+date_modification: 2027-01-01
 metadata_verifiees: false
 ---
 
@@ -32,6 +32,8 @@ metadata_verifiees: false
 ## Résumé
 
 Chloé lit dans un fil un message insultant. Si le nombre de signalements faits par Chloé au cours des derniers 7 jours est inférieur au nombre maximal fixé par la charte, elle le signale. La procédure vaut pour tout contenu : un message dans un fil de discussion, un Problème, une Proposition d'Action. Il n'y a pas de modérateur attitré : un jury est tiré au sort parmi les membres et vote sur la décision de maintenir le contenu ou de le masquer. Masquer n'est pas effacer : le contenu n'est plus affiché, mais il reste dans l'historique. \[Au terme de la durée fixée par la charte / *pas de solution identifiée pour fixer la fin du processus sans horloge*\], le silence des jurés maintient le contenu publié. Une décision de masquage doit citer le passage en cause et la règle enfreinte.
+
+Chaque avis accepté est journalisé puis donne lieu à un reçu signé `rKA-recu-acte-v1`, selon le §9 de [[rKA Dossiers de calcul et seuils entiers]]. Le Vérificateur rapproche reçus, journal `rKA-journal-scrutin-v1` et liste des avis retenus avant de calculer la majorité. Une omission prouvée est corrigée par un nouvel enregistrement qui supplée l'ancien et compense les effets sans doublon. Le jury conserve son rôle dans le signalement, mais n'est pas convoqué automatiquement pour trancher un recalcul déterministe ; une allégation sans preuve ne change pas la décision.
 
 ## Acteurs en jeu
 
@@ -54,10 +56,12 @@ Chloé lit dans un fil un message insultant. Si le nombre de signalements faits 
 2. L'application publie le signalement : un message signé qui cite le contenu visé et porte le motif, transmis tel quel au jury. Le contenu reste affiché, marqué comme signalé.
 3. Le jury est tiré au sort de façon vérifiable, à partir d'une graine publique, en écartant l'auteur du contenu et la personne qui signale.
 4. Les jurés en sont informés à leur synchronisation, et avertis avant l'échéance. Chacun lit le contenu, son contexte, le motif et la charte.
-5. Chaque juré dépose un avis signé : maintenir ou masquer.
-6. \[Au terme de la durée fixée par la charte / *pas de solution identifiée pour fixer la fin du processus sans horloge*\], le contenu est masqué si la majorité simple des avis exprimés le demande ; il est maintenu sinon, y compris si aucun juré ne s'est prononcé. Une décision de masquage doit citer le passage en cause et la règle enfreinte.
+5. Chaque juré dépose un avis signé : maintenir ou masquer. Après validation, l'autorité ou la copie réceptrice inscrit l'acceptation dans le journal et délivre un reçu signé `rKA-recu-acte-v1` liant le signalement, l'`acte_id`, la `revision_acte`, l'empreinte de l'avis et l'événement de journal.
+6. \[Au terme de la durée fixée par la charte / *pas de solution identifiée pour fixer la fin du processus sans horloge*\], le Vérificateur rapproche les avis acceptés, les reçus signés, le journal et la liste close avant de recompter les avis exprimés. Le contenu est masqué si la majorité simple des avis exprimés le demande ; il est maintenu sinon, y compris si aucun juré ne s'est prononcé. Une décision de masquage doit citer le passage en cause et la règle enfreinte.
 7. Si le jury masque : les applications n'affichent plus le texte, mais « Contenu masqué par décision d'un jury », avec le lien vers la décision. L'auteur, la personne qui a signalé et les jurés sont informés du résultat. L'auteur du contenu (membre dans le cas d'un message, groupe dans le cas d'un Problème ou d'une Proposition d'Action) conserve la visibilité sur son contenu masqué, de façon à pouvoir le republier une fois amendé, s'il le souhaite. Masquer n'est pas effacer : le contenu reste dans l'historique.
 8. Un contenu maintenu ne peut pas être signalé de nouveau avant la durée de validité d'une décision fixée par la charte, sauf s'il a été modifié.
+
+9. Après la décision, une réclamation `rKA-reclamation-omission-v1` accompagne le reçu ou la preuve signée du journal. Si un avis valide reçu dans les temps a été omis, le Vérificateur recalcule la majorité et publie une correction `rKA-correction-scrutin-v1` qui supplée la décision antérieure sans effacer son historique. Le masquage, le maintien, les notifications et la durée de validité sont réexaminés avec des effets idempotents ou des compensations journalisées, sans double effet. Sans preuve, la décision demeure inchangée automatiquement ; le jury ne tranche que les litiges non déterministes que la charte lui attribue expressément.
 
 ## Diagramme de séquence Mermaid
 
@@ -77,10 +81,17 @@ sequenceDiagram
         R-->>J: Jurés informés à leur synchronisation
         J->>R: Lisent le contenu, le motif et la charte
         J->>R: Déposent leurs avis signés
+        R-->>J: Reçus signés liant avis, révision et événement de journal
+        A->>A: Rapproche les avis acceptés, les reçus, le journal et la liste close
         alt Majorité simple des avis exprimés pour masquer
             R->>R: Contenu masqué, conservé dans l'historique
         else Autres cas, dont le silence
             R->>R: Contenu maintenu publié
+        end
+        opt Omission prouvée après décision
+            J->>A: Réclamation avec reçu ou preuve signée du journal
+            A->>A: Recalcule la majorité sans convoquer automatiquement le jury
+            R->>R: Correction suppléant l'ancienne décision, effets compensés sans doublon
         end
         R-->>Ch: Décision du jury
     end

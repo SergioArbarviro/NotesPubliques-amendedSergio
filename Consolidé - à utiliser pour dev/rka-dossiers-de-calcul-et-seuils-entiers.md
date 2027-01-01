@@ -17,7 +17,7 @@ themes:
 - cryptographie
 - democratie
 - kuneagi
-resume: 'Spécification commune des listes de calcul, des vues figées, des dossiers de décision, des seuils entiers, des registres de copies, attestations et certificats de quorum, avec comparaisons en nombres entiers, empreintes reproductibles, unicité des `membre_id` dans les registres v2, historiques canoniques de jetons, résolutions signées de leurs conflits et maintien transitoire des allocations après réduction de charte.'
+resume: 'Spécification commune des listes de calcul, des vues figées, des dossiers de décision, des seuils entiers, des registres de copies, attestations et certificats de quorum, avec comparaisons en nombres entiers, empreintes reproductibles, unicité des `membre_id` dans les registres v2, historiques canoniques de jetons, résolutions signées de leurs conflits, reçus signés, journaux en ajout seul, recours pour omission prouvée et corrections à effets idempotents ou compensés, ainsi que le maintien transitoire des allocations après réduction de charte.'
 schema_version: 1
 uid: 01MAZHHG00XTM2YK05SV1W95F6
 date_creation: 2026-12-29
@@ -30,7 +30,7 @@ metadata_verifiees: false
 
 ## Objet
 
-Ce document définit la forme commune des listes et des dossiers utilisés par les scénarios rKA pour calculer un quorum, une majorité, une activation ou un Jugement Majoritaire. Les scénarios fixent leur propre assiette et leurs propres règles démocratiques. Ils renvoient à ce document pour la sérialisation, les empreintes, les comparaisons entières, les profils adaptés par la règle R et le rejeu du calcul, sans les répéter.
+Ce document définit la forme commune des listes et des dossiers utilisés par les scénarios rKA pour calculer un quorum, une majorité, une activation ou un Jugement Majoritaire. Les scénarios fixent leur propre assiette et leurs propres règles démocratiques. Ils renvoient à ce document pour la sérialisation, les empreintes, les comparaisons entières, les profils adaptés par la règle R, le rejeu du calcul et la procédure commune de reçus signés, de journal, de recours et de correction d'une omission, sans les répéter.
 
 Lorsque la coordination des copies est requise, les définitions, l’hypothèse de sécurité `3B < C`, le cycle de vie et la précédence sont définies dans [[rKA Coordination des vues et certificats de quorum]]. Le présent document se limite à leurs formats canoniques, à leurs empreintes et à leurs vérifications entières.
 
@@ -413,6 +413,8 @@ Ces ajouts servent au classement majoritaire et, lorsque le scénario le déclar
 
 Une vue et son dossier sont immuables. Un acte reçu après la constitution de la vue ne modifie ni `M`, ni `X`, ni le résultat. Il reste en attente pour une vue ultérieure.
 
+La correction d'une omission selon le §9 ne constitue pas un acte tardif : elle concerne uniquement un acte valide dont la réception dans les temps est prouvée et qui a été omis à tort de la vue ou de la liste de clôture. Elle produit un nouvel enregistrement de correction qui supplée le dossier et, lorsque le scénario l'exige, une nouvelle vue et un nouveau certificat. Un acte réellement tardif ne peut pas utiliser cette procédure pour modifier le résultat clos.
+
 Pour une vue de coordination, un acte tardif ou une nouvelle tentative impose une `epoque` supérieure. Cette nouvelle époque ne change pas `version_registre` si les copies, leurs associations à un membre, leurs clefs et leurs statuts sont inchangés. Une modification du registre suit au contraire une transition certifiée et incrémente `version_registre`. Les attestations et certificats antérieurs conservent les deux identifiants qu’ils référencent.
 
 Pour un historique de jeton, le §2.4 fait exception à ces règles générales : un acte concurrent tardif du parent déjà résolu par une résolution certifiée est conservé pour audit mais reste sans effet. Il ne peut pas être intégré à une vue ultérieure pour rouvrir ce conflit. Les opérations ultérieures descendent de la résolution certifiée.
@@ -431,7 +433,7 @@ Le Vérificateur et tout tiers qui rejoue un calcul doivent :
 4. pour un seuil proportionnel, vérifier que la fraction est réduite et que le dénominateur est strictement positif ; pour un seuil absolu, vérifier que `minimum_absolu` est un entier strictement positif ;
 5. rejouer la comparaison en nombres entiers ;
 6. pour un Jugement Majoritaire, vérifier que chaque jugement appartient au Problème et au couple examinés, puis recalculer les profils réels et adaptés par R, les mentions majoritaires, les valeurs et le classement majoritaires, les seuils de mention sur le profil réel ou adapté déclaré ainsi que l'issue de l'égalité ou du tirage selon [[rKA Jugement majoritaire : algorithme et vecteurs de test]] et le scénario applicable ;
-7. refuser tout acte absent de la vue, toute référence inconnue, tout doublon courant et tout résultat divergent.
+7. contrôler la complétude selon le §9 : vérifier les reçus et leurs signatures, rapprocher les actes acceptés du journal et de la liste de clôture, recalculer le résultat sur cette base, distinguer une omission prouvée d'un acte réellement tardif et refuser tout acte absent de la vue sans correction prouvée, toute référence inconnue, tout doublon courant et tout résultat divergent.
 
 Lorsque le scénario exige un certificat de coordination, le vérificateur ajoute les contrôles suivants :
 
@@ -466,5 +468,45 @@ Les vecteurs suivants contrôlent à la fois l’hypothèse de sécurité et le 
 Les tests fonctionnels complémentaires portent sur les clefs, copies ou membres dupliqués, les signataires hors registre, les attestations pour une autre époque ou une autre vue, les deux signatures d’une même copie, le changement de registre pendant une décision, le certificat périmé, l’acte tardif et le rejeu sans double effet. Ils couvrent aussi le cycle `C → C + 1` après admission certifiée, `C + 1 → C` après départ certifié, le refus d’une seconde copie pour le même `membre_id`, la conservation de la copie et de `C` pendant une suspension des droits, ainsi que deux comptes légers d’une même personne avec recalcul de `C` et de `B`. Leur issue normative est définie dans [[rKA Coordination des vues et certificats de quorum]].
 
 Les vecteurs minimaux des historiques de jetons couvrent : un parent absent laissé en attente ; deux allocations issues du même parent marquées en conflit ; un rejeu exact dédupliqué ; un même identifiant avec deux empreintes refusé ; deux résolutions distinctes du même propriétaire pour un même conflit invalidées avant certification ; une résolution certifiée maintenue face à une copie, un acte ou une résolution tardive ; une opération ultérieure descendant de la résolution certifiée ; et deux certificats concurrents signalés sans gagnant arbitraire.
+
+## 9. Reçus signés, journal et correction d'une omission
+
+Cette procédure commune s'applique à tout scrutin ou calcul alimenté par des actes acceptés, y compris les avis, jugements, appréciations et acceptations de mise en œuvre. Le scénario concerné déclare son identifiant de calcul, ses règles de validité, sa visibilité et les effets à compenser. Elle ne rouvre pas un délai clos et ne transforme pas un acte réellement tardif en acte reçu dans les temps.
+
+### Formats communs
+
+- **`rKA-recu-acte-v1`** : reçu délivré après acceptation d'un acte. Il contient au minimum `format`, `scrutin_id` ou `calcul_id`, `acte_id`, `revision_acte`, `empreinte_acte`, `acceptation_id`, `evenement_id`, `empreinte_evenement_journal`, `reference_acceptation`, `signataire_recu` et `signature_recu`, ainsi que `position_journal` lorsque le journal est ordonné. La signature couvre la sérialisation canonique de tous ces champs. Le signataire est l'autorité du dépôt ou une copie réceptrice identifiée par une clef inscrite dans la chaîne de confiance, distincte de la seule application du votant. Le reçu prouve une acceptation locale datée ou ordonnée par la référence du scénario ; il ne prouve pas, à lui seul, l'inclusion globale dans le résultat.
+- **`rKA-journal-scrutin-v1`** : journal signé, chaîné par empreintes et en ajout seul. Ses événements couvrent les dépôts et acceptations, reçus, remplacements, clôtures, réclamations, corrections et effets ou compensations. Chaque événement porte `evenement_id`, `calcul_id`, `position`, `empreinte_precedente`, `empreinte_evenement`, son auteur et sa signature. L'événement de clôture référence la tête du journal, la liste des actes courants retenus, le dossier et le résultat. Les actes et reçus sont publiés selon la visibilité du scénario ; pour le scrutin scellé du scénario 05, seuls les engagements sont visibles pendant leur collecte et les révélations suivent les règles de visibilité déjà fixées après la clôture des engagements.
+- **`rKA-reclamation-omission-v1`** : réclamation signée contenant `reclamation_id`, `calcul_id`, `acte_id`, `revision_acte`, `empreinte_acte`, la référence et l'empreinte de la clôture contestée, le reçu ou une autre preuve signée de réception dans les temps, et la signature du réclamant.
+- **`rKA-correction-scrutin-v1`** : correction contenant `correction_id`, `calcul_id`, les empreintes du dossier et du résultat antérieurs, les références des réclamations et preuves, l'acte omis et sa révision, les empreintes de la vue, du dossier et du résultat corrigés, ainsi que les références de la nouvelle époque et du certificat lorsque le scénario exige une coordination. Elle référence aussi les `effet_id` concernés et les compensations éventuelles.
+
+Un remplacement d'acte conserve le même `acte_id`, incrémente `revision_acte` et reçoit son propre reçu et son propre événement de journal. Seule la révision courante et valide à la clôture entre dans le calcul, selon les règles figées du scénario.
+
+Un historique canonique existant peut tenir lieu de ce journal lorsque le scénario le déclare, comme `rKA-historique-jeton-v1` au scénario 30a et `rKA-journal-effets-31b-v1` au scénario 31b. Il doit alors conserver des événements signés, chaînés et en ajout seul avec les mêmes identifiants et empreintes, sans créer de série concurrente.
+
+### Acceptation, clôture et contrôle de complétude
+
+1. L'autorité ou la copie réceptrice enregistre d'abord l'acceptation signée dans le journal, puis délivre au déposant un reçu qui référence cet événement. Le dépôt, le reçu et l'événement de journal portent les mêmes identifiants d'acte et de révision.
+2. À la clôture, le dossier référence la tête du journal et la liste exacte des actes courants retenus. Le Vérificateur revalide les signatures, l'éligibilité, les délais, les références temporelles et les révisions, puis rapproche les actes acceptés, les reçus publiés ou présentés et la liste de clôture.
+3. Tout tiers peut exporter le journal, les reçus ou leurs empreintes, la liste de clôture et le dossier, puis recalculer le résultat à l'identique. Ce contrôle porte sur la complétude des entrées autant que sur l'exactitude du calcul ; il respecte la visibilité et le scellement déclarés par le scénario.
+4. Une divergence est journalisée comme réclamation. Elle ne modifie pas silencieusement la vue close ni son dossier immuable.
+
+### Correction déterministe et recours
+
+Une omission est **prouvée** lorsque le reçu valide ou un autre événement signé du journal établit que l'acte a été accepté dans les temps, que son auteur était éligible, que sa révision était courante et que l'acte satisfasse aux règles figées, mais qu'il a été omis de la liste de clôture ou du calcul. Dans ce cas, le Vérificateur reconstruit la vue corrigée et recalcule le résultat sans choix arbitraire.
+
+La correction est publiée comme un **nouvel enregistrement qui supplée l'ancien**, avec de nouvelles empreintes de dossier et de résultat. L'ancien enregistrement, le journal et la réclamation restent conservés pour audit. Si le scénario exige une coordination, la correction utilise une vue nouvelle, une époque strictement supérieure et un nouveau certificat ; un ancien certificat ne peut pas être réutilisé.
+
+Sans reçu ni autre preuve signée de réception dans les temps, une allégation seule est conservée dans le journal mais ne change pas automatiquement le résultat. Si le journal prouve lui-même l'acceptation dans les temps, l'omission reste corrigeable même si le déposant n'a pas conservé son reçu. Un jury n'intervient que si le scénario le prévoit pour un litige que les règles déterministes ne tranchent pas ; il n'est pas réinstauré automatiquement pour toute contestation.
+
+Les actes dépendants sont réexaminés après correction. Si une entrée de leur propre calcul a changé, un nouveau vote ou une nouvelle certification est requis selon leur scénario. Les effets utilisent des `effet_id` stables : le rejeu d'une correction est idempotent et toute restitution, admission, exclusion, sélection, notification ou autre effet déjà produit est soit inchangé, soit compensé par un nouvel événement journalisé, sans double effet. Si un acte ultérieur concurrent empêche une compensation, le conflit est signalé et conservé sans réécriture silencieuse de l'historique.
+
+### Tests minimaux
+
+- **Bulletin omis avec reçu** : le reçu et l'acte sont valides, la réception est dans les temps ; le résultat corrigé inclut le bulletin et le rejeu ne produit aucun double effet.
+- **Bulletin omis sans reçu** : sans autre preuve signée, la réclamation est conservée et le résultat n'est pas modifié automatiquement ; si le journal prouve l'acceptation, la correction est au contraire recalculée.
+- **Correction après publication** : l'ancien résultat reste lisible, le nouveau supplée l'ancien avec une époque et un certificat supérieurs lorsque requis, et les restitutions ou autres effets sont idempotents ou compensés une seule fois.
+- **Acte réellement tardif** : même accompagné d'un reçu, il alimente une vue ultérieure et ne corrige pas le résultat clos.
+- **Dépendance après correction** : un acte dont l'entrée a changé est rejeté jusqu'à un nouveau vote ou une nouvelle certification ; un acte incompatible avec la compensation est signalé comme conflit.
 
 Retour à l'analyse : [[rKA Analyse]].

@@ -18,7 +18,7 @@ themes:
 - democratie
 - decentralisation
 - kuneagi
-resume: 'Spécification commune de la coordination des copies rKA : registres, époques, vues empreintées, attestations signées, certificats de quorum strict 3X > 2C, hypothèse de sécurité 3B < C, vérification indépendante et effets idempotents, avec au plus une copie inscrite par membre, ajout après admission, retrait après départ, conservation pendant la suspension, modification de la charte communautaire du scénario 05 certifiée avant effet sans cosignature du dépouillement et maintien transitoire des allocations de jetons après réduction de charte.'
+resume: 'Spécification commune de la coordination des copies rKA : registres, époques, vues empreintées, attestations signées, certificats de quorum strict 3X > 2C, hypothèse de sécurité 3B < C, vérification indépendante et effets idempotents, avec au plus une copie inscrite par membre, ajout après admission, retrait après départ, conservation pendant la suspension, modification de la charte communautaire du scénario 05 certifiée avant effet sans cosignature du dépouillement, corrections d''omissions prouvées certifiées à époque supérieure avec effets idempotents ou compensés, et maintien transitoire des allocations de jetons après réduction de charte.'
 schema_version: 1
 uid: 01MB4JT9EESHA9TEGWYM3BHYDS
 date_creation: 2026-12-30
@@ -35,7 +35,7 @@ Ce document définit le socle technique de l’**unicité forte avec coordinatio
 
 Les actes signés, les lectures et les calculs locaux peuvent continuer pendant une partition. Leur résultat demeure **provisoire** tant qu’il n’est pas accompagné d’un certificat valide. En particulier, une copie isolée ne peut ni enregistrer une sélection effective, ni restituer des jetons, ni appliquer une modification de charte, ni informer une équipe comme si la décision était confirmée.
 
-Ce document ne définit ni les conditions démocratiques de sélection, ni la médiane, ni le classement majoritaire, ni la règle R. Il ne crée pas non plus un quorum de participation des membres. Les scénarios concernés déclarent leurs règles démocratiques et renvoient à [[rKA Dossiers de calcul et seuils entiers]] pour les calculs et à [[rKA Jugement majoritaire : algorithme et vecteurs de test]] pour le Jugement Majoritaire.
+Ce document ne définit ni les conditions démocratiques de sélection, ni la médiane, ni le classement majoritaire, ni la règle R. Il ne crée pas non plus un quorum de participation des membres. Les scénarios concernés déclarent leurs règles démocratiques et renvoient à [[rKA Dossiers de calcul et seuils entiers]] pour les calculs, les reçus signés, le journal en ajout seul et la correction des omissions prouvées, et à [[rKA Jugement majoritaire : algorithme et vecteurs de test]] pour le Jugement Majoritaire.
 
 Le simple constat local que plusieurs copies semblent partager une vue ne suffit pas. L’accord est **établi par un certificat de quorum vérifiable**, et non présumé à partir d’une synchronisation ou d’un nombre de fichiers reçus.
 
@@ -189,11 +189,11 @@ Une décision soumise à coordination suit les étapes suivantes :
 
 1. **Construction de la vue.** Le proposant réunit les entrées canoniques, référence la version du registre et l’époque, calcule `empreinte_vue`, puis produit un dossier candidat et son résultat selon les règles du scénario.
 2. **Diffusion.** La vue, le dossier et les références nécessaires sont diffusés aux copies éligibles par synchronisation, forge ou échange hors ligne.
-3. **Examen local.** Chaque copie recalcule les empreintes et le résultat. Elle refuse les références manquantes, les actes illégaux, les calculs divergents et un registre source qui n’est plus courant pour une nouvelle attestation.
+3. **Examen local.** Chaque copie recalcule les empreintes et le résultat. Elle vérifie aussi les reçus signés, la chaîne du journal et la correspondance entre les actes acceptés et la liste de clôture selon le §9 de [[rKA Dossiers de calcul et seuils entiers]]. Elle refuse les références manquantes, les actes illégaux, les omissions prouvées non corrigées, les calculs divergents et un registre source qui n’est plus courant pour une nouvelle attestation.
 4. **Attestation.** Si l’examen réussit et si la copie n’a pas déjà signé une autre vue pour ce domaine et cette époque, elle signe une attestation de vue et la conserve pour prouver sa non-équivocation.
 5. **Collecte.** Le proposant réunit les attestations portant sur la même époque, la même version et le même registre source, ainsi que la même empreinte de vue. Les doublons de copie ne comptent qu’une fois et sont signalés.
 6. **Certification.** Si `3X > 2C`, le certificat est assemblé. Tout vérificateur peut contrôler à nouveau le registre, les signatures, le quorum et le résultat avant de l’accepter.
-7. **Effets effectifs.** Seule une transition accompagnée de ce certificat peut être enregistrée comme effective. Les effets référencent le certificat et conservent les identifiants déjà traités afin qu’un rejeu ne produise aucun doublon.
+7. **Effets effectifs.** Seule une transition accompagnée de ce certificat peut être enregistrée comme effective. Les effets référencent le certificat et conservent leurs `effet_id` stables et les identifiants déjà traités afin qu’un rejeu ne produise aucun doublon. Une correction certifiée applique les mêmes effets idempotents ou journalise leurs compensations, sans double restitution.
 8. **Échec ou nouvelle vue.** Si le quorum n’est pas atteint, aucun effet effectif n’est produit. Le scénario décide si le vote reste ouvert, et une nouvelle tentative utilise une époque supérieure.
 
 Une attestation ne dispense pas de recalculer le résultat. Elle prouve que la copie a accepté une vue, pas que le proposant peut lui faire adopter un résultat arbitraire.
@@ -216,11 +216,13 @@ Une sélection reste révisable si le scénario applicable le permet. Tout rempl
 
 Un ancien certificat reste vérifiable comme preuve historique, mais ne peut pas écraser un état plus récent ni déclencher à nouveau des effets déjà produits.
 
+Une correction d'omission prouvée suit cette règle de remplacement. Elle référence le dossier et le certificat antérieurs, la preuve de réception dans les temps, la vue corrigée et le résultat recalculé selon le §9 de [[rKA Dossiers de calcul et seuils entiers]]. Elle est enregistrée dans le journal en ajout seul et supplée l'ancien résultat sans l'effacer. Les actes dépendants sont réexaminés et un nouveau vote est requis si leurs entrées ont changé.
+
 ### Rejeu et actes tardifs
 
 Le rejeu du même certificat est une opération sans effet. Les restitutions, notifications et inscriptions référencent les identifiants des effets déjà appliqués.
 
-Un acte reçu après la construction d’une vue ne modifie ni son empreinte ni son dossier. Il reste en attente pour une vue ultérieure. Un certificat ne peut pas être réutilisé pour un autre domaine, une autre époque, une autre décision ou un autre résultat. Pour un conflit de jeton déjà clos par une résolution certifiée, le §2.4 de [[rKA Dossiers de calcul et seuils entiers]] fait exception : un acte concurrent tardif du parent résolu est conservé pour audit mais reste sans effet.
+Un acte reçu après la construction d’une vue ne modifie ni son empreinte ni son dossier. Il reste en attente pour une vue ultérieure. Seule une correction d'un acte valide prouvé reçu dans les temps mais omis à tort peut suppléer le dossier clos par une nouvelle vue certifiée ; un acte réellement tardif ne le peut pas. Un certificat ne peut pas être réutilisé pour un autre domaine, une autre époque, une autre décision ou un autre résultat. Pour un conflit de jeton déjà clos par une résolution certifiée, le §2.4 de [[rKA Dossiers de calcul et seuils entiers]] fait exception : un acte concurrent tardif du parent résolu est conservé pour audit mais reste sans effet.
 
 ## 6. Périmètre initial et limites
 
@@ -261,7 +263,8 @@ Le Vérificateur, une application ou un tiers doit pouvoir rejouer les contrôle
 8. vérifier que le dossier et le résultat référencés par le certificat correspondent exactement à ce recalcul ;
 9. pour une modification de registre, vérifier que la version cible suit immédiatement la version source et que le certificat lie les deux empreintes ; pour le scénario 05, vérifier que les registres source et cible sont identiques et que les empreintes de la charte source et de la modification candidate correspondent exactement à la vue et au dossier ; pour une autre décision ordinaire, vérifier que les registres source et cible sont identiques ;
 10. vérifier la précédence des époques et des versions de registre avant de retenir un état courant ;
-11. appliquer les effets une seule fois, même si le certificat est reçu plusieurs fois.
+11. appliquer les effets une seule fois, même si le certificat est reçu plusieurs fois ;
+12. pour une correction, vérifier la réclamation, le reçu ou la preuve signée du journal, la réception dans les temps, la validité et la révision courante de l'acte omis, le recalcul déterministe, la précédence de la nouvelle époque et les `effet_id` ou compensations, sans effacer l'ancien dossier.
 
 L’export public nécessaire à ce contrôle ne contient ni clefs privées, ni données d’identité en clair, ni messages privés.
 
@@ -280,13 +283,16 @@ Le document [[rKA Dossiers de calcul et seuils entiers]] porte les valeurs séri
 - **Époques** : certificat périmé, deux certificats pour une époque, changement de registre pendant une décision et tentative d’écraser une époque supérieure par une ancienne sont refusés pour les nouveaux effets.
 - **Équivocation** : deux signatures de la même copie pour deux vues d’une même époque produisent une preuve conservée et une alerte.
 - **Actes tardifs et rejeu** : un acte tardif alimente la vue suivante ; le rejeu d’un certificat ne produit ni double restitution, ni double inscription, ni double notification effective.
+- **Bulletin omis avec reçu** : la preuve de réception dans les temps impose un recalcul sur une vue corrigée ; la correction reçoit une époque supérieure et un nouveau certificat lorsque requis, sans effacer l'ancien résultat.
+- **Bulletin omis sans reçu** : une allégation sans autre preuve signée est journalisée mais ne change pas le résultat ; une acceptation prouvée par le journal reste corrigible.
+- **Correction après publication et effets** : le nouveau dossier supplée l'ancien, les actes dépendants sont réexaminés et les restitutions, inscriptions ou notifications sont idempotentes ou compensées une seule fois ; un conflit de compensation est signalé.
 - **Réduction du plafond de jetons** : après un passage de sept à cinq, les sept allocations antérieures restent valides sans retrait automatique et, pour les titulaires compris dans la population du calcul, comptées ; une nouvelle allocation est refusée tant que le total du titulaire est supérieur ou égal à cinq, puis acceptée si le total résultant ne dépasse pas cinq après retraits ou restitutions. L'ancien dossier reste rejoué avec son ancienne charte et son ancienne liste de membres.
 - **Modification de charte, scénario 05** : un résultat démocratique favorable sans certificat laisse la charte courante effective ; un certificat portant sur une autre modification, un autre corps électoral, une autre époque ou un autre registre est refusé. Après un certificat valide, le rejeu ne produit qu'une application. Une nouvelle tentative du même dossier clos utilise une époque supérieure, sans rouvrir le vote ni ajouter de cosignature.
 - **Absence de certificat** : un dossier local bien formé et correctement calculé ne suffit à aucun effet effectif.
 
 ## 9. Documents et scénarios liés
 
-- [[rKA Dossiers de calcul et seuils entiers]] : sérialisation canonique, formats JSON, empreintes, comparaisons entières et vecteurs sérialisés.
+- [[rKA Dossiers de calcul et seuils entiers]] : sérialisation canonique, formats JSON, empreintes, comparaisons entières, vecteurs sérialisés, reçus signés, journal en ajout seul, recours et corrections d'omissions prouvées.
 - [[rKA Glossaire métier]] : définitions partagées et distinction entre quorum technique et majorités démocratiques.
 - [[rKA Jugement majoritaire : algorithme et vecteurs de test]] : calculs majoritaires inchangés, avec certificat externe lorsque le scénario l’exige.
 - [[rKA Scénario 05 : Modifier la charte par un scrutin scellé]] : modification de la charte communautaire soumise à l'unicité forte, sans cosignature du dépouillement et avec nouvelle tentative de certification à époque supérieure.

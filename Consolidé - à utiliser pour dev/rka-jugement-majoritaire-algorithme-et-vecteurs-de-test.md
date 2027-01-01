@@ -17,12 +17,12 @@ themes:
   - "jugement-majoritaire"
   - "democratie"
   - "kuneagi"
-resume: "Projet de spécification commune du calcul de la mention majoritaire par médiane inférieure, du classement majoritaire, des égalités parfaites, de l’absence de voix sur les durées, de la règle R du scénario 31a et des vecteurs de test, avec les arbitrages rKA du 30 décembre 2026 et une précondition externe de certification qui ne modifie pas ces calculs."
+resume: "Projet de spécification commune du calcul de la mention majoritaire par médiane inférieure, du classement majoritaire, des égalités parfaites, de l’absence de voix sur les durées, de la règle R du scénario 31a et des vecteurs de test, avec les arbitrages rKA du 30 décembre 2026, une précondition externe de certification qui ne modifie pas ces calculs, et des vecteurs de contrôle de complétude par reçus signés et correction des bulletins omis."
 schema_version: 1
 uid: "01MAZHHG006DVDRW5Y2QYKP58B"
 date_creation: "2026-12-30"
 langue: "fr"
-date_modification: "2026-12-30"
+date_modification: "2027-01-01"
 metadata_verifiees: false
 ---
 
@@ -32,7 +32,7 @@ metadata_verifiees: false
 
 Ce projet de document définit le calcul commun du Jugement Majoritaire proposé pour reteKuneAgi. Il distingue la règle publiée par Balinski et Laraki, ses adaptations rKA et les règles propres à chaque scénario lorsqu'une égalité parfaite subsiste.
 
-Les scénarios qui votent, dépouillent, sélectionnent ou vérifient un résultat renvoient à ce document. Ils n'ont pas à en reproduire la théorie. Le dossier de calcul référence la version de ce document et les vecteurs de test applicables.
+Les scénarios qui votent, dépouillent, sélectionnent ou vérifient un résultat renvoient à ce document. Ils n'ont pas à en reproduire la théorie. Le dossier de calcul référence la version de ce document et les vecteurs de test applicables. Les reçus signés, le journal en ajout seul, le contrôle de complétude et la correction d'un bulletin valide reçu dans les temps mais omis à tort sont définis dans le §9 de [[rKA Dossiers de calcul et seuils entiers]] ; ils changent les entrées du calcul, pas ses règles de médiane ou de classement.
 
 Lorsque le scénario appartient au périmètre de l’unicité forte, le résultat du présent algorithme demeure un résultat provisoire jusqu’à la certification externe de la vue selon [[rKA Coordination des vues et certificats de quorum]]. Cette précondition ne change ni la médiane inférieure, ni le classement, ni la règle R, ni les vecteurs de test du présent document.
 
@@ -140,7 +140,7 @@ Le premier candidat de ce classement est retenu. Le dossier contient les identif
 
 ## 7. Vecteurs de test
 
-Les calculs T1 à T5, T8, T10, T11 et T13 ont été exécutés avec une implémentation de contrôle. T1 à T4 et T8 portent sur les règles de l'article et le profil vide, T5 sur la proposition technique de tirage, et T10, T11 et T13 sur les règles rKA. T6, T7, T9 et T12 sont des contrôles contextuels des arbitrages rKA, pas des calculs tirés de l'article. Les profils sont écrits dans l'ordre décroissant de la section 2.
+Les calculs T1 à T5, T8, T10, T11 et T13 ont été exécutés avec une implémentation de contrôle. T1 à T4 et T8 portent sur les règles de l'article et le profil vide, T5 sur la proposition technique de tirage, et T10, T11 et T13 sur les règles rKA. T6, T7, T9, T12 et T14 à T16 sont des contrôles contextuels des arbitrages rKA, pas des calculs tirés de l'article. Les profils sont écrits dans l'ordre décroissant de la section 2.
 
 | Test | Entrée | Résultat attendu |
 |---|---|---|
@@ -157,6 +157,9 @@ Les calculs T1 à T5, T8, T10, T11 et T13 ont été exécutés avec une impléme
 | T11, proposition sans jugement réel, calcul exécuté de R | `j = 0`, `N = 3`, quorum réel = 1 | Profil adapté = 3 × À rejeter ; quorum réel = 0, non atteint ; aucune sélection pour cette proposition |
 | T12, toutes les propositions sans jugement, règle contextuelle | `N = 0` | Profils vides, ABSENT, aucun gagnant ; vote ouvert et nouvelle vue après jugement |
 | T13, exemple A/B, calcul exécuté de la procédure rKA | A = 19 × Excellent ; B = 20 × Bien ; quorum réel = 20 | A en tête du classement adapté, quorum de A non atteint ; B au quorum mais pas en tête ; aucune sélection |
+| T14, bulletin omis avec reçu, règle contextuelle | Liste close issue de T4 ; bulletin valide « Bien » pour A, reçu signé avant clôture mais absent de la liste | Omission prouvée ; nouvelle vue incluant le bulletin ; profils et classement recalculés ; ancien dossier conservé |
+| T15, bulletin omis sans reçu, règle contextuelle | Allégation seule, sans reçu ni événement signé prouvant une acceptation dans les temps | Réclamation journalisée ; résultat inchangé automatiquement ; aucun jury automatique |
+| T16, correction après publication, règle contextuelle | Cas T14 après publication et application d'un effet | Nouveau dossier suppléant l'ancien, époque et certificat supérieurs si requis ; effet idempotent ou compensé une seule fois ; actes dépendants réexaminés |
 
 Pour T3, les valeurs majoritaires sont :
 
@@ -186,7 +189,7 @@ Pour T5, le tirage proposé entre amendements utilise la graine `graine-de-test-
 
 ## 8. Vérification et propagation
 
-Le Vérificateur et tout tiers qui rejoue un scrutin doivent recalculer les mentions majoritaires, les valeurs majoritaires, le classement et le sort de l'égalité éventuelle. Pour un tirage, ils recalculent aussi chaque empreinte à partir de la graine exportée. Dans le scénario 31a, ils vérifient aussi que le seuil de mention utilise le profil adapté par R et que le quorum réel et les autres conditions sont contrôlés sur la proposition en tête après le classement de toutes les concurrentes.
+Le Vérificateur et tout tiers qui rejoue un scrutin doivent d'abord contrôler la complétude des entrées selon le §9 de [[rKA Dossiers de calcul et seuils entiers]] : signatures et révisions des actes, reçus, chaîne du journal, correspondance avec la liste de clôture et distinction entre omission prouvée et acte tardif. Ils recalculent ensuite les mentions majoritaires, les valeurs majoritaires, le classement et le sort de l'égalité éventuelle. Pour un tirage, ils recalculent aussi chaque empreinte à partir de la graine exportée. Dans le scénario 31a, ils vérifient aussi que le seuil de mention utilise le profil adapté par R et que le quorum réel et les autres conditions sont contrôlés sur la proposition en tête après le classement de toutes les concurrentes.
 
 Lorsque le scénario exige l’unicité forte, ils vérifient en outre le registre source, les attestations, le certificat strict `3X > 2C`, la liaison avec le dossier et la précédence de l’époque selon [[rKA Dossiers de calcul et seuils entiers]] et [[rKA Coordination des vues et certificats de quorum]]. L’hypothèse `3B < C` reste une condition de garantie et non un fait que le recalcul du Jugement Majoritaire pourrait établir.
 
