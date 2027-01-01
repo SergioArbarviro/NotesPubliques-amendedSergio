@@ -18,7 +18,7 @@ themes:
 - democratie
 - decentralisation
 - kuneagi
-resume: 'Spécification commune de la coordination des copies rKA : registres, époques, vues empreintées, attestations signées, certificats de quorum strict 3X > 2C, hypothèse de sécurité 3B < C, vérification indépendante et effets idempotents, avec au plus une copie inscrite par membre, ajout après admission, retrait après départ, conservation pendant la suspension et maintien transitoire des allocations de jetons après réduction de charte.'
+resume: 'Spécification commune de la coordination des copies rKA : registres, époques, vues empreintées, attestations signées, certificats de quorum strict 3X > 2C, hypothèse de sécurité 3B < C, vérification indépendante et effets idempotents, avec au plus une copie inscrite par membre, ajout après admission, retrait après départ, conservation pendant la suspension, modification de la charte communautaire du scénario 05 certifiée avant effet sans cosignature du dépouillement et maintien transitoire des allocations de jetons après réduction de charte.'
 schema_version: 1
 uid: 01MB4JT9EESHA9TEGWYM3BHYDS
 date_creation: 2026-12-30
@@ -31,9 +31,9 @@ metadata_verifiees: false
 
 ## Objet
 
-Ce document définit le socle technique de l’**unicité forte avec coordination** pour reteKuneAgi. Une décision qui consomme une ressource unique ou produit un effet externe ne devient effective que si les copies éligibles ont certifié une même vue de calcul par un quorum vérifiable.
+Ce document définit le socle technique de l’**unicité forte avec coordination** pour reteKuneAgi. Une décision qui affecte une ressource unique ou produit un effet externe ne devient effective que si les copies éligibles ont certifié une même vue de calcul par un quorum vérifiable.
 
-Les actes signés, les lectures et les calculs locaux peuvent continuer pendant une partition. Leur résultat demeure **provisoire** tant qu’il n’est pas accompagné d’un certificat valide. En particulier, une copie isolée ne peut ni enregistrer une sélection effective, ni restituer des jetons, ni informer une équipe comme si la décision était confirmée.
+Les actes signés, les lectures et les calculs locaux peuvent continuer pendant une partition. Leur résultat demeure **provisoire** tant qu’il n’est pas accompagné d’un certificat valide. En particulier, une copie isolée ne peut ni enregistrer une sélection effective, ni restituer des jetons, ni appliquer une modification de charte, ni informer une équipe comme si la décision était confirmée.
 
 Ce document ne définit ni les conditions démocratiques de sélection, ni la médiane, ni le classement majoritaire, ni la règle R. Il ne crée pas non plus un quorum de participation des membres. Les scénarios concernés déclarent leurs règles démocratiques et renvoient à [[rKA Dossiers de calcul et seuils entiers]] pour les calculs et à [[rKA Jugement majoritaire : algorithme et vecteurs de test]] pour le Jugement Majoritaire.
 
@@ -55,7 +55,7 @@ La clef de signature d’une copie est distincte des clefs personnelles du membr
 
 ### Domaine de quorum
 
-Un **domaine** est le périmètre dans lequel les copies coordonnent leurs vues. Il possède un identifiant stable. Pour les transitions de jetons du scénario 30a et les scénarios 31a et 31b, le domaine par défaut est la communauté. Un scénario de groupe ne peut utiliser un domaine de groupe que s’il le déclare explicitement et si ce groupe possède son propre registre de copies.
+Un **domaine** est le périmètre dans lequel les copies coordonnent leurs vues. Il possède un identifiant stable. Pour les transitions de jetons du scénario 30a, les scénarios 31a et 31b et la modification de la charte communautaire du scénario 05, le domaine par défaut est la communauté. Dans ce dernier cas, le registre des copies éligibles et le corps électoral démocratique sont deux listes distinctes, avec leurs propres empreintes et leurs propres rôles. Un scénario de groupe ne peut utiliser un domaine de groupe que s’il le déclare explicitement et si ce groupe possède son propre registre de copies.
 
 Une attestation ou un certificat produit pour un domaine ne peut pas être réutilisé dans un autre domaine.
 
@@ -83,7 +83,7 @@ Une attestation référence donc à la fois `version_registre`, qui détermine l
 
 ### Vue, attestation et certificat
 
-Une **vue de coordination** est l’ensemble exact et immuable des entrées d’une décision : version du registre, époque, charte, listes, actes, jugements, jetons, références temporelles éventuelles et identifiant de l’objet de décision. Pour une modification du registre, elle contient aussi le registre cible candidat. Elle est sérialisée canoniquement et identifiée par `empreinte_vue` selon [[rKA Dossiers de calcul et seuils entiers]]. Lorsque la décision concerne une sélection ou une Équipe, l’identifiant de l’objet de décision contient ceux du Problème et de la Proposition d'Action : les vues, attestations et certificats de couples `(Problème, Proposition d'Action)` différents ne sont pas interchangeables.
+Une **vue de coordination** est l’ensemble exact et immuable des entrées d’une décision : version du registre, époque, charte, listes, actes, jugements, jetons, références temporelles éventuelles et identifiant de l’objet de décision. Pour une modification du registre, elle contient aussi le registre cible candidat. Pour le scénario 05, elle contient notamment les empreintes de la charte source et de la modification candidate, le corps électoral figé, les engagements, les révélations, les règles démocratiques et le dossier de résultat. Elle est sérialisée canoniquement et identifiée par `empreinte_vue` selon [[rKA Dossiers de calcul et seuils entiers]]. Lorsque la décision concerne une sélection ou une Équipe, l’identifiant de l’objet de décision contient ceux du Problème et de la Proposition d'Action : les vues, attestations et certificats de couples `(Problème, Proposition d'Action)` différents ne sont pas interchangeables.
 
 Une **attestation de vue** est signée par une copie éligible. Elle lie au minimum l’identifiant du domaine, l’époque, la version et l’empreinte du registre source, l’empreinte de la vue et l’identifiant de la copie. Elle atteste les entrées communes, pas un vote pour une proposition A ou B.
 
@@ -93,7 +93,7 @@ Un **certificat de quorum** réunit des attestations valides et distinctes pour 
 
 Un **résultat provisoire** est un calcul local ou un dossier candidat qui ne possède pas encore de certificat valide. Il peut être échangé, rejoué et affiché avec cette qualification.
 
-Un **effet effectif** est une transition qui modifie l’état retenu par le domaine ou engage ses acteurs : sélection courante ou désélection du couple `(Problème, Proposition d'Action)`, restitution des jetons de ce Problème, constitution de l’Équipe de ce couple ou notification présentée comme confirmée. Il exige un certificat valide et reste idempotent, sans modifier le statut d’un autre couple.
+Un **effet effectif** est une transition qui modifie l’état retenu par le domaine ou engage ses acteurs : application d’une modification de la charte communautaire, sélection courante ou désélection du couple `(Problème, Proposition d'Action)`, restitution des jetons de ce Problème, constitution de l’Équipe de ce couple ou notification présentée comme confirmée. Il exige un certificat valide et reste idempotent, sans modifier le statut d’un autre objet de décision.
 
 ## 2. Hypothèse de sécurité byzantine
 
@@ -198,6 +198,8 @@ Une décision soumise à coordination suit les étapes suivantes :
 
 Une attestation ne dispense pas de recalculer le résultat. Elle prouve que la copie a accepté une vue, pas que le proposant peut lui faire adopter un résultat arbitraire.
 
+Pour le scénario 05, les attestations certifient une vue dont le quorum sur les engagements et la majorité sont atteints et ont été recalculés. Elles ne sont ni des votes supplémentaires ni des cosignatures du dépouillement par des membres. Le certificat technique ne remplace aucun de ces deux seuils démocratiques et ne dispense pas du rejeu indépendant prévu par le scénario.
+
 ## 5. Équivocation, remplacement et rejeu
 
 ### Équivocation
@@ -222,8 +224,9 @@ Un acte reçu après la construction d’une vue ne modifie ni son empreinte ni 
 
 ## 6. Périmètre initial et limites
 
-Le périmètre initial couvre les scénarios 31a et 31b, ainsi que les transitions exclusives de jetons du scénario 30a :
+Le périmètre initial couvre les scénarios 05, 31a et 31b, ainsi que les transitions exclusives de jetons du scénario 30a :
 
+- certification de la modification de la charte communautaire du scénario 05 après établissement du quorum démocratique et de la majorité, avant son application effective ;
 - constitution du dossier candidat de sélection ;
 - certification avant enregistrement de la sélection effective ;
 - restitution des jetons et information confirmée des membres ;
@@ -232,7 +235,9 @@ Le périmètre initial couvre les scénarios 31a et 31b, ainsi que les transitio
 - remplacement d’une sélection par une époque supérieure ;
 - certification des allocations et retraits de jetons sur leur historique, avant qu’ils ne deviennent effectifs.
 
-La coordination certifie des décisions propres à chaque couple `(Problème, Proposition d'Action)`. Elle ne contrôle ni la mise en œuvre, qui est hors du périmètre de reteKuneAgi, ni les intersections entre les Équipes de couples différents : intersection vide, partielle, inclusion dans un sens ou l'autre et identité sont toutes possibles.
+Pour les scénarios 31a et 31b, la coordination certifie des décisions propres à chaque couple `(Problème, Proposition d'Action)`. Elle ne contrôle ni la mise en œuvre, qui est hors du périmètre de reteKuneAgi, ni les intersections entre les Équipes de couples différents : intersection vide, partielle, inclusion dans un sens ou l'autre et identité sont toutes possibles.
+
+Pour le scénario 05, la modification de `_Community.md` affecte une ressource unique et nécessite donc un certificat avant effet. La vue lie la charte source, la modification candidate, le corps électoral, les actes du scrutin et le résultat recalculé. L'éligibilité d'une copie à attester est technique et indépendante de son appartenance au corps électoral. Le `X` des engagements valides dans le calcul démocratique et le `X` des attestations dans le quorum technique ne sont jamais interchangeables, selon [[rKA Dossiers de calcul et seuils entiers]]. La signature de clôture et le rejeu par le Vérificateur ne constituent pas des cosignatures du résultat. Après un résultat démocratique favorable, l'absence de certificat valide laisse la charte courante effective et le résultat provisoire ; une nouvelle tentative du même dossier clos utilise une époque strictement supérieure, sans rouvrir le vote ni exiger de cosignature. Un résultat démocratique défavorable est clos sans certification. Après certification d'un résultat favorable, l'application de la nouvelle charte est idempotente et les attestations tardives alimentent une vue ultérieure.
 
 Les jugements du scénario 30b et les actes signés du scénario 30a peuvent continuer à être produits hors ligne. Leur intégration à une décision effective utilise une vue certifiée. Les jugements n’exigent pas de certificat individuel : ils sont inclus dans la vue de sélection du couple `(Problème, Proposition d'Action)` auquel ils se rapportent, sans être réutilisés pour un autre Problème. Les allocations et retraits de jetons exigent en revanche la certification de leur historique avant de modifier les compteurs effectifs.
 
@@ -240,7 +245,7 @@ Pour une nouvelle allocation, la vue certifiée conserve l'empreinte de la chart
 
 **Règle des allocations concurrentes :** certifier la sélection du scénario 31a ne résout pas, à lui seul, deux allocations concurrentes du même jeton décrites au §4.9 de l’audit 01. Les actes incompatibles présents dans une même vue sont marqués **en conflit et indisponibles pour le comptage**, sans que le certificat choisisse un gagnant. Une résolution signée par le propriétaire, référencant les actes concurrents, doit être incluse dans une nouvelle vue certifiée avant toute nouvelle allocation effective du jeton. Les formats canoniques, l’invalidation des résolutions concurrentes avant certification et le maintien d’une résolution certifiée face aux actes tardifs sont définis dans [[rKA Dossiers de calcul et seuils entiers]].
 
-L’extension aux scrutins de charte, aux votes de groupe, aux admissions, exclusions, publications et clôtures n’est pas implicite. Chaque scénario concerné doit déclarer si son résultat est seulement provisoire ou s’il exige un certificat avant effet.
+L’extension aux votes de groupe, aux admissions, exclusions, publications, clôtures et aux autres scrutins de charte n’est pas implicite. Le scénario 05 déclare expressément le certificat pour la modification de la charte communautaire. Chaque autre scénario concerné doit déclarer si son résultat est seulement provisoire ou s’il exige un certificat avant effet.
 
 ## 7. Vérification indépendante
 
@@ -249,12 +254,12 @@ Le Vérificateur, une application ou un tiers doit pouvoir rejouer les contrôle
 1. obtenir les registres source et cible référencés, la vue, le dossier, les attestations et le certificat ;
 2. vérifier l’identifiant du domaine, l’époque, les versions de registre, l’objet de décision et toutes les empreintes canoniques ;
 3. recalculer la liste active et `C` depuis le registre source référencé, puis refuser tout doublon de `membre_id`, de `copie_id` ou de clef publique parmi les copies inscrites ;
-4. vérifier que chaque signataire est une copie éligible de ce registre source, que son `membre_id` correspond à un membre valide pour la transition concernée et que sa signature est valide ;
+4. vérifier que chaque signataire est une copie éligible de ce registre source et que sa signature est valide ; lorsque le scénario l'exige, vérifier aussi que son `membre_id` correspond à un membre valide pour la transition, sans exiger pour le scénario 05 l'appartenance au corps électoral ;
 5. refuser les doublons, les attestations pour une autre époque, une autre version ou un autre registre source, une autre vue, et examiner les preuves d’équivocation ;
 6. compter `X` copies distinctes et rejouer la comparaison entière stricte `3X > 2C` ;
 7. recalculer les populations, mesures, seuils démocratiques et le résultat depuis la vue selon [[rKA Dossiers de calcul et seuils entiers]] et le scénario applicable ;
 8. vérifier que le dossier et le résultat référencés par le certificat correspondent exactement à ce recalcul ;
-9. pour une modification de registre, vérifier que la version cible suit immédiatement la version source et que le certificat lie les deux empreintes ; pour une décision ordinaire, vérifier que les registres source et cible sont identiques ;
+9. pour une modification de registre, vérifier que la version cible suit immédiatement la version source et que le certificat lie les deux empreintes ; pour le scénario 05, vérifier que les registres source et cible sont identiques et que les empreintes de la charte source et de la modification candidate correspondent exactement à la vue et au dossier ; pour une autre décision ordinaire, vérifier que les registres source et cible sont identiques ;
 10. vérifier la précédence des époques et des versions de registre avant de retenir un état courant ;
 11. appliquer les effets une seule fois, même si le certificat est reçu plusieurs fois.
 
@@ -276,6 +281,7 @@ Le document [[rKA Dossiers de calcul et seuils entiers]] porte les valeurs séri
 - **Équivocation** : deux signatures de la même copie pour deux vues d’une même époque produisent une preuve conservée et une alerte.
 - **Actes tardifs et rejeu** : un acte tardif alimente la vue suivante ; le rejeu d’un certificat ne produit ni double restitution, ni double inscription, ni double notification effective.
 - **Réduction du plafond de jetons** : après un passage de sept à cinq, les sept allocations antérieures restent valides sans retrait automatique et, pour les titulaires compris dans la population du calcul, comptées ; une nouvelle allocation est refusée tant que le total du titulaire est supérieur ou égal à cinq, puis acceptée si le total résultant ne dépasse pas cinq après retraits ou restitutions. L'ancien dossier reste rejoué avec son ancienne charte et son ancienne liste de membres.
+- **Modification de charte, scénario 05** : un résultat démocratique favorable sans certificat laisse la charte courante effective ; un certificat portant sur une autre modification, un autre corps électoral, une autre époque ou un autre registre est refusé. Après un certificat valide, le rejeu ne produit qu'une application. Une nouvelle tentative du même dossier clos utilise une époque supérieure, sans rouvrir le vote ni ajouter de cosignature.
 - **Absence de certificat** : un dossier local bien formé et correctement calculé ne suffit à aucun effet effectif.
 
 ## 9. Documents et scénarios liés
@@ -283,6 +289,7 @@ Le document [[rKA Dossiers de calcul et seuils entiers]] porte les valeurs séri
 - [[rKA Dossiers de calcul et seuils entiers]] : sérialisation canonique, formats JSON, empreintes, comparaisons entières et vecteurs sérialisés.
 - [[rKA Glossaire métier]] : définitions partagées et distinction entre quorum technique et majorités démocratiques.
 - [[rKA Jugement majoritaire : algorithme et vecteurs de test]] : calculs majoritaires inchangés, avec certificat externe lorsque le scénario l’exige.
+- [[rKA Scénario 05 : Modifier la charte par un scrutin scellé]] : modification de la charte communautaire soumise à l'unicité forte, sans cosignature du dépouillement et avec nouvelle tentative de certification à époque supérieure.
 - Scénarios 31a et 31b : application initiale à la sélection, à la mise en œuvre et à la désélection.
 - Scénario 30a : certification des historiques de jetons, actes tardifs, limite des allocations concurrentes et maintien transitoire après réduction de charte ; scénario 30b : jugements provisoires sans certificat individuel, rattachés à leur couple `(Problème, Proposition d'Action)` et intégrés à une vue de sélection certifiée de ce couple.
 - Scénarios 01a, 01b, 02, 03a, 03b, 03c, 04a, 04b, 38a, 38b, 40 et 52 : initialisation et cycle de vie des domaines, registres et copies.
